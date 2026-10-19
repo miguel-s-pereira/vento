@@ -1,0 +1,13 @@
+
+@import "tailwindcss";
+
+@theme {
+  --color-vento-yellow: #FFD447;
+
+  --color-vento-bg: #121316;
+  --color-vento-surface: #1F1F23;
+  --color-vento-elevated: #343538;
+
+  --color-vento-text: #E3E2E6;
+  --color-vento-muted: #B5B8C0;
+}

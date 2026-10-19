@@ -1,0 +1,47 @@
+import ExperienceCard from "./ExperienceCard";
+import type { Experience } from "../types/experience";
+
+type ResultsPanelProps = {
+  experiences: Experience[];
+};
+
+function ResultsPanel({ experiences }: ResultsPanelProps) {
+  return (
+    <section
+      aria-labelledby="results-title"
+      className="rounded-2xl bg-vento-surface p-4"
+    >
+      <h2 id="results-title" className="text-lg font-semibold text-vento-text">
+        Experiências em destaque
+      </h2>
+
+      <p className="mt-1 text-sm text-vento-muted">
+        Dados fictícios para demonstração.
+      </p>
+
+      <p
+        role="status"
+        aria-atomic="true"
+        className="mt-2 text-sm font-medium text-vento-yellow"
+      >
+        Total de experiências: {experiences.length}
+      </p>
+
+      {experiences.length === 0 && (
+        <p className="mt-4 text-sm text-vento-muted">
+          Não há experiências para apresentar.
+        </p>
+      )}
+
+      <ul className="mt-4 flex flex-col gap-4">
+        {experiences.map((experience) => (
+          <li key={experience.id}>
+            <ExperienceCard experience={experience} />
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+export default ResultsPanel;
