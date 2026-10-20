@@ -8,6 +8,8 @@ import DateFilter from "./components/DateFilter";
 
 import { experiences } from "./data/experiences";
 
+import { formatDateForInput } from "./utils/date";
+
 function App() {
   const [selectedCategory, setSelectedCategory] = useState("");
   const [selectedDate, setSelectedDate] = useState("");
@@ -17,12 +19,7 @@ function App() {
       selectedCategory === "" || experience.category === selectedCategory;
 
     const eventDate = experience.startsAt
-      ? new Intl.DateTimeFormat("sv-SE", {
-          timeZone: "Europe/Lisbon",
-          year: "numeric",
-          month: "2-digit",
-          day: "2-digit",
-        }).format(new Date(experience.startsAt))
+      ? formatDateForInput(new Date(experience.startsAt))
       : null;
 
     const matchesDate =
