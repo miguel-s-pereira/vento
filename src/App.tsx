@@ -36,14 +36,6 @@ function App() {
               onValueChange={setSelectedCategory}
             />
           </div>
-          <button
-            type="button"
-            onClick={() => setSelectedCategory("")}
-            disabled={selectedCategory === ""}
-            className="mb-4 min-h-11 rounded-full bg-vento-surface px-4 py-2 text-sm text-vento-text focus-visible:outline-2 focus-visible:outline-vento-yellow disabled:opacity-50"
-          >
-            Limpar interesse
-          </button>
           <ResultsPanel experiences={filteredExperiences} />
         </div>
       </main>
