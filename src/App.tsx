@@ -33,6 +33,11 @@ function App() {
     return matchesCategory && matchesDate;
   });
 
+  function clearFilters() {
+    setSelectedCategory("");
+    setSelectedDate("");
+  }
+
   return (
     <div className="min-h-screen bg-vento-bg">
       <AppHeader location="São João da Madeira, Portugal" />
@@ -47,14 +52,34 @@ function App() {
         <div className="mt-6">
           <MapPlaceholder />
         </div>
-        <div className="mt-6">
+        <section aria-labelledby="filters-title" className="mt-6">
+          <h2
+            id="filters-title"
+            className="mb-4 text-xl font-semibold text-vento-text"
+          >
+            Filtrar experiências
+          </h2>
+
           <div className="mb-4">
             <CategoryFilter
               value={selectedCategory}
               onValueChange={setSelectedCategory}
             />
           </div>
+
           <DateFilter value={selectedDate} onValueChange={setSelectedDate} />
+
+          <button
+            type="button"
+            onClick={clearFilters}
+            disabled={selectedCategory === "" && selectedDate === ""}
+            className="min-h-11 rounded-full bg-vento-yellow px-4 py-2 text-sm font-semibold text-vento-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vento-yellow disabled:opacity-50"
+          >
+            Limpar todos os filtros
+          </button>
+        </section>
+
+        <div className="mt-6">
           <ResultsPanel experiences={filteredExperiences} />
         </div>
       </main>
