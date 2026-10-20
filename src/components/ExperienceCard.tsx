@@ -5,14 +5,17 @@ type ExperienceCardProps = {
 };
 
 function ExperienceCard({ experience }: ExperienceCardProps) {
-  const { title, category, location, kind, description } = experience;
+  const { title, category, location, kind, description, sourceUrl } =
+    experience;
   return (
     <article className="rounded-xl bg-vento-elevated p-4">
       <p className="inline-flex rounded-full bg-vento-yellow/10 px-3 py-1 text-sm font-medium text-vento-yellow">
         {category}
       </p>
 
-      <h3 className="mt-2 text-lg font-semibold leading-snug text-vento-text">{title}</h3>
+      <h3 className="mt-2 text-lg font-semibold leading-snug text-vento-text">
+        {title}
+      </h3>
 
       <p className="mt-1 text-sm text-vento-muted">
         {kind === "event" ? "Acontecimento" : "Local permanente"}
@@ -33,6 +36,19 @@ function ExperienceCard({ experience }: ExperienceCardProps) {
         <p className="mt-2 text-sm leading-relaxed text-vento-text">
           {description}
         </p>
+
+        {sourceUrl ? (
+          <a
+            href={sourceUrl}
+            className="mt-3 inline-flex min-h-11 items-center rounded-lg text-sm font-medium text-vento-yellow underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-vento-yellow"
+          >
+            Consultar fonte original
+          </a>
+        ) : (
+          <p className="mt-3 text-sm text-vento-muted">
+            Exemplo fictício, sem fonte original.
+          </p>
+        )}
       </details>
     </article>
   );
