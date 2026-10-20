@@ -4,4 +4,5 @@ export type Experience = {
   category: string;
   location: string;
   kind: "event" | "place";
+  description: string;
 };

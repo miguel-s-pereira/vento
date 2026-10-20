@@ -5,7 +5,7 @@ type ExperienceCardProps = {
 };
 
 function ExperienceCard({ experience }: ExperienceCardProps) {
-  const { title, category, location, kind } = experience;
+  const { title, category, location, kind, description } = experience;
   return (
     <article className="rounded-xl bg-vento-elevated p-4">
       <p className="text-sm font-medium text-vento-yellow">{category}</p>
@@ -23,6 +23,15 @@ function ExperienceCard({ experience }: ExperienceCardProps) {
           Data e horário por definir
         </p>
       )}
+      <details className="mt-4">
+        <summary className="min-h-11 cursor-pointer rounded-lg py-3 text-sm font-medium text-vento-yellow focus-visible:outline-2 focus-visible:outline-vento-yellow">
+          Sobre esta experiência
+        </summary>
+
+        <p className="mt-2 text-sm leading-relaxed text-vento-text">
+          {description}
+        </p>
+      </details>
     </article>
   );
 }
