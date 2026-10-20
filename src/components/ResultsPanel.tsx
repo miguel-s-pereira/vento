@@ -11,7 +11,7 @@ function ResultsPanel({ experiences }: ResultsPanelProps) {
       aria-labelledby="results-title"
       className="rounded-2xl bg-vento-surface p-4"
     >
-      <h2 id="results-title" className="text-lg font-semibold text-vento-text">
+      <h2 id="results-title" className="text-xl font-semibold text-vento-text">
         Experiências em destaque
       </h2>
 
