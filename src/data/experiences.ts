@@ -9,6 +9,7 @@ export const experiences: Experience[] = [
     kind: "event",
     description:
       "Concerto fictício criado para demonstrar a apresentação de acontecimentos no Vento.",
+    startsAt: "2026-10-24T21:30:00+01:00",
   },
   {
     id: "oficina-demo",
@@ -18,6 +19,7 @@ export const experiences: Experience[] = [
     kind: "event",
     description:
       "Oficina fictícia de expressão artística, usada para testar a descoberta de atividades.",
+    startsAt: "2026-10-25T15:00:00+00:00",
   },
   {
     id: "espaco-cultural-demo",

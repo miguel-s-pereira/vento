@@ -6,4 +6,5 @@ export type Experience = {
   kind: "event" | "place";
   description: string;
   sourceUrl?: string;
+  startsAt?: string;
 };

@@ -5,8 +5,17 @@ type ExperienceCardProps = {
 };
 
 function ExperienceCard({ experience }: ExperienceCardProps) {
-  const { title, category, location, kind, description, sourceUrl } =
+  const { title, category, location, kind, description, sourceUrl, startsAt } =
     experience;
+
+  const formattedStart = startsAt
+    ? new Intl.DateTimeFormat("pt-PT", {
+        dateStyle: "medium",
+        timeStyle: "short",
+        timeZone: "Europe/Lisbon",
+      }).format(new Date(startsAt))
+    : null;
+
   return (
     <article className="rounded-xl bg-vento-elevated p-4">
       <p className="inline-flex rounded-full bg-vento-yellow/10 px-3 py-1 text-sm font-medium text-vento-yellow">
@@ -25,7 +34,11 @@ function ExperienceCard({ experience }: ExperienceCardProps) {
 
       {kind === "event" && (
         <p className="mt-1 text-sm text-vento-muted">
-          Data e horário por definir
+          {formattedStart ? (
+            <time dateTime={startsAt}>{formattedStart}</time>
+          ) : (
+            "Data e horário por definir"
+          )}
         </p>
       )}
       <details className="mt-4 border-t border-vento-muted/20 pt-2">
