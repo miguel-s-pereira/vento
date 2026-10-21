@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 import AppHeader from "./components/AppHeader";
-import MapPlaceholder from "./components/MapPlaceholder";
+import ExperienceMap from "./components/ExperienceMap";
 import ResultsPanel from "./components/ResultsPanel";
 import DateFilter from "./components/DateFilter";
 import InterestFilter from "./components/InterestFilter";
@@ -79,7 +79,7 @@ function App() {
           Descobre experiências à tua volta.
         </h1>
         <div className="mt-6">
-          <MapPlaceholder />
+          <ExperienceMap referenceCoordinates={selectedLocation.coordinates} />
         </div>
         <section aria-labelledby="filters-title" className="mt-6">
           <h2
