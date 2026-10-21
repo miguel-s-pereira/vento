@@ -89,18 +89,10 @@ function App() {
       <AppHeader location={selectedLocation.label} />
 
       <main className="p-4">
-        <p className="mb-4 rounded-xl bg-vento-surface px-3 py-2 text-sm text-vento-muted">
-          Demonstração - São João da Madeira
-        </p>
-        <h1 className="text-2xl font-bold text-vento-text">
-          Descobre experiências à tua volta.
-        </h1>
+        <h1 className="sr-only">Descobre experiências à tua volta.</h1>
 
-        <section aria-labelledby="filters-title" className="mt-6">
-          <h2
-            id="filters-title"
-            className="mb-4 text-xl font-semibold text-vento-text"
-          >
+        <section aria-labelledby="filters-title" className="mt-0">
+          <h2 id="filters-title" className="sr-only">
             Filtrar experiências
           </h2>
 
@@ -158,7 +150,7 @@ function App() {
           </details>
         </section>
 
-        <div className="mt-6">
+        <div className="mt-3">
           <ExperienceMap
             referenceCoordinates={selectedLocation.coordinates}
             experiences={filteredExperiences}

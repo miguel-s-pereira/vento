@@ -25,20 +25,26 @@ function ResultsPanel({
       id="experience-results"
       tabIndex={-1}
     >
-      <h2 id="results-title" className="text-xl font-semibold text-vento-text">
-        Experiências em destaque
-      </h2>
+      <div className="flex items-center justify-between gap-3">
+        <h2
+          id="results-title"
+          className="text-xl font-semibold text-vento-text"
+        >
+          Experiências
+        </h2>
 
-      <p className="mt-1 text-sm text-vento-muted">
+        <p
+          role="status"
+          aria-atomic="true"
+          className="shrink-0 rounded-full bg-vento-yellow/10 px-3 py-1 text-xs font-semibold text-vento-yellow"
+        >
+          {experiences.length}{" "}
+          {experiences.length === 1 ? "resultado" : "resultados"}
+        </p>
+      </div>
+
+      <p className="mt-2 text-sm text-vento-muted">
         Dados fictícios para demonstração.
-      </p>
-
-      <p
-        role="status"
-        aria-atomic="true"
-        className="mt-2 text-sm font-medium text-vento-yellow"
-      >
-        Total de experiências: {experiences.length}
       </p>
 
       {experiences.length === 0 && (
