@@ -1,11 +1,11 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 
 import { Marker, Popup } from "react-leaflet";
 import type { Marker as LeafletMarker } from "leaflet";
 
 import type { Experience } from "../types/experience";
 
-import { experienceIcon, selectedExperienceIcon } from "../utils/mapIcons";
+import { createExperienceIcon } from "../utils/mapIcons";
 
 type ExperienceMarkerProps = {
   experience: Experience;
@@ -19,6 +19,11 @@ function ExperienceMarker({
   isSelected,
 }: ExperienceMarkerProps) {
   const markerRef = useRef<LeafletMarker | null>(null);
+
+  const markerIcon = useMemo(
+    () => createExperienceIcon(experience.category, isSelected),
+    [experience.category, isSelected],
+  );
 
   useEffect(() => {
     const marker = markerRef.current;
@@ -42,7 +47,7 @@ function ExperienceMarker({
         click: () => onSelect(experience.id),
       }}
       ref={markerRef}
-      icon={isSelected ? selectedExperienceIcon : experienceIcon}
+      icon={markerIcon}
       alt={experience.title}
       title={experience.title}
     >
