@@ -5,15 +5,18 @@ import MapPlaceholder from "./components/MapPlaceholder";
 import ResultsPanel from "./components/ResultsPanel";
 import DateFilter from "./components/DateFilter";
 import InterestFilter from "./components/InterestFilter";
+import RadiusFilter from "./components/RadiusFilter";
 
 import { experiences } from "./data/experiences";
 import { defaultReferenceLocation } from "./data/referenceLocations";
 
 import { formatDateForInput } from "./utils/date";
+import { calculateDistanceKm } from "./utils/distance";
 
 function App() {
   const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
   const [selectedDate, setSelectedDate] = useState("");
+  const [selectedRadiusKm, setSelectedRadiusKm] = useState<number | null>(null);
 
   const filteredExperiences = experiences.filter((experience) => {
     const matchesCategory =
@@ -29,7 +32,14 @@ function App() {
       experience.kind === "place" ||
       eventDate === selectedDate;
 
-    return matchesCategory && matchesDate;
+    const matchesRadius =
+      selectedRadiusKm === null ||
+      calculateDistanceKm(
+        defaultReferenceLocation.coordinates,
+        experience.coordinates,
+      ) <= selectedRadiusKm;
+
+    return matchesCategory && matchesDate && matchesRadius;
   });
 
   function toggleCategory(category: string) {
@@ -43,6 +53,7 @@ function App() {
   function clearFilters() {
     setSelectedCategories([]);
     setSelectedDate("");
+    setSelectedRadiusKm(null);
   }
 
   return (
@@ -77,10 +88,21 @@ function App() {
 
           <DateFilter value={selectedDate} onValueChange={setSelectedDate} />
 
+          <div className="mb-4">
+            <RadiusFilter
+              value={selectedRadiusKm}
+              onValueChange={setSelectedRadiusKm}
+            />
+          </div>
+
           <button
             type="button"
             onClick={clearFilters}
-            disabled={selectedCategories.length === 0 && selectedDate === ""}
+            disabled={
+              selectedCategories.length === 0 &&
+              selectedDate === "" &&
+              selectedRadiusKm === null
+            }
             className="min-h-11 rounded-full bg-vento-yellow px-4 py-2 text-sm font-semibold text-vento-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vento-yellow disabled:opacity-50"
           >
             Limpar todos os filtros
