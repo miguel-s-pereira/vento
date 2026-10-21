@@ -79,7 +79,10 @@ function App() {
           Descobre experiências à tua volta.
         </h1>
         <div className="mt-6">
-          <ExperienceMap referenceCoordinates={selectedLocation.coordinates} />
+          <ExperienceMap
+            referenceCoordinates={selectedLocation.coordinates}
+            experiences={filteredExperiences}
+          />
         </div>
         <section aria-labelledby="filters-title" className="mt-6">
           <h2
