@@ -2,21 +2,22 @@ import { useState } from "react";
 
 import AppHeader from "./components/AppHeader";
 import MapPlaceholder from "./components/MapPlaceholder";
-import CategoryFilter from "./components/CategoryFilter";
 import ResultsPanel from "./components/ResultsPanel";
 import DateFilter from "./components/DateFilter";
+import InterestFilter from "./components/InterestFilter";
 
 import { experiences } from "./data/experiences";
 
 import { formatDateForInput } from "./utils/date";
 
 function App() {
-  const [selectedCategory, setSelectedCategory] = useState("");
+  const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
   const [selectedDate, setSelectedDate] = useState("");
 
   const filteredExperiences = experiences.filter((experience) => {
     const matchesCategory =
-      selectedCategory === "" || experience.category === selectedCategory;
+      selectedCategories.length === 0 ||
+      selectedCategories.includes(experience.category);
 
     const eventDate = experience.startsAt
       ? formatDateForInput(new Date(experience.startsAt))
@@ -30,8 +31,16 @@ function App() {
     return matchesCategory && matchesDate;
   });
 
+  function toggleCategory(category: string) {
+    setSelectedCategories((current) =>
+      current.includes(category)
+        ? current.filter((item) => item !== category)
+        : [...current, category],
+    );
+  }
+
   function clearFilters() {
-    setSelectedCategory("");
+    setSelectedCategories([]);
     setSelectedDate("");
   }
 
@@ -58,9 +67,9 @@ function App() {
           </h2>
 
           <div className="mb-4">
-            <CategoryFilter
-              value={selectedCategory}
-              onValueChange={setSelectedCategory}
+            <InterestFilter
+              selectedCategories={selectedCategories}
+              onToggleCategory={toggleCategory}
             />
           </div>
 
@@ -69,7 +78,7 @@ function App() {
           <button
             type="button"
             onClick={clearFilters}
-            disabled={selectedCategory === "" && selectedDate === ""}
+            disabled={selectedCategories.length === 0 && selectedDate === ""}
             className="min-h-11 rounded-full bg-vento-yellow px-4 py-2 text-sm font-semibold text-vento-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vento-yellow disabled:opacity-50"
           >
             Limpar todos os filtros
