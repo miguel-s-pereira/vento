@@ -48,3 +48,50 @@
   color: var(--color-vento-muted);
   opacity: 0.5;
 }
+
+.vento-map .vento-experience-marker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--color-vento-elevated);
+  border-radius: 50%;
+  background: var(--color-vento-surface);
+  color: var(--color-vento-text);
+  font-size: 20px;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 35%);
+}
+
+.vento-map .vento-experience-marker-selected {
+  border-color: var(--color-vento-yellow);
+  background: var(--color-vento-yellow);
+  color: var(--color-vento-bg);
+  box-shadow: 0 0 16px rgb(255 212 71 / 35%);
+}
+
+.vento-map .vento-experience-marker:focus-visible {
+  outline: 2px solid var(--color-vento-yellow);
+  outline-offset: 3px;
+}
+
+.vento-map .leaflet-popup-content-wrapper,
+.vento-map .leaflet-popup-tip {
+  background: var(--color-vento-surface);
+  color: var(--color-vento-text);
+}
+
+.vento-map .leaflet-popup-content {
+  font-family: inherit;
+  line-height: 1.5;
+}
+
+.vento-map .leaflet-popup-content p:first-child {
+  font-weight: 600;
+}
+
+.vento-map a.leaflet-popup-close-button {
+  color: var(--color-vento-text);
+}
+
+.vento-map a.leaflet-popup-close-button:hover {
+  color: var(--color-vento-yellow);
+}

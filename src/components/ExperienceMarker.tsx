@@ -1,21 +1,11 @@
 import { useEffect, useRef } from "react";
 
-import { Icon } from "leaflet";
 import { Marker, Popup } from "react-leaflet";
 import type { Marker as LeafletMarker } from "leaflet";
 
-import markerIconUrl from "leaflet/dist/images/marker-icon.png";
-import markerShadowUrl from "leaflet/dist/images/marker-shadow.png";
 import type { Experience } from "../types/experience";
 
-const experienceIcon = new Icon({
-  iconUrl: markerIconUrl,
-  shadowUrl: markerShadowUrl,
-  iconSize: [25, 41],
-  iconAnchor: [12, 41],
-  popupAnchor: [1, -34],
-  shadowSize: [41, 41],
-});
+import { experienceIcon, selectedExperienceIcon } from "../utils/mapIcons";
 
 type ExperienceMarkerProps = {
   experience: Experience;
@@ -52,11 +42,14 @@ function ExperienceMarker({
         click: () => onSelect(experience.id),
       }}
       ref={markerRef}
-      icon={experienceIcon}
+      icon={isSelected ? selectedExperienceIcon : experienceIcon}
       alt={experience.title}
       title={experience.title}
     >
-      <Popup>
+      <Popup
+        autoPanPaddingTopLeft={[12, 160]}
+        autoPanPaddingBottomRight={[12, 32]}
+      >
         <p>{experience.title}</p>
         <p>Posição fictícia para demonstração.</p>
       </Popup>
