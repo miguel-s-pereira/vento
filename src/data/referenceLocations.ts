@@ -8,3 +8,15 @@ export const defaultReferenceLocation: ReferenceLocation = {
     longitude: -8.49,
   },
 };
+
+export const referenceLocations: ReferenceLocation[] = [
+  defaultReferenceLocation,
+  {
+    id: "sjm-demo-b",
+    label: "São João da Madeira · Ponto de demonstração B",
+    coordinates: {
+      latitude: 40.92,
+      longitude: -8.49,
+    },
+  },
+];

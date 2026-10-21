@@ -6,9 +6,13 @@ import ResultsPanel from "./components/ResultsPanel";
 import DateFilter from "./components/DateFilter";
 import InterestFilter from "./components/InterestFilter";
 import RadiusFilter from "./components/RadiusFilter";
+import LocationSelector from "./components/LocationSelector";
 
 import { experiences } from "./data/experiences";
-import { defaultReferenceLocation } from "./data/referenceLocations";
+import {
+  defaultReferenceLocation,
+  referenceLocations,
+} from "./data/referenceLocations";
 
 import { formatDateForInput } from "./utils/date";
 import { calculateDistanceKm } from "./utils/distance";
@@ -17,6 +21,13 @@ function App() {
   const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
   const [selectedDate, setSelectedDate] = useState("");
   const [selectedRadiusKm, setSelectedRadiusKm] = useState<number | null>(null);
+  const [selectedLocationId, setSelectedLocationId] = useState(
+    defaultReferenceLocation.id,
+  );
+
+  const selectedLocation =
+    referenceLocations.find((location) => location.id === selectedLocationId) ??
+    defaultReferenceLocation;
 
   const filteredExperiences = experiences.filter((experience) => {
     const matchesCategory =
@@ -35,7 +46,7 @@ function App() {
     const matchesRadius =
       selectedRadiusKm === null ||
       calculateDistanceKm(
-        defaultReferenceLocation.coordinates,
+        selectedLocation.coordinates,
         experience.coordinates,
       ) <= selectedRadiusKm;
 
@@ -58,7 +69,7 @@ function App() {
 
   return (
     <div className="min-h-screen bg-vento-bg">
-      <AppHeader location={defaultReferenceLocation.label} />
+      <AppHeader location={selectedLocation.label} />
 
       <main className="p-4">
         <p className="mb-4 rounded-xl bg-vento-surface px-3 py-2 text-sm text-vento-muted">
@@ -77,6 +88,14 @@ function App() {
           >
             Filtrar experiências
           </h2>
+
+          <div className="mb-4">
+            <LocationSelector
+              locations={referenceLocations}
+              value={selectedLocationId}
+              onValueChange={setSelectedLocationId}
+            />
+          </div>
 
           <div className="mb-4">
             <InterestFilter
@@ -112,7 +131,7 @@ function App() {
         <div className="mt-6">
           <ResultsPanel
             experiences={filteredExperiences}
-            referenceCoordinates={defaultReferenceLocation.coordinates}
+            referenceCoordinates={selectedLocation.coordinates}
           />
         </div>
       </main>
