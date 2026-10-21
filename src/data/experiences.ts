@@ -1,5 +1,7 @@
 import type { Experience } from "../types/experience";
 
+import concertDemoImage from "../assets/images/concert-demo.jpg";
+
 export const experiences: Experience[] = [
   {
     id: "concerto-demo",
@@ -13,6 +15,10 @@ export const experiences: Experience[] = [
     coordinates: {
       latitude: 40.902,
       longitude: -8.49,
+    },
+    image: {
+      src: concertDemoImage,
+      alt: "Fotografia ilustrativa de uma atuação de jazz com voz, saxofone e baixo.",
     },
   },
   {

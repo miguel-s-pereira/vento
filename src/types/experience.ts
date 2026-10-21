@@ -10,4 +10,8 @@ export type Experience = {
   sourceUrl?: string;
   startsAt?: string;
   coordinates: Coordinates;
+  image?: {
+    src: string;
+    alt: string;
+  };
 };
