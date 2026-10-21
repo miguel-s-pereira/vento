@@ -11,6 +11,7 @@ type ExperienceMapProps = {
   experiences: Experience[];
   radiusKm: number | null;
   onSelectExperience: (id: string) => void;
+  selectedExperienceId: string | null;
 };
 
 function ExperienceMap({
@@ -18,6 +19,7 @@ function ExperienceMap({
   experiences,
   radiusKm,
   onSelectExperience,
+  selectedExperienceId,
 }: ExperienceMapProps) {
   return (
     <section aria-labelledby="map-title">
@@ -76,6 +78,7 @@ function ExperienceMap({
             key={experience.id}
             experience={experience}
             onSelect={onSelectExperience}
+            isSelected={experience.id === selectedExperienceId}
           />
         ))}
       </MapContainer>

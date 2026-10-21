@@ -9,12 +9,14 @@ type ResultsPanelProps = {
   experiences: Experience[];
   referenceCoordinates: Coordinates;
   selectedExperienceId: string | null;
+  onSelectExperience: (id: string) => void;
 };
 
 function ResultsPanel({
   experiences,
   referenceCoordinates,
   selectedExperienceId,
+  onSelectExperience,
 }: ResultsPanelProps) {
   return (
     <section
@@ -55,7 +57,7 @@ function ResultsPanel({
           >
             {experience.id === selectedExperienceId && (
               <p className="px-4 py-2 text-sm font-medium text-vento-yellow">
-                Experiência selecionada no mapa
+                Experiência selecionada
               </p>
             )}
             <ExperienceCard
@@ -64,6 +66,7 @@ function ResultsPanel({
                 referenceCoordinates,
                 experience.coordinates,
               )}
+              onSelect={onSelectExperience}
             />
           </li>
         ))}

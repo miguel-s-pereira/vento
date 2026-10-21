@@ -3,9 +3,14 @@ import type { Experience } from "../types/experience";
 type ExperienceCardProps = {
   experience: Experience;
   distanceKm: number;
+  onSelect: (id: string) => void;
 };
 
-function ExperienceCard({ experience, distanceKm }: ExperienceCardProps) {
+function ExperienceCard({
+  experience,
+  distanceKm,
+  onSelect,
+}: ExperienceCardProps) {
   const { title, category, location, kind, description, sourceUrl, startsAt } =
     experience;
 
@@ -50,6 +55,15 @@ function ExperienceCard({ experience, distanceKm }: ExperienceCardProps) {
           )}
         </p>
       )}
+
+      <button
+        type="button"
+        onClick={() => onSelect(experience.id)}
+        className="mt-4 min-h-11 rounded-full bg-vento-surface px-4 py-2 text-sm font-medium text-vento-yellow focus-visible:outline-2 focus-visible:outline-vento-yellow"
+      >
+        Selecionar experiência
+      </button>
+
       <details className="mt-4 border-t border-vento-muted/20 pt-2">
         <summary className="min-h-11 cursor-pointer rounded-lg py-3 text-sm font-medium text-vento-yellow focus-visible:outline-2 focus-visible:outline-vento-yellow">
           Sobre esta experiência

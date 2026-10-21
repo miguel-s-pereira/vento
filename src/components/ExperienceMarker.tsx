@@ -1,5 +1,9 @@
+import { useEffect, useRef } from "react";
+
 import { Icon } from "leaflet";
 import { Marker, Popup } from "react-leaflet";
+import type { Marker as LeafletMarker } from "leaflet";
+
 import markerIconUrl from "leaflet/dist/images/marker-icon.png";
 import markerShadowUrl from "leaflet/dist/images/marker-shadow.png";
 import type { Experience } from "../types/experience";
@@ -16,9 +20,28 @@ const experienceIcon = new Icon({
 type ExperienceMarkerProps = {
   experience: Experience;
   onSelect: (id: string) => void;
+  isSelected: boolean;
 };
 
-function ExperienceMarker({ experience, onSelect }: ExperienceMarkerProps) {
+function ExperienceMarker({
+  experience,
+  onSelect,
+  isSelected,
+}: ExperienceMarkerProps) {
+  const markerRef = useRef<LeafletMarker | null>(null);
+
+  useEffect(() => {
+    const marker = markerRef.current;
+
+    if (!marker) return;
+
+    if (isSelected) {
+      marker.openPopup();
+    } else {
+      marker.closePopup();
+    }
+  }, [isSelected]);
+
   return (
     <Marker
       position={[
@@ -28,6 +51,7 @@ function ExperienceMarker({ experience, onSelect }: ExperienceMarkerProps) {
       eventHandlers={{
         click: () => onSelect(experience.id),
       }}
+      ref={markerRef}
       icon={experienceIcon}
       alt={experience.title}
       title={experience.title}

@@ -96,6 +96,7 @@ function App() {
             experiences={filteredExperiences}
             radiusKm={selectedRadiusKm}
             onSelectExperience={setSelectedExperienceId}
+            selectedExperienceId={selectedExperienceId}
           />
         </div>
         <section aria-labelledby="filters-title" className="mt-6">
@@ -150,6 +151,7 @@ function App() {
             experiences={filteredExperiences}
             referenceCoordinates={selectedLocation.coordinates}
             selectedExperienceId={selectedExperienceId}
+            onSelectExperience={setSelectedExperienceId}
           />
         </div>
       </main>
