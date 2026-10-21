@@ -1,4 +1,7 @@
+import { useState } from "react";
+
 import ExperienceCard from "./ExperienceCard";
+import ExperiencePreview from "./ExperiencePreview";
 
 import type { Experience } from "../types/experience";
 import type { Coordinates } from "../types/location";
@@ -18,6 +21,12 @@ function ResultsPanel({
   selectedExperienceId,
   onSelectExperience,
 }: ResultsPanelProps) {
+  const [isExpanded, setIsExpanded] = useState(false);
+
+  const previewExperience =
+    experiences.find((experience) => experience.id === selectedExperienceId) ??
+    experiences[0];
+
   return (
     <section
       aria-labelledby="results-title"
@@ -53,32 +62,60 @@ function ResultsPanel({
         </p>
       )}
 
-      <ul className="mt-4 flex flex-col gap-4">
-        {experiences.map((experience) => (
-          <li
-            key={experience.id}
-            className={
-              experience.id === selectedExperienceId
-                ? "rounded-xl ring-2 ring-vento-yellow"
-                : ""
-            }
-          >
-            {experience.id === selectedExperienceId && (
-              <p className="px-4 py-2 text-sm font-medium text-vento-yellow">
-                Experiência selecionada
-              </p>
+      {!isExpanded && previewExperience && (
+        <div className="mt-4">
+          <ExperiencePreview
+            experience={previewExperience}
+            distanceKm={calculateDistanceKm(
+              referenceCoordinates,
+              previewExperience.coordinates,
             )}
-            <ExperienceCard
-              experience={experience}
-              distanceKm={calculateDistanceKm(
-                referenceCoordinates,
-                experience.coordinates,
+            onSelect={onSelectExperience}
+          />
+        </div>
+      )}
+
+      <div id="expanded-results" hidden={!isExpanded}>
+        <ul className="mt-4 flex flex-col gap-4">
+          {experiences.map((experience) => (
+            <li
+              key={experience.id}
+              className={
+                experience.id === selectedExperienceId
+                  ? "rounded-xl ring-2 ring-vento-yellow"
+                  : ""
+              }
+            >
+              {experience.id === selectedExperienceId && (
+                <p className="px-4 py-2 text-sm font-medium text-vento-yellow">
+                  Experiência selecionada
+                </p>
               )}
-              onSelect={onSelectExperience}
-            />
-          </li>
-        ))}
-      </ul>
+              <ExperienceCard
+                experience={experience}
+                distanceKm={calculateDistanceKm(
+                  referenceCoordinates,
+                  experience.coordinates,
+                )}
+                onSelect={onSelectExperience}
+              />
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      {experiences.length > 0 && (
+        <button
+          type="button"
+          aria-expanded={isExpanded}
+          aria-controls="expanded-results"
+          onClick={() => setIsExpanded((current) => !current)}
+          className="mt-4 flex min-h-11 w-full items-center justify-center rounded-full bg-vento-elevated px-4 py-2 text-sm font-medium text-vento-text focus-visible:outline-2 focus-visible:outline-vento-yellow"
+        >
+          {isExpanded ? "Recolher resultados" : "Ver todos os resultados"}
+        </button>
+      )}
+
       <a
         href="#experience-map"
         className="mt-4 inline-flex min-h-11 items-center rounded-full bg-vento-yellow px-4 py-2 text-sm font-semibold text-vento-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vento-yellow"
