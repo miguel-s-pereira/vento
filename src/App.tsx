@@ -82,6 +82,7 @@ function App() {
           <ExperienceMap
             referenceCoordinates={selectedLocation.coordinates}
             experiences={filteredExperiences}
+            radiusKm={selectedRadiusKm}
           />
         </div>
         <section aria-labelledby="filters-title" className="mt-6">

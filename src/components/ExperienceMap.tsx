@@ -1,4 +1,4 @@
-import { CircleMarker, MapContainer, TileLayer } from "react-leaflet";
+import { Circle, CircleMarker, MapContainer, TileLayer } from "react-leaflet";
 
 import MapCenterUpdater from "./MapCenterUpdater";
 import ExperienceMarker from "./ExperienceMarker";
@@ -9,11 +9,13 @@ import type { Experience } from "../types/experience";
 type ExperienceMapProps = {
   referenceCoordinates: Coordinates;
   experiences: Experience[];
+  radiusKm: number | null;
 };
 
 function ExperienceMap({
   referenceCoordinates,
   experiences,
+  radiusKm,
 }: ExperienceMapProps) {
   return (
     <section aria-labelledby="map-title">
@@ -23,7 +25,8 @@ function ExperienceMap({
 
       <p className="mb-3 text-sm text-vento-muted">
         O ponto amarelo indica a referência de demonstração usada nas
-        distâncias.
+        distâncias. Quando escolhes um raio, o círculo delimita a área de
+        pesquisa em linha reta.
       </p>
 
       <MapContainer
@@ -37,6 +40,22 @@ function ExperienceMap({
           url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
         />
+        {radiusKm !== null && (
+          <Circle
+            center={[
+              referenceCoordinates.latitude,
+              referenceCoordinates.longitude,
+            ]}
+            radius={radiusKm * 1000}
+            pathOptions={{
+              color: "#FFD447",
+              fillColor: "#FFD447",
+              fillOpacity: 0.08,
+              weight: 2,
+            }}
+            interactive={false}
+          />
+        )}
         <CircleMarker
           center={[
             referenceCoordinates.latitude,
