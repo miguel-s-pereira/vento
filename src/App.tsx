@@ -79,6 +79,11 @@ function App() {
     setSelectedRadiusKm(null);
   }
 
+  const activeFilterCount =
+    selectedCategories.length +
+    (selectedDate !== "" ? 1 : 0) +
+    (selectedRadiusKm !== null ? 1 : 0);
+
   return (
     <div className="min-h-screen bg-vento-bg">
       <AppHeader location={selectedLocation.label} />
@@ -107,43 +112,58 @@ function App() {
             Filtrar experiências
           </h2>
 
-          <div className="mb-4">
-            <LocationSelector
-              locations={referenceLocations}
-              value={selectedLocationId}
-              onValueChange={setSelectedLocationId}
-            />
-          </div>
+          <details>
+            <summary className="min-h-11 cursor-pointer rounded-xl bg-vento-surface px-4 py-3 text-sm font-semibold text-vento-text focus-visible:outline-2 focus-visible:outline-vento-yellow">
+              Ajustar filtros
+              <span className="ml-2 text-vento-yellow">
+                ({activeFilterCount}{" "}
+                {activeFilterCount === 1 ? "ativo" : "ativos"})
+              </span>
+            </summary>
 
-          <div className="mb-4">
-            <InterestFilter
-              selectedCategories={selectedCategories}
-              onToggleCategory={toggleCategory}
-              onClear={() => setSelectedCategories([])}
-            />
-          </div>
+            <div className="pt-4">
+              <div className="mb-4">
+                <LocationSelector
+                  locations={referenceLocations}
+                  value={selectedLocationId}
+                  onValueChange={setSelectedLocationId}
+                />
+              </div>
 
-          <DateFilter value={selectedDate} onValueChange={setSelectedDate} />
+              <div className="mb-4">
+                <InterestFilter
+                  selectedCategories={selectedCategories}
+                  onToggleCategory={toggleCategory}
+                  onClear={() => setSelectedCategories([])}
+                />
+              </div>
 
-          <div className="mb-4">
-            <RadiusFilter
-              value={selectedRadiusKm}
-              onValueChange={setSelectedRadiusKm}
-            />
-          </div>
+              <DateFilter
+                value={selectedDate}
+                onValueChange={setSelectedDate}
+              />
 
-          <button
-            type="button"
-            onClick={clearFilters}
-            disabled={
-              selectedCategories.length === 0 &&
-              selectedDate === "" &&
-              selectedRadiusKm === null
-            }
-            className="min-h-11 rounded-full bg-vento-yellow px-4 py-2 text-sm font-semibold text-vento-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vento-yellow disabled:opacity-50"
-          >
-            Limpar todos os filtros
-          </button>
+              <div className="mb-4">
+                <RadiusFilter
+                  value={selectedRadiusKm}
+                  onValueChange={setSelectedRadiusKm}
+                />
+              </div>
+
+              <button
+                type="button"
+                onClick={clearFilters}
+                disabled={
+                  selectedCategories.length === 0 &&
+                  selectedDate === "" &&
+                  selectedRadiusKm === null
+                }
+                className="min-h-11 rounded-full bg-vento-yellow px-4 py-2 text-sm font-semibold text-vento-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vento-yellow disabled:opacity-50"
+              >
+                Limpar todos os filtros
+              </button>
+            </div>
+          </details>
         </section>
 
         <div className="mt-6">
