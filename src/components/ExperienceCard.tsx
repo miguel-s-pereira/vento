@@ -2,9 +2,10 @@ import type { Experience } from "../types/experience";
 
 type ExperienceCardProps = {
   experience: Experience;
+  distanceKm: number;
 };
 
-function ExperienceCard({ experience }: ExperienceCardProps) {
+function ExperienceCard({ experience, distanceKm }: ExperienceCardProps) {
   const { title, category, location, kind, description, sourceUrl, startsAt } =
     experience;
 
@@ -31,6 +32,14 @@ function ExperienceCard({ experience }: ExperienceCardProps) {
       </p>
 
       <p className="mt-2 text-sm text-vento-muted">{location}</p>
+
+      <p className="mt-1 text-sm text-vento-muted">
+        Cerca de{" "}
+        {distanceKm.toLocaleString("pt-PT", {
+          maximumFractionDigits: 1,
+        })}{" "}
+        km em linha reta do ponto de demonstração
+      </p>
 
       {kind === "event" && (
         <p className="mt-1 text-sm text-vento-muted">

@@ -1,3 +1,5 @@
+import type { Coordinates } from "./location";
+
 export type Experience = {
   id: string;
   title: string;
@@ -7,4 +9,5 @@ export type Experience = {
   description: string;
   sourceUrl?: string;
   startsAt?: string;
+  coordinates: Coordinates;
 };

@@ -1,11 +1,19 @@
 import ExperienceCard from "./ExperienceCard";
+
 import type { Experience } from "../types/experience";
+import type { Coordinates } from "../types/location";
+
+import { calculateDistanceKm } from "../utils/distance";
 
 type ResultsPanelProps = {
   experiences: Experience[];
+  referenceCoordinates: Coordinates;
 };
 
-function ResultsPanel({ experiences }: ResultsPanelProps) {
+function ResultsPanel({
+  experiences,
+  referenceCoordinates,
+}: ResultsPanelProps) {
   return (
     <section
       aria-labelledby="results-title"
@@ -36,7 +44,13 @@ function ResultsPanel({ experiences }: ResultsPanelProps) {
       <ul className="mt-4 flex flex-col gap-4">
         {experiences.map((experience) => (
           <li key={experience.id}>
-            <ExperienceCard experience={experience} />
+            <ExperienceCard
+              experience={experience}
+              distanceKm={calculateDistanceKm(
+                referenceCoordinates,
+                experience.coordinates,
+              )}
+            />
           </li>
         ))}
       </ul>

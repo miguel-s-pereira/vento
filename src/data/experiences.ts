@@ -10,6 +10,10 @@ export const experiences: Experience[] = [
     description:
       "Concerto fictício criado para demonstrar a apresentação de acontecimentos no Vento.",
     startsAt: "2026-10-24T21:30:00+01:00",
+    coordinates: {
+      latitude: 40.902,
+      longitude: -8.49,
+    },
   },
   {
     id: "oficina-demo",
@@ -20,6 +24,10 @@ export const experiences: Experience[] = [
     description:
       "Oficina fictícia de expressão artística, usada para testar a descoberta de atividades.",
     startsAt: "2026-10-25T15:00:00+00:00",
+    coordinates: {
+      latitude: 40.91,
+      longitude: -8.49,
+    },
   },
   {
     id: "espaco-cultural-demo",
@@ -29,5 +37,9 @@ export const experiences: Experience[] = [
     kind: "place",
     description:
       "Espaço cultural fictício, usado para demonstrar a apresentação de locais permanentes.",
+    coordinates: {
+      latitude: 40.93,
+      longitude: -8.49,
+    },
   },
 ];

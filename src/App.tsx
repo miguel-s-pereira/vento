@@ -7,6 +7,7 @@ import DateFilter from "./components/DateFilter";
 import InterestFilter from "./components/InterestFilter";
 
 import { experiences } from "./data/experiences";
+import { defaultReferenceLocation } from "./data/referenceLocations";
 
 import { formatDateForInput } from "./utils/date";
 
@@ -46,7 +47,7 @@ function App() {
 
   return (
     <div className="min-h-screen bg-vento-bg">
-      <AppHeader location="São João da Madeira, Portugal" />
+      <AppHeader location={defaultReferenceLocation.label} />
 
       <main className="p-4">
         <p className="mb-4 rounded-xl bg-vento-surface px-3 py-2 text-sm text-vento-muted">
@@ -87,7 +88,10 @@ function App() {
         </section>
 
         <div className="mt-6">
-          <ResultsPanel experiences={filteredExperiences} />
+          <ResultsPanel
+            experiences={filteredExperiences}
+            referenceCoordinates={defaultReferenceLocation.coordinates}
+          />
         </div>
       </main>
     </div>
