@@ -22,7 +22,7 @@ function ExperienceMap({
   selectedExperienceId,
 }: ExperienceMapProps) {
   return (
-    <section aria-labelledby="map-title">
+    <section id="experience-map" aria-labelledby="map-title" tabIndex={-1}>
       <h2 id="map-title" className="mb-3 text-xl font-semibold text-vento-text">
         Mapa de experiências
       </h2>
@@ -32,6 +32,13 @@ function ExperienceMap({
         distâncias. Quando escolhes um raio, o círculo delimita a área de
         pesquisa em linha reta.
       </p>
+
+      <a
+        href="#experience-results"
+        className="mb-3 inline-flex min-h-11 items-center rounded-lg text-sm font-medium text-vento-yellow underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-vento-yellow"
+      >
+        Consultar resultados
+      </a>
 
       <MapContainer
         center={[referenceCoordinates.latitude, referenceCoordinates.longitude]}
