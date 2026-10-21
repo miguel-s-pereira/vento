@@ -70,6 +70,7 @@ function App() {
             <InterestFilter
               selectedCategories={selectedCategories}
               onToggleCategory={toggleCategory}
+              onClear={() => setSelectedCategories([])}
             />
           </div>
 
