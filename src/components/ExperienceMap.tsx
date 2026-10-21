@@ -55,7 +55,7 @@ function ExperienceMap({
       </div>
 
       <div className="relative">
-        <p className="pointer-events-none absolute left-3 right-3 top-24 z-10 w-fit max-w-[calc(100%-1.5rem)] rounded-full border border-vento-yellow/30 bg-vento-surface/90 px-3 py-2 text-xs text-vento-text">
+        <p className="pointer-events-none absolute left-3 right-3 top-28 z-10 w-fit max-w-[calc(100%-1.5rem)] rounded-full border border-vento-yellow/30 bg-vento-surface/90 px-3 py-2 text-xs text-vento-text">
           Demonstração — São João da Madeira
         </p>
         <MapContainer
@@ -66,13 +66,14 @@ function ExperienceMap({
           zoom={14}
           scrollWheelZoom={false}
           attributionControl={false}
-          className="relative z-0 h-[55dvh] min-h-80 rounded-t-2xl"
+          className="vento-map relative z-0 h-[55dvh] min-h-80 rounded-t-2xl"
         >
           <AttributionControl position="topright" />
           <MapCenterUpdater coordinates={referenceCoordinates} />
           <TileLayer
-            url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
-            attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+            url="https://tiles.stadiamaps.com/tiles/alidade_smooth_dark/{z}/{x}/{y}{r}.png"
+            maxZoom={20}
+            attribution='&copy; <a href="https://stadiamaps.com/attribution/">Stadia Maps</a> &copy; <a href="https://openmaptiles.org/">OpenMapTiles</a> &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
           />
           {radiusKm !== null && (
             <Circle
