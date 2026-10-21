@@ -15,15 +15,19 @@ const experienceIcon = new Icon({
 
 type ExperienceMarkerProps = {
   experience: Experience;
+  onSelect: (id: string) => void;
 };
 
-function ExperienceMarker({ experience }: ExperienceMarkerProps) {
+function ExperienceMarker({ experience, onSelect }: ExperienceMarkerProps) {
   return (
     <Marker
       position={[
         experience.coordinates.latitude,
         experience.coordinates.longitude,
       ]}
+      eventHandlers={{
+        click: () => onSelect(experience.id),
+      }}
       icon={experienceIcon}
       alt={experience.title}
       title={experience.title}

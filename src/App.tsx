@@ -24,6 +24,9 @@ function App() {
   const [selectedLocationId, setSelectedLocationId] = useState(
     defaultReferenceLocation.id,
   );
+  const [selectedExperienceId, setSelectedExperienceId] = useState<
+    string | null
+  >(null);
 
   const selectedLocation =
     referenceLocations.find((location) => location.id === selectedLocationId) ??
@@ -52,6 +55,15 @@ function App() {
 
     return matchesCategory && matchesDate && matchesRadius;
   });
+
+  if (
+    selectedExperienceId !== null &&
+    !filteredExperiences.some(
+      (experience) => experience.id === selectedExperienceId,
+    )
+  ) {
+    setSelectedExperienceId(null);
+  }
 
   function toggleCategory(category: string) {
     setSelectedCategories((current) =>
@@ -83,6 +95,7 @@ function App() {
             referenceCoordinates={selectedLocation.coordinates}
             experiences={filteredExperiences}
             radiusKm={selectedRadiusKm}
+            onSelectExperience={setSelectedExperienceId}
           />
         </div>
         <section aria-labelledby="filters-title" className="mt-6">
@@ -136,6 +149,7 @@ function App() {
           <ResultsPanel
             experiences={filteredExperiences}
             referenceCoordinates={selectedLocation.coordinates}
+            selectedExperienceId={selectedExperienceId}
           />
         </div>
       </main>

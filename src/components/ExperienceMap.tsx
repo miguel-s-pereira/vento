@@ -10,12 +10,14 @@ type ExperienceMapProps = {
   referenceCoordinates: Coordinates;
   experiences: Experience[];
   radiusKm: number | null;
+  onSelectExperience: (id: string) => void;
 };
 
 function ExperienceMap({
   referenceCoordinates,
   experiences,
   radiusKm,
+  onSelectExperience,
 }: ExperienceMapProps) {
   return (
     <section aria-labelledby="map-title">
@@ -70,7 +72,11 @@ function ExperienceMap({
           interactive={false}
         />
         {experiences.map((experience) => (
-          <ExperienceMarker key={experience.id} experience={experience} />
+          <ExperienceMarker
+            key={experience.id}
+            experience={experience}
+            onSelect={onSelectExperience}
+          />
         ))}
       </MapContainer>
     </section>

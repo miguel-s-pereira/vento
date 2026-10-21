@@ -8,11 +8,13 @@ import { calculateDistanceKm } from "../utils/distance";
 type ResultsPanelProps = {
   experiences: Experience[];
   referenceCoordinates: Coordinates;
+  selectedExperienceId: string | null;
 };
 
 function ResultsPanel({
   experiences,
   referenceCoordinates,
+  selectedExperienceId,
 }: ResultsPanelProps) {
   return (
     <section
@@ -43,7 +45,19 @@ function ResultsPanel({
 
       <ul className="mt-4 flex flex-col gap-4">
         {experiences.map((experience) => (
-          <li key={experience.id}>
+          <li
+            key={experience.id}
+            className={
+              experience.id === selectedExperienceId
+                ? "rounded-xl ring-2 ring-vento-yellow"
+                : ""
+            }
+          >
+            {experience.id === selectedExperienceId && (
+              <p className="px-4 py-2 text-sm font-medium text-vento-yellow">
+                Experiência selecionada no mapa
+              </p>
+            )}
             <ExperienceCard
               experience={experience}
               distanceKm={calculateDistanceKm(
