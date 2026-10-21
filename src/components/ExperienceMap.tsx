@@ -1,4 +1,10 @@
-import { Circle, CircleMarker, MapContainer, TileLayer } from "react-leaflet";
+import {
+  AttributionControl,
+  Circle,
+  CircleMarker,
+  MapContainer,
+  TileLayer,
+} from "react-leaflet";
 
 import MapCenterUpdater from "./MapCenterUpdater";
 import ExperienceMarker from "./ExperienceMarker";
@@ -44,8 +50,10 @@ function ExperienceMap({
         center={[referenceCoordinates.latitude, referenceCoordinates.longitude]}
         zoom={14}
         scrollWheelZoom={false}
-        className="relative z-0 h-80 rounded-2xl"
+        attributionControl={false}
+        className="relative z-0 h-80 rounded-t-2xl"
       >
+        <AttributionControl position="topright" />
         <MapCenterUpdater coordinates={referenceCoordinates} />
         <TileLayer
           url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"

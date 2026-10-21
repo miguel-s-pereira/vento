@@ -21,7 +21,7 @@ function ResultsPanel({
   return (
     <section
       aria-labelledby="results-title"
-      className="rounded-2xl bg-vento-surface p-4"
+      className="rounded-t-3xl rounded-b-2xl bg-vento-surface p-4"
       id="experience-results"
       tabIndex={-1}
     >

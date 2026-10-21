@@ -95,15 +95,7 @@ function App() {
         <h1 className="text-2xl font-bold text-vento-text">
           Descobre experiências à tua volta.
         </h1>
-        <div className="mt-6">
-          <ExperienceMap
-            referenceCoordinates={selectedLocation.coordinates}
-            experiences={filteredExperiences}
-            radiusKm={selectedRadiusKm}
-            onSelectExperience={setSelectedExperienceId}
-            selectedExperienceId={selectedExperienceId}
-          />
-        </div>
+
         <section aria-labelledby="filters-title" className="mt-6">
           <h2
             id="filters-title"
@@ -167,6 +159,16 @@ function App() {
         </section>
 
         <div className="mt-6">
+          <ExperienceMap
+            referenceCoordinates={selectedLocation.coordinates}
+            experiences={filteredExperiences}
+            radiusKm={selectedRadiusKm}
+            onSelectExperience={setSelectedExperienceId}
+            selectedExperienceId={selectedExperienceId}
+          />
+        </div>
+
+        <div className="relative z-10 -mt-4">
           <ResultsPanel
             experiences={filteredExperiences}
             referenceCoordinates={selectedLocation.coordinates}
