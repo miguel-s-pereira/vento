@@ -13,6 +13,7 @@ type ResultsPanelProps = {
   referenceCoordinates: Coordinates;
   selectedExperienceId: string | null;
   onSelectExperience: (id: string) => void;
+  onOpenDetails: (id: string) => void;
 };
 
 function ResultsPanel({
@@ -20,6 +21,7 @@ function ResultsPanel({
   referenceCoordinates,
   selectedExperienceId,
   onSelectExperience,
+  onOpenDetails,
 }: ResultsPanelProps) {
   const [isExpanded, setIsExpanded] = useState(false);
 
@@ -98,6 +100,7 @@ function ResultsPanel({
                   experience.coordinates,
                 )}
                 onSelect={onSelectExperience}
+                onOpenDetails={onOpenDetails}
               />
             </li>
           ))}

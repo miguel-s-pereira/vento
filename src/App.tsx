@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import AppHeader from "./components/AppHeader";
 import ExperienceMap from "./components/ExperienceMap";
@@ -7,6 +7,7 @@ import DateFilter from "./components/DateFilter";
 import InterestFilter from "./components/InterestFilter";
 import RadiusFilter from "./components/RadiusFilter";
 import LocationSelector from "./components/LocationSelector";
+import ExperienceDetails from "./components/ExperienceDetails";
 
 import { experiences } from "./data/experiences";
 import {
@@ -27,10 +28,18 @@ function App() {
   const [selectedExperienceId, setSelectedExperienceId] = useState<
     string | null
   >(null);
+  const [detailsExperienceId, setDetailsExperienceId] = useState<string | null>(
+    null,
+  );
+  const detailsTriggerRef = useRef<HTMLElement | null>(null);
 
   const selectedLocation =
     referenceLocations.find((location) => location.id === selectedLocationId) ??
     defaultReferenceLocation;
+
+  const detailsExperience = experiences.find(
+    (experience) => experience.id === detailsExperienceId,
+  );
 
   const filteredExperiences = experiences.filter((experience) => {
     const matchesCategory =
@@ -84,11 +93,30 @@ function App() {
     (selectedDate !== "" ? 1 : 0) +
     (selectedRadiusKm !== null ? 1 : 0);
 
+  function openDetails(id: string) {
+    const activeElement = document.activeElement;
+
+    detailsTriggerRef.current =
+      activeElement instanceof HTMLElement ? activeElement : null;
+
+    setDetailsExperienceId(id);
+  }
+
+  useEffect(() => {
+    if (detailsExperienceId === null) {
+      detailsTriggerRef.current?.focus({ preventScroll: true });
+      detailsTriggerRef.current = null;
+    }
+  }, [detailsExperienceId]);
+
   return (
     <div className="flex h-dvh flex-col bg-vento-bg">
       <AppHeader location={selectedLocation.label} />
 
-      <main className="flex min-h-0 flex-1 flex-col overflow-y-auto p-4">
+      <main
+        hidden={detailsExperience !== undefined}
+        className="flex min-h-0 flex-1 flex-col overflow-y-auto p-4"
+      >
         <h1 className="sr-only">Descobre experiências à tua volta.</h1>
 
         <section aria-labelledby="filters-title" className="mt-0">
@@ -165,10 +193,19 @@ function App() {
               referenceCoordinates={selectedLocation.coordinates}
               selectedExperienceId={selectedExperienceId}
               onSelectExperience={setSelectedExperienceId}
+              onOpenDetails={openDetails}
             />
           </div>
         </div>
       </main>
+      {detailsExperience && (
+        <main className="min-h-0 flex-1 overflow-y-auto">
+          <ExperienceDetails
+            experience={detailsExperience}
+            onBack={() => setDetailsExperienceId(null)}
+          />
+        </main>
+      )}
     </div>
   );
 }

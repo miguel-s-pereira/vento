@@ -4,12 +4,14 @@ type ExperienceCardProps = {
   experience: Experience;
   distanceKm: number;
   onSelect: (id: string) => void;
+  onOpenDetails: (id: string) => void;
 };
 
 function ExperienceCard({
   experience,
   distanceKm,
   onSelect,
+  onOpenDetails,
 }: ExperienceCardProps) {
   const { title, category, location, kind, description, sourceUrl, startsAt } =
     experience;
@@ -79,6 +81,14 @@ function ExperienceCard({
         className="mt-4 min-h-11 rounded-full bg-vento-surface px-4 py-2 text-sm font-medium text-vento-yellow focus-visible:outline-2 focus-visible:outline-vento-yellow"
       >
         Selecionar experiência
+      </button>
+
+      <button
+        type="button"
+        onClick={() => onOpenDetails(experience.id)}
+        className="mt-3 flex min-h-11 w-full items-center justify-center rounded-full bg-vento-yellow px-4 py-2 text-sm font-semibold text-vento-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vento-yellow"
+      >
+        Ver detalhes
       </button>
 
       <details className="mt-4 border-t border-vento-muted/20 pt-2">
