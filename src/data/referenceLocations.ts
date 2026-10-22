@@ -7,6 +7,7 @@ export const defaultReferenceLocation: ReferenceLocation = {
     latitude: 40.9,
     longitude: -8.49,
   },
+  shortLabel: "Ponto A · Demo",
 };
 
 export const referenceLocations: ReferenceLocation[] = [
@@ -18,5 +19,6 @@ export const referenceLocations: ReferenceLocation[] = [
       latitude: 40.92,
       longitude: -8.49,
     },
+    shortLabel: "Ponto B · Demo",
   },
 ];

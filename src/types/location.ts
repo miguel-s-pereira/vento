@@ -7,4 +7,5 @@ export type ReferenceLocation = {
   id: string;
   label: string;
   coordinates: Coordinates;
+  shortLabel: string;
 };

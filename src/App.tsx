@@ -129,7 +129,7 @@ function App() {
   }
 
   return (
-    <div className="flex h-dvh flex-col bg-vento-bg">
+    <div className="flex h-dvh flex-col bg-vento-bg font-sans antialiased">
       <AppHeader location={selectedLocation.label} />
 
       <main
@@ -165,7 +165,11 @@ function App() {
           />
         )}
 
-        <div className="relative min-h-0 flex-1">
+        <div
+          className={`relative min-h-0 flex-1 ${
+            isFiltersOpen ? "blur-sm" : ""
+          }`}
+        >
           <ExperienceMap
             referenceCoordinates={selectedLocation.coordinates}
             experiences={filteredExperiences}

@@ -9,6 +9,8 @@
 
   --color-vento-text: #e3e2e6;
   --color-vento-muted: #b5b8c0;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
 }
 
 .vento-map .leaflet-top.leaflet-right {
