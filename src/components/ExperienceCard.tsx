@@ -24,9 +24,26 @@ function ExperienceCard({
 
   return (
     <article className="rounded-xl bg-vento-elevated p-4">
-      <p className="inline-flex rounded-full bg-vento-yellow/10 px-3 py-1 text-sm font-medium text-vento-yellow">
-        {category}
-      </p>
+      {experience.image ? (
+        <div className="relative mb-3">
+          <img
+            src={experience.image.src}
+            alt={experience.image.alt}
+            width={640}
+            height={400}
+            loading="lazy"
+            className="aspect-[16/10] w-full rounded-xl object-cover"
+          />
+
+          <p className="absolute left-2 top-2 rounded-full bg-vento-bg/90 px-3 py-1 text-xs font-medium text-vento-yellow">
+            {category}
+          </p>
+        </div>
+      ) : (
+        <p className="inline-flex rounded-full bg-vento-yellow/10 px-3 py-1 text-sm font-medium text-vento-yellow">
+          {category}
+        </p>
+      )}
 
       <h3 className="mt-2 text-lg font-semibold leading-snug text-vento-text">
         {title}
@@ -43,7 +60,7 @@ function ExperienceCard({
         {distanceKm.toLocaleString("pt-PT", {
           maximumFractionDigits: 1,
         })}{" "}
-        km em linha reta do ponto de demonstração
+        km em linha reta da referência
       </p>
 
       {kind === "event" && (
