@@ -14,6 +14,14 @@ function ExperienceDetails({ experience, onBack }: ExperienceDetailsProps) {
     titleRef.current?.focus();
   }, [experience.id]);
 
+  const formattedStart = experience.startsAt
+    ? new Intl.DateTimeFormat("pt-PT", {
+        dateStyle: "medium",
+        timeStyle: "short",
+        timeZone: "Europe/Lisbon",
+      }).format(new Date(experience.startsAt))
+    : null;
+
   return (
     <article className="p-4 text-vento-text">
       <button
@@ -23,6 +31,16 @@ function ExperienceDetails({ experience, onBack }: ExperienceDetailsProps) {
       >
         Voltar à exploração
       </button>
+
+      {experience.image && (
+        <img
+          src={experience.image.src}
+          alt={experience.image.alt}
+          width={640}
+          height={400}
+          className="mb-4 aspect-[16/10] w-full rounded-2xl object-cover"
+        />
+      )}
 
       <p className="text-sm font-medium text-vento-yellow">
         {experience.category}
@@ -40,7 +58,43 @@ function ExperienceDetails({ experience, onBack }: ExperienceDetailsProps) {
         Experiência fictícia de demonstração.
       </p>
 
-      <p className="mt-6 leading-relaxed">{experience.description}</p>
+      <div className="mt-4 space-y-2 text-sm text-vento-muted">
+        <p>
+          {experience.kind === "event" ? "Acontecimento" : "Local permanente"}
+        </p>
+        <p>{experience.location}</p>
+
+        {experience.kind === "event" && (
+          <p>
+            {formattedStart ? (
+              <time dateTime={experience.startsAt}>{formattedStart}</time>
+            ) : (
+              "Data e horário por definir"
+            )}
+          </p>
+        )}
+      </div>
+
+      <section className="mt-6" aria-labelledby="description-title">
+        <h2 id="description-title" className="text-lg font-semibold">
+          Sobre esta experiência
+        </h2>
+
+        <p className="mt-2 leading-relaxed">{experience.description}</p>
+
+        {experience.sourceUrl ? (
+          <a
+            href={experience.sourceUrl}
+            className="mt-4 inline-flex min-h-11 items-center rounded-lg text-sm font-medium text-vento-yellow underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-vento-yellow"
+          >
+            Consultar fonte original
+          </a>
+        ) : (
+          <p className="mt-4 text-sm text-vento-muted">
+            Exemplo fictício, sem fonte original.
+          </p>
+        )}
+      </section>
     </article>
   );
 }
