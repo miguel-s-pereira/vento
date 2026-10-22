@@ -116,12 +116,14 @@ function ResultsPanel({
         </button>
       )}
 
-      <a
-        href="#experience-map"
-        className="mt-4 inline-flex min-h-11 items-center rounded-full bg-vento-yellow px-4 py-2 text-sm font-semibold text-vento-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vento-yellow"
-      >
-        Voltar ao mapa
-      </a>
+      {isExpanded && (
+        <a
+          href="#experience-map"
+          className="mt-4 inline-flex min-h-11 items-center rounded-full bg-vento-yellow px-4 py-2 text-sm font-semibold text-vento-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vento-yellow"
+        >
+          Voltar ao mapa
+        </a>
+      )}
     </section>
   );
 }

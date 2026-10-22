@@ -85,10 +85,10 @@ function App() {
     (selectedRadiusKm !== null ? 1 : 0);
 
   return (
-    <div className="min-h-screen bg-vento-bg">
+    <div className="flex h-dvh flex-col bg-vento-bg">
       <AppHeader location={selectedLocation.label} />
 
-      <main className="p-4">
+      <main className="flex min-h-0 flex-1 flex-col overflow-y-auto p-4">
         <h1 className="sr-only">Descobre experiências à tua volta.</h1>
 
         <section aria-labelledby="filters-title" className="mt-0">
@@ -150,7 +150,7 @@ function App() {
           </details>
         </section>
 
-        <div className="mt-3">
+        <div className="mt-3 flex min-h-0 flex-1 flex-col">
           <ExperienceMap
             referenceCoordinates={selectedLocation.coordinates}
             experiences={filteredExperiences}
@@ -158,15 +158,15 @@ function App() {
             onSelectExperience={setSelectedExperienceId}
             selectedExperienceId={selectedExperienceId}
           />
-        </div>
 
-        <div className="relative z-10 -mt-4">
-          <ResultsPanel
-            experiences={filteredExperiences}
-            referenceCoordinates={selectedLocation.coordinates}
-            selectedExperienceId={selectedExperienceId}
-            onSelectExperience={setSelectedExperienceId}
-          />
+          <div className="relative z-10 -mt-4 max-h-[40dvh] shrink-0 overflow-y-auto">
+            <ResultsPanel
+              experiences={filteredExperiences}
+              referenceCoordinates={selectedLocation.coordinates}
+              selectedExperienceId={selectedExperienceId}
+              onSelectExperience={setSelectedExperienceId}
+            />
+          </div>
         </div>
       </main>
     </div>

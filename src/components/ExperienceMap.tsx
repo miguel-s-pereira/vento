@@ -8,6 +8,7 @@ import {
 
 import MapCenterUpdater from "./MapCenterUpdater";
 import ExperienceMarker from "./ExperienceMarker";
+import MapSizeUpdater from "./MapSizeUpdater";
 
 import type { Coordinates } from "../types/location";
 import type { Experience } from "../types/experience";
@@ -28,7 +29,7 @@ function ExperienceMap({
   selectedExperienceId,
 }: ExperienceMapProps) {
   return (
-    <section id="experience-map" aria-labelledby="map-title" tabIndex={-1}>
+    <section id="experience-map" aria-labelledby="map-title" tabIndex={-1} className="flex flex-1 flex-col">
       <h2 id="map-title" className="sr-only">
         Mapa de experiências
       </h2>
@@ -54,7 +55,7 @@ function ExperienceMap({
         </a>
       </div>
 
-      <div className="relative">
+      <div className="relative min-h-72 flex-1">
         <p className="pointer-events-none absolute left-3 right-3 top-28 z-10 w-fit max-w-[calc(100%-1.5rem)] rounded-full border border-vento-yellow/30 bg-vento-surface/90 px-3 py-2 text-xs text-vento-text">
           Demonstração — São João da Madeira
         </p>
@@ -66,10 +67,11 @@ function ExperienceMap({
           zoom={14}
           scrollWheelZoom={false}
           attributionControl={false}
-          className="vento-map relative z-0 h-[55dvh] min-h-80 rounded-t-2xl"
+          className="vento-map relative z-0 h-full min-h-72 rounded-t-2xl"
         >
           <AttributionControl position="topright" />
           <MapCenterUpdater coordinates={referenceCoordinates} />
+          <MapSizeUpdater />
           <TileLayer
             url="https://tiles.stadiamaps.com/tiles/alidade_smooth_dark/{z}/{x}/{y}{r}.png"
             maxZoom={20}
