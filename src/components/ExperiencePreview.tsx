@@ -3,16 +3,16 @@ import type { Experience } from "../types/experience";
 type ExperiencePreviewProps = {
   experience: Experience;
   distanceKm: number;
-  onSelect: (id: string) => void;
+  onOpenDetails: (id: string) => void;
 };
 
 function ExperiencePreview({
   experience,
   distanceKm,
-  onSelect,
+  onOpenDetails,
 }: ExperiencePreviewProps) {
   return (
-    <article className="flex items-center gap-3 rounded-2xl bg-vento-elevated p-3">
+    <article className="flex flex-wrap items-center gap-3 rounded-2xl bg-vento-elevated p-3">
       {experience.image && (
         <img
           src={experience.image.src}
@@ -44,11 +44,11 @@ function ExperiencePreview({
 
       <button
         type="button"
-        onClick={() => onSelect(experience.id)}
-        aria-label={`Selecionar ${experience.title}`}
-        className="flex size-11 shrink-0 items-center justify-center rounded-full bg-vento-surface text-xl text-vento-yellow focus-visible:outline-2 focus-visible:outline-vento-yellow"
+        onClick={() => onOpenDetails(experience.id)}
+        aria-label={`Ver detalhes de ${experience.title}`}
+        className="flex min-h-11 w-full items-center justify-center rounded-full bg-vento-surface px-3 text-sm font-medium text-vento-yellow focus-visible:outline-2 focus-visible:outline-vento-yellow"
       >
-        <span aria-hidden="true">→</span>
+        <span>Ver detalhes</span>
       </button>
     </article>
   );

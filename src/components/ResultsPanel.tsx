@@ -72,7 +72,7 @@ function ResultsPanel({
               referenceCoordinates,
               previewExperience.coordinates,
             )}
-            onSelect={onSelectExperience}
+            onOpenDetails={onOpenDetails}
           />
         </div>
       )}

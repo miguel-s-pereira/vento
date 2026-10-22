@@ -2,12 +2,23 @@ import { useEffect, useRef } from "react";
 
 import type { Experience } from "../types/experience";
 
+import { formatExperienceDate } from "../utils/date";
+
 type ExperienceDetailsProps = {
   experience: Experience;
+  distanceKm: number;
+  referenceLabel: string;
+  onShowOnMap: (id: string) => void;
   onBack: () => void;
 };
 
-function ExperienceDetails({ experience, onBack }: ExperienceDetailsProps) {
+function ExperienceDetails({
+  experience,
+  distanceKm,
+  referenceLabel,
+  onShowOnMap,
+  onBack,
+}: ExperienceDetailsProps) {
   const titleRef = useRef<HTMLHeadingElement | null>(null);
 
   useEffect(() => {
@@ -15,11 +26,7 @@ function ExperienceDetails({ experience, onBack }: ExperienceDetailsProps) {
   }, [experience.id]);
 
   const formattedStart = experience.startsAt
-    ? new Intl.DateTimeFormat("pt-PT", {
-        dateStyle: "medium",
-        timeStyle: "short",
-        timeZone: "Europe/Lisbon",
-      }).format(new Date(experience.startsAt))
+    ? formatExperienceDate(experience.startsAt)
     : null;
 
   return (
@@ -64,6 +71,18 @@ function ExperienceDetails({ experience, onBack }: ExperienceDetailsProps) {
         </p>
         <p>{experience.location}</p>
 
+        <div className="space-y-1">
+          <p>
+            Cerca de{" "}
+            {distanceKm.toLocaleString("pt-PT", {
+              maximumFractionDigits: 1,
+            })}{" "}
+            km em linha reta da referência
+          </p>
+
+          <p className="text-xs">Referência: {referenceLabel}</p>
+        </div>
+
         {experience.kind === "event" && (
           <p>
             {formattedStart ? (
@@ -75,7 +94,18 @@ function ExperienceDetails({ experience, onBack }: ExperienceDetailsProps) {
         )}
       </div>
 
-      <section className="mt-6 rounded-2xl bg-vento-surface p-4" aria-labelledby="description-title">
+      <button
+        type="button"
+        onClick={() => onShowOnMap(experience.id)}
+        className="mt-4 min-h-11 rounded-full bg-vento-yellow px-4 py-2 text-sm font-semibold text-vento-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vento-yellow"
+      >
+        Ver no mapa
+      </button>
+
+      <section
+        className="mt-6 rounded-2xl bg-vento-surface p-4"
+        aria-labelledby="description-title"
+      >
         <h2 id="description-title" className="text-lg font-semibold">
           Sobre esta experiência
         </h2>

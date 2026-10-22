@@ -1,5 +1,7 @@
 import type { Experience } from "../types/experience";
 
+import { formatExperienceDate } from "../utils/date";
+
 type ExperienceCardProps = {
   experience: Experience;
   distanceKm: number;
@@ -16,13 +18,7 @@ function ExperienceCard({
   const { title, category, location, kind, description, sourceUrl, startsAt } =
     experience;
 
-  const formattedStart = startsAt
-    ? new Intl.DateTimeFormat("pt-PT", {
-        dateStyle: "medium",
-        timeStyle: "short",
-        timeZone: "Europe/Lisbon",
-      }).format(new Date(startsAt))
-    : null;
+  const formattedStart = startsAt ? formatExperienceDate(startsAt) : null;
 
   return (
     <article className="rounded-xl bg-vento-elevated p-4">

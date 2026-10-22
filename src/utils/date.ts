@@ -1,3 +1,5 @@
+import type { DateRange } from "../types/dateFilter";
+
 export function formatDateForInput(date: Date): string {
   return new Intl.DateTimeFormat("sv-SE", {
     timeZone: "Europe/Lisbon",
@@ -5,4 +7,30 @@ export function formatDateForInput(date: Date): string {
     month: "2-digit",
     day: "2-digit",
   }).format(date);
+}
+
+export function formatExperienceDate(value: string): string {
+  return new Intl.DateTimeFormat("pt-PT", {
+    dateStyle: "medium",
+    timeStyle: "short",
+    timeZone: "Europe/Lisbon",
+  }).format(new Date(value));
+}
+
+export function getWeekendRange(referenceDate: Date): DateRange {
+  const today = formatDateForInput(referenceDate);
+  const saturday = new Date(`${today}T00:00:00Z`);
+  const weekday = saturday.getUTCDay();
+
+  const daysUntilSaturday = weekday === 0 ? -1 : 6 - weekday;
+
+  saturday.setUTCDate(saturday.getUTCDate() + daysUntilSaturday);
+
+  const sunday = new Date(saturday);
+  sunday.setUTCDate(sunday.getUTCDate() + 1);
+
+  return {
+    start: saturday.toISOString().slice(0, 10),
+    end: sunday.toISOString().slice(0, 10),
+  };
 }

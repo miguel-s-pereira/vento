@@ -19,6 +19,7 @@ type ExperienceMapProps = {
   radiusKm: number | null;
   onSelectExperience: (id: string) => void;
   selectedExperienceId: string | null;
+  mapFocusRequest: number;
 };
 
 function ExperienceMap({
@@ -27,9 +28,15 @@ function ExperienceMap({
   radiusKm,
   onSelectExperience,
   selectedExperienceId,
+  mapFocusRequest,
 }: ExperienceMapProps) {
   return (
-    <section id="experience-map" aria-labelledby="map-title" tabIndex={-1} className="flex flex-1 flex-col">
+    <section
+      id="experience-map"
+      aria-labelledby="map-title"
+      tabIndex={-1}
+      className="flex flex-1 flex-col"
+    >
       <h2 id="map-title" className="sr-only">
         Mapa de experiências
       </h2>
@@ -112,6 +119,7 @@ function ExperienceMap({
               experience={experience}
               onSelect={onSelectExperience}
               isSelected={experience.id === selectedExperienceId}
+              mapFocusRequest={mapFocusRequest}
             />
           ))}
         </MapContainer>

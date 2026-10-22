@@ -15,12 +15,16 @@ import {
   referenceLocations,
 } from "./data/referenceLocations";
 
+import type { DateRange } from "./types/dateFilter";
+
 import { formatDateForInput } from "./utils/date";
 import { calculateDistanceKm } from "./utils/distance";
 
 function App() {
   const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
-  const [selectedDate, setSelectedDate] = useState("");
+  const [selectedDateRange, setSelectedDateRange] = useState<DateRange | null>(
+    null,
+  );
   const [selectedRadiusKm, setSelectedRadiusKm] = useState<number | null>(null);
   const [selectedLocationId, setSelectedLocationId] = useState(
     defaultReferenceLocation.id,
@@ -31,7 +35,8 @@ function App() {
   const [detailsExperienceId, setDetailsExperienceId] = useState<string | null>(
     null,
   );
-  const detailsTriggerRef = useRef<HTMLElement | null>(null);
+  const [mapFocusRequest, setMapFocusRequest] = useState(0);
+  const returnFocusRef = useRef<HTMLElement | null>(null);
 
   const selectedLocation =
     referenceLocations.find((location) => location.id === selectedLocationId) ??
@@ -51,9 +56,11 @@ function App() {
       : null;
 
     const matchesDate =
-      selectedDate === "" ||
+      selectedDateRange === null ||
       experience.kind === "place" ||
-      eventDate === selectedDate;
+      (eventDate !== null &&
+        eventDate >= selectedDateRange.start &&
+        eventDate <= selectedDateRange.end);
 
     const matchesRadius =
       selectedRadiusKm === null ||
@@ -84,19 +91,19 @@ function App() {
 
   function clearFilters() {
     setSelectedCategories([]);
-    setSelectedDate("");
+    setSelectedDateRange(null);
     setSelectedRadiusKm(null);
   }
 
   const activeFilterCount =
     selectedCategories.length +
-    (selectedDate !== "" ? 1 : 0) +
+    (selectedDateRange !== null ? 1 : 0) +
     (selectedRadiusKm !== null ? 1 : 0);
 
   function openDetails(id: string) {
     const activeElement = document.activeElement;
 
-    detailsTriggerRef.current =
+    returnFocusRef.current =
       activeElement instanceof HTMLElement ? activeElement : null;
 
     setDetailsExperienceId(id);
@@ -104,10 +111,24 @@ function App() {
 
   useEffect(() => {
     if (detailsExperienceId === null) {
-      detailsTriggerRef.current?.focus({ preventScroll: true });
-      detailsTriggerRef.current = null;
+      const target = returnFocusRef.current;
+
+      target?.focus({ preventScroll: true });
+
+      if (target?.id === "experience-map") {
+        target.scrollIntoView({ block: "start" });
+      }
+      returnFocusRef.current = null;
     }
   }, [detailsExperienceId]);
+
+  function showExperienceOnMap(id: string) {
+    returnFocusRef.current = document.getElementById("experience-map");
+
+    setSelectedExperienceId(id);
+    setMapFocusRequest((current) => current + 1);
+    setDetailsExperienceId(null);
+  }
 
   return (
     <div className="flex h-dvh flex-col bg-vento-bg">
@@ -151,8 +172,8 @@ function App() {
               </div>
 
               <DateFilter
-                value={selectedDate}
-                onValueChange={setSelectedDate}
+                value={selectedDateRange}
+                onValueChange={setSelectedDateRange}
               />
 
               <div className="mb-4">
@@ -167,7 +188,7 @@ function App() {
                 onClick={clearFilters}
                 disabled={
                   selectedCategories.length === 0 &&
-                  selectedDate === "" &&
+                  selectedDateRange === null &&
                   selectedRadiusKm === null
                 }
                 className="min-h-11 rounded-full bg-vento-yellow px-4 py-2 text-sm font-semibold text-vento-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vento-yellow disabled:opacity-50"
@@ -185,6 +206,7 @@ function App() {
             radiusKm={selectedRadiusKm}
             onSelectExperience={setSelectedExperienceId}
             selectedExperienceId={selectedExperienceId}
+            mapFocusRequest={mapFocusRequest}
           />
 
           <div className="relative z-10 -mt-4 max-h-[40dvh] shrink-0 overflow-y-auto">
@@ -202,6 +224,12 @@ function App() {
         <main className="min-h-0 flex-1 overflow-y-auto">
           <ExperienceDetails
             experience={detailsExperience}
+            distanceKm={calculateDistanceKm(
+              selectedLocation.coordinates,
+              detailsExperience.coordinates,
+            )}
+            referenceLabel={selectedLocation.label}
+            onShowOnMap={showExperienceOnMap}
             onBack={() => setDetailsExperienceId(null)}
           />
         </main>

@@ -11,12 +11,14 @@ type ExperienceMarkerProps = {
   experience: Experience;
   onSelect: (id: string) => void;
   isSelected: boolean;
+  mapFocusRequest: number;
 };
 
 function ExperienceMarker({
   experience,
   onSelect,
   isSelected,
+  mapFocusRequest,
 }: ExperienceMarkerProps) {
   const markerRef = useRef<LeafletMarker | null>(null);
 
@@ -35,7 +37,7 @@ function ExperienceMarker({
     } else {
       marker.closePopup();
     }
-  }, [isSelected]);
+  }, [isSelected, mapFocusRequest]);
 
   return (
     <Marker
