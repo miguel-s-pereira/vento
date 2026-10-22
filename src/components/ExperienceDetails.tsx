@@ -27,7 +27,7 @@ function ExperienceDetails({ experience, onBack }: ExperienceDetailsProps) {
       <button
         type="button"
         onClick={onBack}
-        className="mb-6 min-h-11 rounded-full bg-vento-surface px-4 py-2 text-sm focus-visible:outline-2 focus-visible:outline-vento-yellow"
+        className="block mb-6 min-h-11 rounded-full bg-vento-surface px-4 py-2 text-sm focus-visible:outline-2 focus-visible:outline-vento-yellow"
       >
         Voltar à exploração
       </button>
@@ -42,7 +42,7 @@ function ExperienceDetails({ experience, onBack }: ExperienceDetailsProps) {
         />
       )}
 
-      <p className="text-sm font-medium text-vento-yellow">
+      <p className="inline-flex rounded-full bg-vento-yellow/10 px-3 py-1 text-sm font-medium text-vento-yellow">
         {experience.category}
       </p>
 
@@ -75,7 +75,7 @@ function ExperienceDetails({ experience, onBack }: ExperienceDetailsProps) {
         )}
       </div>
 
-      <section className="mt-6" aria-labelledby="description-title">
+      <section className="mt-6 rounded-2xl bg-vento-surface p-4" aria-labelledby="description-title">
         <h2 id="description-title" className="text-lg font-semibold">
           Sobre esta experiência
         </h2>
@@ -90,7 +90,7 @@ function ExperienceDetails({ experience, onBack }: ExperienceDetailsProps) {
             Consultar fonte original
           </a>
         ) : (
-          <p className="mt-4 text-sm text-vento-muted">
+          <p className="mt-4 border-t border-vento-muted/20 pt-4 text-sm text-vento-muted">
             Exemplo fictício, sem fonte original.
           </p>
         )}
