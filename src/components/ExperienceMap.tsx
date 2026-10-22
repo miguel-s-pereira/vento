@@ -35,35 +35,14 @@ function ExperienceMap({
       id="experience-map"
       aria-labelledby="map-title"
       tabIndex={-1}
-      className="flex flex-1 flex-col"
+      className="absolute inset-0 flex flex-col"
     >
       <h2 id="map-title" className="sr-only">
         Mapa de experiências
       </h2>
 
-      <div className="mb-3 flex flex-wrap items-start justify-between gap-3">
-        <details className="open:w-full">
-          <summary className="min-h-11 cursor-pointer rounded-lg py-3 text-sm text-vento-muted focus-visible:outline-2 focus-visible:outline-vento-yellow">
-            Legenda do mapa
-          </summary>
-
-          <p className="mt-2 text-sm text-vento-muted">
-            O ponto amarelo indica a referência de demonstração usada nas
-            distâncias. Quando escolhes um raio, o círculo delimita a área de
-            pesquisa em linha reta.
-          </p>
-        </details>
-
-        <a
-          href="#experience-results"
-          className="mb-3 inline-flex min-h-11 items-center rounded-lg text-sm font-medium text-vento-yellow underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-vento-yellow"
-        >
-          Consultar resultados
-        </a>
-      </div>
-
-      <div className="relative min-h-72 flex-1">
-        <p className="pointer-events-none absolute left-3 right-3 top-28 z-10 w-fit max-w-[calc(100%-1.5rem)] rounded-full border border-vento-yellow/30 bg-vento-surface/90 px-3 py-2 text-xs text-vento-text">
+      <div className="relative min-h-0 flex-1">
+        <p className="pointer-events-none absolute left-3 right-3 top-44 z-10 w-fit max-w-[calc(100%-1.5rem)] rounded-full border border-vento-yellow/30 bg-vento-surface/90 px-3 py-2 text-xs text-vento-text">
           Demonstração — São João da Madeira
         </p>
         <MapContainer

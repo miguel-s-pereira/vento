@@ -25,6 +25,7 @@ dist-ssr
 
 # Referências visuais locais
 /design-reference/
+code-reference/
 
 # Orientações e contexto locais
 /AGENTS.md

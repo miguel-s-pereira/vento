@@ -3,11 +3,8 @@ import { useEffect, useRef, useState } from "react";
 import AppHeader from "./components/AppHeader";
 import ExperienceMap from "./components/ExperienceMap";
 import ResultsPanel from "./components/ResultsPanel";
-import DateFilter from "./components/DateFilter";
-import InterestFilter from "./components/InterestFilter";
-import RadiusFilter from "./components/RadiusFilter";
-import LocationSelector from "./components/LocationSelector";
 import ExperienceDetails from "./components/ExperienceDetails";
+import FiltersPanel from "./components/FiltersPanel";
 
 import { experiences } from "./data/experiences";
 import {
@@ -36,6 +33,7 @@ function App() {
     null,
   );
   const [mapFocusRequest, setMapFocusRequest] = useState(0);
+  const [isFiltersOpen, setIsFiltersOpen] = useState(false);
   const returnFocusRef = useRef<HTMLElement | null>(null);
 
   const selectedLocation =
@@ -136,70 +134,38 @@ function App() {
 
       <main
         hidden={detailsExperience !== undefined}
-        className="flex min-h-0 flex-1 flex-col overflow-y-auto p-4"
+        className="relative flex min-h-0 flex-1 flex-col overflow-y-auto"
       >
         <h1 className="sr-only">Descobre experiências à tua volta.</h1>
 
-        <section aria-labelledby="filters-title" className="mt-0">
-          <h2 id="filters-title" className="sr-only">
-            Filtrar experiências
-          </h2>
+        {!isFiltersOpen && (
+          <button
+            type="button"
+            onClick={() => setIsFiltersOpen(true)}
+            className="absolute right-4 top-28 z-20 min-h-11 rounded-full bg-vento-surface px-4 text-sm font-medium text-vento-text"
+          >
+            Filtros ({activeFilterCount})
+          </button>
+        )}
 
-          <details>
-            <summary className="min-h-11 cursor-pointer rounded-xl bg-vento-surface px-4 py-3 text-sm font-semibold text-vento-text focus-visible:outline-2 focus-visible:outline-vento-yellow">
-              Ajustar filtros
-              <span className="ml-2 text-vento-yellow">
-                ({activeFilterCount}{" "}
-                {activeFilterCount === 1 ? "ativo" : "ativos"})
-              </span>
-            </summary>
+        {isFiltersOpen && (
+          <FiltersPanel
+            locations={referenceLocations}
+            selectedLocationId={selectedLocationId}
+            selectedCategories={selectedCategories}
+            selectedDateRange={selectedDateRange}
+            selectedRadiusKm={selectedRadiusKm}
+            onLocationChange={setSelectedLocationId}
+            onToggleCategory={toggleCategory}
+            onClearCategories={() => setSelectedCategories([])}
+            onDateChange={setSelectedDateRange}
+            onRadiusChange={setSelectedRadiusKm}
+            onClearFilters={clearFilters}
+            onClose={() => setIsFiltersOpen(false)}
+          />
+        )}
 
-            <div className="pt-4">
-              <div className="mb-4">
-                <LocationSelector
-                  locations={referenceLocations}
-                  value={selectedLocationId}
-                  onValueChange={setSelectedLocationId}
-                />
-              </div>
-
-              <div className="mb-4">
-                <InterestFilter
-                  selectedCategories={selectedCategories}
-                  onToggleCategory={toggleCategory}
-                  onClear={() => setSelectedCategories([])}
-                />
-              </div>
-
-              <DateFilter
-                value={selectedDateRange}
-                onValueChange={setSelectedDateRange}
-              />
-
-              <div className="mb-4">
-                <RadiusFilter
-                  value={selectedRadiusKm}
-                  onValueChange={setSelectedRadiusKm}
-                />
-              </div>
-
-              <button
-                type="button"
-                onClick={clearFilters}
-                disabled={
-                  selectedCategories.length === 0 &&
-                  selectedDateRange === null &&
-                  selectedRadiusKm === null
-                }
-                className="min-h-11 rounded-full bg-vento-yellow px-4 py-2 text-sm font-semibold text-vento-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vento-yellow disabled:opacity-50"
-              >
-                Limpar todos os filtros
-              </button>
-            </div>
-          </details>
-        </section>
-
-        <div className="mt-3 flex min-h-0 flex-1 flex-col">
+        <div className="relative min-h-0 flex-1">
           <ExperienceMap
             referenceCoordinates={selectedLocation.coordinates}
             experiences={filteredExperiences}
@@ -209,7 +175,7 @@ function App() {
             mapFocusRequest={mapFocusRequest}
           />
 
-          <div className="relative z-10 -mt-4 max-h-[40dvh] shrink-0 overflow-y-auto">
+          <div className="absolute bottom-0 left-3 right-3 z-10 max-h-[40dvh] overflow-y-auto rounded-t-3xl rounded-b-2xl">
             <ResultsPanel
               experiences={filteredExperiences}
               referenceCoordinates={selectedLocation.coordinates}

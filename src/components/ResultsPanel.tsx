@@ -36,10 +36,14 @@ function ResultsPanel({
       id="experience-results"
       tabIndex={-1}
     >
+      <div
+        aria-hidden="true"
+        className="mx-auto mb-4 h-1 w-9 rounded-full bg-vento-muted/40"
+      />
       <div className="flex items-center justify-between gap-3">
         <h2
           id="results-title"
-          className="text-xl font-semibold text-vento-text"
+          className="text-base font-semibold text-vento-text"
         >
           Experiências
         </h2>
@@ -113,7 +117,7 @@ function ResultsPanel({
           aria-expanded={isExpanded}
           aria-controls="expanded-results"
           onClick={() => setIsExpanded((current) => !current)}
-          className="mt-4 flex min-h-11 w-full items-center justify-center rounded-full bg-vento-elevated px-4 py-2 text-sm font-medium text-vento-text focus-visible:outline-2 focus-visible:outline-vento-yellow"
+          className="mt-3 flex min-h-11 w-full items-center justify-center rounded-lg px-2 py-2 text-sm font-medium text-vento-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vento-yellow"
         >
           {isExpanded ? "Recolher resultados" : "Ver todos os resultados"}
         </button>
