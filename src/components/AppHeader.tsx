@@ -7,26 +7,26 @@ type AppHeaderProps = {
 function AppHeader({ location }: AppHeaderProps) {
   return (
     <header className="relative z-40 shrink-0 bg-vento-bg">
-      <div className="flex h-16 items-center gap-3 px-4">
+      <div className="flex h-16 items-center gap-2 px-4">
         <BrandMark />
 
         <div className="min-w-0 flex-1">
           <div className="flex items-baseline gap-1.5">
-            <p className="text-base font-bold tracking-tight text-[#fff4dd]">
+            <p className="text-base font-semibold leading-[22px] tracking-[-0.01em] text-[#fff4dd]">
               Vento
             </p>
 
-            <p className="text-xs text-[#d0c6ae]">Explorar</p>
+            <p className="text-[11px] font-medium leading-[14px] tracking-[0.04em] text-[#d0c6ae]">Explorar</p>
           </div>
 
-          <p className="mt-0.5 flex items-center gap-1.5 text-xs text-[#d0c6ae]">
+          <p className="mt-0.5 flex items-center gap-1 text-[11px] font-medium leading-[14px] tracking-[0.04em] text-[#d0c6ae]">
             <svg
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
               strokeWidth="1.8"
               aria-hidden="true"
-              className="size-4 shrink-0 text-vento-yellow"
+              className="size-3.5 shrink-0 text-vento-yellow"
             >
               <path d="m21 3-6.5 18-4-7.5L3 9.5 21 3Z" strokeLinejoin="round" />
             </svg>

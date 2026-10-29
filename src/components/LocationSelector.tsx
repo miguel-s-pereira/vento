@@ -31,19 +31,33 @@ function LocationSelector({
             </svg>
             Localização
           </span>
-          <span className="text-xs text-vento-yellow">Ponto de partida</span>
+          <span className="text-[11px] font-medium leading-[14px] tracking-[0.04em] text-vento-yellow">
+            Ponto de partida
+          </span>
         </span>
-        <select
-          value={value}
-          onChange={(event) => onValueChange(event.target.value)}
-          className="min-h-12 w-full min-w-0 rounded-xl bg-[#292a2d] px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-vento-yellow"
-        >
-          {locations.map((location) => (
-            <option key={location.id} value={location.id}>
-              {location.label}
-            </option>
-          ))}
-        </select>
+        <div className="flex items-center gap-1 min-h-12 w-full rounded-xl bg-[#292a2d] px-3 py-2">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            aria-hidden="true"
+            className="size-3.5 shrink-0 text-vento-yellow"
+          >
+            <path d="m21 3-6.5 18-4-7.5L3 9.5 21 3Z" strokeLinejoin="round" />
+          </svg>
+          <select
+            value={value}
+            onChange={(event) => onValueChange(event.target.value)}
+            className="min-w-0 text-sm focus-visible:outline-2 focus-visible:outline-vento-yellow flex-1"
+          >
+            {locations.map((location) => (
+              <option key={location.id} value={location.id}>
+                {location.label}
+              </option>
+            ))}
+          </select>
+        </div>
       </label>
 
       <div

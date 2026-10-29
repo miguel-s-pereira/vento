@@ -22,7 +22,7 @@ function App() {
   const [selectedDateRange, setSelectedDateRange] = useState<DateRange | null>(
     null,
   );
-  const [selectedRadiusKm, setSelectedRadiusKm] = useState<number | null>(null);
+  const [selectedRadiusKm, setSelectedRadiusKm] = useState<number | null>(5);
   const [selectedLocationId, setSelectedLocationId] = useState(
     defaultReferenceLocation.id,
   );

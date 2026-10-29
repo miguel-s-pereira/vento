@@ -1,3 +1,5 @@
+import RadarIcon from "./RadarIcon";
+
 type RadiusFilterProps = {
   value: number | null;
   onValueChange: (value: number | null) => void;
@@ -5,40 +7,51 @@ type RadiusFilterProps = {
 
 function RadiusFilter({ value, onValueChange }: RadiusFilterProps) {
   return (
-    <fieldset className="flex flex-col gap-3 rounded-2xl bg-vento-bg p-4 text-sm text-vento-text">
-      <legend className="flex flex-wrap items-center justify-between gap-2 w-full">
-        <span className="text-base font-semibold">Raio de distância</span>
+    <div className="bg-[#1b1b1f] rounded-2xl p-4">
+      <fieldset className="flex flex-col gap-3 text-sm text-vento-text">
+        <legend className="flex flex-wrap items-center justify-between gap-2 w-full">
+          <span className="flex items-center gap-1">
+            <RadarIcon />
+            <span className="text-[14px] font-semibold leading-[18px] tracking-[0.02em] text-[#e3e2e6]">
+              Raio de distância
+            </span>
+          </span>
 
-        <span className="rounded-full bg-vento-yellow/10 px-2 py-1 text-xs font-medium text-vento-yellow">
+          <span className="rounded-full bg-vento-elevated px-2 py-[2px] text-xs font-semibold leading-[16px] tracking-[0.03em] text-vento-yellow">
+            {value === null
+              ? "Sem limite"
+              : `${value.toLocaleString("pt-PT")} km`}
+          </span>
+        </legend>
+        <div className="grid grid-cols-4 gap-1 rounded-xl bg-[#292a2d] p-1 mt-2">
+          {[
+            { label: "5 km", value: 5 },
+            { label: "10 km", value: 10 },
+            { label: "15 km", value: 15 },
+            { label: "25 km", value: 25 },
+          ].map((option) => (
+            <label
+              key={option.label}
+              className="flex min-h-11 shrink-0 cursor-pointer items-center justify-center rounded-lg px-3 text-xs font-semibold leading-[16px] tracking-[0.03em] has-checked:bg-vento-yellow has-checked:text-vento-bg focus-within:outline-2 focus-within:outline-vento-yellow text-[#d0c6ae]"
+            >
+              <input
+                type="radio"
+                name="experience-radius"
+                checked={value === option.value}
+                onChange={() => onValueChange(option.value)}
+                className="sr-only"
+              />
+              {option.label}
+            </label>
+          ))}
+        </div>
+        <p className="text-xs font-normal leading-4 tracking-[0.01em] text-[#d0c6ae]">
           {value === null
-            ? "Sem limite"
-            : `${value.toLocaleString("pt-PT")} km`}
-        </span>
-      </legend>
-      <div className="flex gap-1 overflow-x-auto rounded-xl bg-[#292a2d] p-1">
-        {[
-          { label: "Sem limite", value: null },
-          { label: "500 m", value: 0.5 },
-          { label: "2 km", value: 2 },
-          { label: "5 km", value: 5 },
-          { label: "10 km", value: 10 },
-        ].map((option) => (
-          <label
-            key={option.label}
-            className="flex min-h-11 shrink-0 cursor-pointer items-center justify-center rounded-lg px-3 text-sm font-medium has-checked:bg-vento-yellow has-checked:text-vento-bg focus-within:outline-2 focus-within:outline-vento-yellow"
-          >
-            <input
-              type="radio"
-              name="experience-radius"
-              checked={value === option.value}
-              onChange={() => onValueChange(option.value)}
-              className="sr-only"
-            />
-            {option.label}
-          </label>
-        ))}
-      </div>
-    </fieldset>
+            ? "A mostrar experiências sem limite de distância"
+            : `A mostrar experiências até ${value.toLocaleString("pt-PT")} km da referência`}
+        </p>
+      </fieldset>
+    </div>
   );
 }
 

@@ -4,7 +4,7 @@ function BrandMark() {
       viewBox="0 0 40 40"
       aria-hidden="true"
       focusable="false"
-      className="size-9 shrink-0"
+      className="size-8 shrink-0"
     >
       <circle
         cx="20"

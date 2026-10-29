@@ -35,6 +35,10 @@ function FiltersPanel({
   onClearFilters,
   onClose,
 }: FiltersPanelProps) {
+  const inactiveFilters =
+    selectedCategories.length === 0 &&
+    selectedDateRange === null &&
+    selectedRadiusKm === null;
   return (
     <div className="absolute inset-0 z-30">
       <div aria-hidden="true" className="absolute inset-0 z-0 bg-black/40" />
@@ -58,11 +62,11 @@ function FiltersPanel({
       <div className="absolute inset-x-0 bottom-0 z-10 h-[85%] overflow-hidden rounded-t-[28px] bg-vento-surface shadow-[0_-8px_32px_rgba(0,0,0,0.7)]">
         <section
           aria-labelledby="filters-title"
-          className="h-full overflow-y-auto p-4 text-vento-text"
+          className="h-full overflow-y-auto pt-2 px-4 pb-4 text-vento-text"
         >
           <div
             aria-hidden="true"
-            className="mx-auto mb-3 h-1 w-9 rounded-full bg-vento-muted/40"
+            className="mx-auto mb-3 h-1 w-10 rounded-full bg-[#343538]/80"
           />
 
           <div className="mb-4 flex items-center gap-3">
@@ -76,18 +80,19 @@ function FiltersPanel({
             </button>
 
             <div className="min-w-0 flex-1">
-              <h2 id="filters-title" className="text-base font-semibold">
+              <h2 id="filters-title" className="text-base font-semibold leading-[22px] tracking-[-0.01em] text-[#fff4dd]">
                 Filtros de descoberta
               </h2>
-              <p className="text-xs text-vento-muted">
+              <p className="text-xs font-normal tracking-[0.01em] text-[#d0c6ae]">
                 Ajusta a tua descoberta local
               </p>
             </div>
 
             <button
               type="button"
+              disabled={inactiveFilters}
               onClick={onClearFilters}
-              className="min-h-11 shrink-0 rounded-lg px-2 text-sm font-medium text-vento-muted focus-visible:outline-2 focus-visible:outline-vento-yellow"
+              className="min-h-11 shrink-0 rounded-lg px-2 text-xs font-semibold tracking-[0.03em] text-[#d0c6ae] focus-visible:outline-2 focus-visible:outline-vento-yellow disabled:opacity-50"
             >
               Limpar
             </button>
@@ -125,11 +130,7 @@ function FiltersPanel({
             <button
               type="button"
               onClick={onClearFilters}
-              disabled={
-                selectedCategories.length === 0 &&
-                selectedDateRange === null &&
-                selectedRadiusKm === null
-              }
+              disabled={inactiveFilters}
               className="min-h-11 rounded-full bg-vento-yellow px-4 py-2 text-sm font-semibold text-vento-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vento-yellow disabled:opacity-50"
             >
               Limpar todos os filtros
