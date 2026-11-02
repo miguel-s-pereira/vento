@@ -1,4 +1,5 @@
 import RadarIcon from "./RadarIcon";
+import InfoIcon from "./InfoIcon";
 
 type RadiusFilterProps = {
   value: number | null;
@@ -32,7 +33,7 @@ function RadiusFilter({ value, onValueChange }: RadiusFilterProps) {
           ].map((option) => (
             <label
               key={option.label}
-              className="flex min-h-11 shrink-0 cursor-pointer items-center justify-center rounded-lg px-3 text-xs font-semibold leading-[16px] tracking-[0.03em] has-checked:bg-vento-yellow has-checked:text-vento-bg focus-within:outline-2 focus-within:outline-vento-yellow text-[#d0c6ae]"
+              className="flex min-h-11 shrink-0 cursor-pointer items-center justify-center rounded-lg px-3 text-xs font-semibold leading-[16px] tracking-[0.03em] has-checked:bg-vento-yellow has-checked:text-vento-bg has-checked:text-sm has-checked:leading-[18px] has-checked:tracking-[0.02em] focus-within:outline-2 focus-within:outline-vento-yellow text-[#d0c6ae]"
             >
               <input
                 type="radio"
@@ -45,7 +46,8 @@ function RadiusFilter({ value, onValueChange }: RadiusFilterProps) {
             </label>
           ))}
         </div>
-        <p className="text-xs font-normal leading-4 tracking-[0.01em] text-[#d0c6ae]">
+        <p className="text-xs font-normal leading-4 tracking-[0.01em] text-[#d0c6ae] flex items-center gap-1">
+          <InfoIcon />
           {value === null
             ? "A mostrar experiências sem limite de distância"
             : `A mostrar experiências até ${value.toLocaleString("pt-PT")} km da referência`}

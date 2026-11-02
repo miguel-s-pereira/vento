@@ -1,8 +1,15 @@
 import { useRef } from "react";
 
+import EventIcon from "./EventIcon";
+import SelectionIndicator from "./SelectionIndicator";
+
 import type { DateRange } from "../types/dateFilter";
 
-import { formatDateForInput, getWeekendRange } from "../utils/date";
+import {
+  formatDateForInput,
+  formatFullDate,
+  getWeekendRange,
+} from "../utils/date";
 
 type DateFilterProps = {
   value: DateRange | null;
@@ -40,7 +47,69 @@ function DateFilter({ value, onValueChange }: DateFilterProps) {
 
   return (
     <div>
-      <h3 className="mb-3 text-base font-semibold text-vento-text">Quando</h3>
+      <div className="flex flex-wrap items-center justify-between gap-2 w-full mb-2">
+        <h3 className="flex items-center gap-1">
+          <EventIcon />
+          <span className="text-[14px] font-semibold leading-[18px] tracking-[0.02em] text-[#e3e2e6]">
+            Quando
+          </span>
+        </h3>
+        <span className="text-[11px] font-medium leading-[14px] tracking-[0.04em] text-[#c4c6cf]">
+          {singleDate !== "" ? formatFullDate(singleDate) : ""}
+        </span>
+      </div>
+
+      <div className="grid grid-cols-2 gap-2">
+        <button
+          type="button"
+          onClick={selectToday}
+          aria-pressed={singleDate === today}
+          className={`flex items-center justify-between min-h-12 rounded-xl px-4 py-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vento-yellow ${
+            singleDate === today
+              ? "bg-vento-yellow text-vento-bg"
+              : "bg-[#292a2d] text-vento-text"
+          }`}
+        >
+          Hoje
+          <SelectionIndicator isSelected={singleDate === today} />
+        </button>
+
+        <button
+          type="button"
+          onClick={selectTomorrow}
+          aria-pressed={singleDate === tomorrow}
+          className={`flex items-center justify-between min-h-12 rounded-xl px-4 py-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vento-yellow ${
+            singleDate === tomorrow
+              ? "bg-vento-yellow text-vento-bg"
+              : "bg-[#292a2d] text-vento-text"
+          }`}
+        >
+          Amanhã
+          <SelectionIndicator isSelected={singleDate === tomorrow} />
+        </button>
+
+        <button
+          type="button"
+          onClick={() => onValueChange(weekend)}
+          aria-pressed={isWeekendSelected}
+          className={`flex items-center justify-between min-h-12 rounded-xl px-4 py-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vento-yellow ${
+            isWeekendSelected
+              ? "bg-vento-yellow text-vento-bg"
+              : "bg-[#292a2d] text-vento-text"
+          }`}
+        >
+          Este fim de semana
+          <SelectionIndicator isSelected={isWeekendSelected} />
+        </button>
+
+        <button
+          type="button"
+          onClick={() => dateInputRef.current?.showPicker()}
+          className="min-h-12 rounded-xl bg-[#292a2d] px-3 py-2 text-sm text-vento-text focus-visible:outline-2 focus-visible:outline-vento-yellow"
+        >
+          Escolher data…
+        </button>
+      </div>
 
       {value !== null && value.start !== value.end && (
         <p className="mb-4 text-sm text-vento-yellow">
@@ -54,58 +123,10 @@ function DateFilter({ value, onValueChange }: DateFilterProps) {
         A data filtra apenas os acontecimentos. Os locais permanentes continuam
         visíveis, sem confirmação do horário de abertura.
       </p>
-      <div className="grid grid-cols-2 gap-2">
-        <button
-          type="button"
-          onClick={selectToday}
-          aria-pressed={singleDate === today}
-          className={`min-h-12 rounded-xl px-4 py-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vento-yellow ${
-            singleDate === today
-              ? "bg-vento-yellow text-vento-bg"
-              : "bg-[#292a2d] text-vento-text"
-          }`}
-        >
-          Hoje
-        </button>
-
-        <button
-          type="button"
-          onClick={selectTomorrow}
-          aria-pressed={singleDate === tomorrow}
-          className={`min-h-12 rounded-xl px-4 py-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vento-yellow ${
-            singleDate === tomorrow
-              ? "bg-vento-yellow text-vento-bg"
-              : "bg-[#292a2d] text-vento-text"
-          }`}
-        >
-          Amanhã
-        </button>
-
-        <button
-          type="button"
-          onClick={() => onValueChange(weekend)}
-          aria-pressed={isWeekendSelected}
-          className={`min-h-12 rounded-xl px-4 py-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vento-yellow ${
-            isWeekendSelected
-              ? "bg-vento-yellow text-vento-bg"
-              : "bg-[#292a2d] text-vento-text"
-          }`}
-        >
-          Este fim de semana
-        </button>
-
-        <button
-          type="button"
-          onClick={() => dateInputRef.current?.showPicker()}
-          className="min-h-12 rounded-xl bg-[#292a2d] px-3 py-2 text-sm text-vento-text focus-visible:outline-2 focus-visible:outline-vento-yellow"
-        >
-          Escolher data…
-        </button>
-      </div>
       <label className="flex min-w-0 flex-col gap-2 p-2 text-xs text-vento-text">
         Data dos acontecimentos
         <input
-        ref={dateInputRef}
+          ref={dateInputRef}
           type="date"
           aria-describedby="date-filter-help"
           value={singleDate}

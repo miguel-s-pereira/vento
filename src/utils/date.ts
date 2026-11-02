@@ -17,6 +17,15 @@ export function formatExperienceDate(value: string): string {
   }).format(new Date(value));
 }
 
+export function formatFullDate(value: string): string {
+  return new Intl.DateTimeFormat("pt-PT", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    timeZone: "Europe/Lisbon",
+  }).format(new Date(value));
+}
+
 export function getWeekendRange(referenceDate: Date): DateRange {
   const today = formatDateForInput(referenceDate);
   const saturday = new Date(`${today}T00:00:00Z`);
