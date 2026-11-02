@@ -1,7 +1,7 @@
 import { useRef } from "react";
 
-import EventIcon from "./EventIcon";
-import SelectionIndicator from "./SelectionIndicator";
+import EventIcon from "./icons/EventIcon";
+import SelectionIndicator from "./icons/SelectionIndicator";
 
 import type { DateRange } from "../types/dateFilter";
 

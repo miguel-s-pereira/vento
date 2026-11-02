@@ -1,5 +1,5 @@
-import RadarIcon from "./RadarIcon";
-import InfoIcon from "./InfoIcon";
+import RadarIcon from "./icons/RadarIcon";
+import InfoIcon from "./icons/InfoIcon";
 
 type RadiusFilterProps = {
   value: number | null;
