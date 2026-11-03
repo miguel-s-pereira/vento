@@ -10,6 +10,7 @@ import {
   formatFullDate,
   getWeekendRange,
 } from "../utils/date";
+import CalendarMonthIcon from "./icons/CalendarMonthIcon";
 
 type DateFilterProps = {
   value: DateRange | null;
@@ -59,15 +60,15 @@ function DateFilter({ value, onValueChange }: DateFilterProps) {
         </span>
       </div>
 
-      <div className="grid grid-cols-2 gap-2">
+      <div className="grid grid-cols-2 gap-1">
         <button
           type="button"
           onClick={selectToday}
           aria-pressed={singleDate === today}
-          className={`flex items-center justify-between min-h-12 rounded-xl px-4 py-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vento-yellow ${
+          className={`flex items-center justify-between text-left h-11 rounded-xl px-4 text-xs font-semibold leading-[16px] tracking-[0.03em] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vento-yellow ${
             singleDate === today
-              ? "bg-vento-yellow text-vento-bg"
-              : "bg-[#292a2d] text-vento-text"
+              ? "bg-vento-yellow text-[#735b00] shadow-xs"
+              : "bg-[#292a2d] text-vento-text hover:bg-[#343538]"
           }`}
         >
           Hoje
@@ -78,10 +79,10 @@ function DateFilter({ value, onValueChange }: DateFilterProps) {
           type="button"
           onClick={selectTomorrow}
           aria-pressed={singleDate === tomorrow}
-          className={`flex items-center justify-between min-h-12 rounded-xl px-4 py-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vento-yellow ${
+          className={`flex items-center justify-between text-left h-11 rounded-xl px-4 text-xs font-semibold leading-[16px] tracking-[0.03em] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vento-yellow ${
             singleDate === tomorrow
-              ? "bg-vento-yellow text-vento-bg"
-              : "bg-[#292a2d] text-vento-text"
+              ? "bg-vento-yellow text-[#735b00] shadow-xs"
+              : "bg-[#292a2d] text-vento-text hover:bg-[#343538]"
           }`}
         >
           Amanhã
@@ -92,10 +93,10 @@ function DateFilter({ value, onValueChange }: DateFilterProps) {
           type="button"
           onClick={() => onValueChange(weekend)}
           aria-pressed={isWeekendSelected}
-          className={`flex items-center justify-between min-h-12 rounded-xl px-4 py-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vento-yellow ${
+          className={`flex items-center justify-between text-left h-11 rounded-xl px-4 text-xs font-semibold leading-[16px] tracking-[0.03em] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vento-yellow ${
             isWeekendSelected
-              ? "bg-vento-yellow text-vento-bg"
-              : "bg-[#292a2d] text-vento-text"
+              ? "bg-vento-yellow text-[#735b00] shadow-xs"
+              : "bg-[#292a2d] text-vento-text hover:bg-[#343538]"
           }`}
         >
           Este fim de semana
@@ -105,25 +106,26 @@ function DateFilter({ value, onValueChange }: DateFilterProps) {
         <button
           type="button"
           onClick={() => dateInputRef.current?.showPicker()}
-          className="min-h-12 rounded-xl bg-[#292a2d] px-3 py-2 text-sm text-vento-text focus-visible:outline-2 focus-visible:outline-vento-yellow"
+          className="bg-[#292a2d] text-[#d0c6ae] flex items-center justify-between text-left h-11 rounded-xl px-4 text-xs font-semibold leading-[16px] tracking-[0.03em] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vento-yellow group"
         >
-          Escolher data…
+          <span className="truncate text-[#c4c6cf] group-hover:text-vento-text">Escolher data...</span>
+          <CalendarMonthIcon />
         </button>
       </div>
 
       {value !== null && value.start !== value.end && (
-        <p className="mb-4 text-sm text-vento-yellow">
+        <p className="sr-only">
           Período selecionado: {value.start.split("-").reverse().join("/")}
           {" a "}
           {value.end.split("-").reverse().join("/")}
         </p>
       )}
 
-      <p id="date-filter-help" className="mb-4 text-sm text-vento-muted">
+      <p id="date-filter-help" className="sr-only">
         A data filtra apenas os acontecimentos. Os locais permanentes continuam
         visíveis, sem confirmação do horário de abertura.
       </p>
-      <label className="flex min-w-0 flex-col gap-2 p-2 text-xs text-vento-text">
+      <label className="sr-only focus-within:not-sr-only">
         Data dos acontecimentos
         <input
           ref={dateInputRef}
@@ -136,14 +138,6 @@ function DateFilter({ value, onValueChange }: DateFilterProps) {
           className="min-h-11 rounded-xl bg-vento-surface px-3 py-2 scheme-dark focus-visible:outline-2 focus-visible:outline-vento-yellow"
         />
       </label>
-      <button
-        type="button"
-        onClick={() => onValueChange(null)}
-        disabled={value === null}
-        className="min-h-12 rounded-xl bg-[#292a2d] px-4 py-2 text-sm text-vento-text focus-visible:outline-2 focus-visible:outline-vento-yellow disabled:opacity-50 mt-3"
-      >
-        Limpar data
-      </button>
     </div>
   );
 }
