@@ -130,7 +130,7 @@ function App() {
 
   return (
     <div className="flex h-dvh flex-col bg-vento-bg font-sans antialiased">
-      <AppHeader location={selectedLocation.label} />
+      <AppHeader location={selectedLocation.cityLabel} />
 
       <main
         hidden={detailsExperience !== undefined}

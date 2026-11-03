@@ -5,6 +5,8 @@ import RadiusFilter from "./RadiusFilter";
 
 import type { DateRange } from "../types/dateFilter";
 import type { ReferenceLocation } from "../types/location";
+import NavigationIcon from "./icons/NavigationIcon";
+import CloseIcon from "./icons/CloseIcon";
 
 export type FiltersPanelProps = {
   locations: ReferenceLocation[];
@@ -44,18 +46,8 @@ function FiltersPanel({
       <div aria-hidden="true" className="absolute inset-0 z-0 bg-black/40" />
 
       <div className="pointer-events-none absolute inset-x-4 top-[7.5%] z-10 flex -translate-y-1/2 justify-center">
-        <p className="flex items-center gap-2 rounded-full bg-[#292a2d]/95 px-3 py-2 text-xs text-vento-text">
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.8"
-            aria-hidden="true"
-            className="size-4 shrink-0 text-vento-yellow"
-          >
-            <path d="m21 3-6.5 18-4-7.5L3 9.5 21 3Z" strokeLinejoin="round" />
-          </svg>
-          A explorar São João da Madeira
+        <p className="flex items-center gap-1 rounded-full bg-[#292a2d]/90 shadow-lg px-4 py-1 text-[11px] font-medium leading-[14px] tracking-[0.04em] text-vento-text">
+          <NavigationIcon />A explorar São João da Madeira
         </p>
       </div>
 
@@ -66,21 +58,24 @@ function FiltersPanel({
         >
           <div
             aria-hidden="true"
-            className="mx-auto mb-3 h-1 w-10 rounded-full bg-[#343538]/80"
+            className="mx-auto mb-2 h-1 w-10 rounded-full bg-[#343538]/80"
           />
 
-          <div className="mb-4 flex items-center gap-3">
+          <div className="mb-4 flex items-center gap-2">
             <button
               type="button"
               onClick={onClose}
               aria-label="Fechar filtros"
-              className="flex size-11 shrink-0 items-center justify-center rounded-full bg-vento-elevated text-xl"
+              className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[#292a2d] text-xl"
             >
-              <span aria-hidden="true">×</span>
+              <CloseIcon />
             </button>
 
             <div className="min-w-0 flex-1">
-              <h2 id="filters-title" className="text-base font-semibold leading-[22px] tracking-[-0.01em] text-[#fff4dd]">
+              <h2
+                id="filters-title"
+                className="text-base font-semibold leading-[22px] tracking-[-0.01em] text-[#fff4dd]"
+              >
                 Filtros de descoberta
               </h2>
               <p className="text-xs font-normal tracking-[0.01em] text-[#d0c6ae]">
@@ -92,7 +87,7 @@ function FiltersPanel({
               type="button"
               disabled={inactiveFilters}
               onClick={onClearFilters}
-              className="min-h-11 shrink-0 rounded-lg px-2 text-xs font-semibold tracking-[0.03em] text-[#d0c6ae] focus-visible:outline-2 focus-visible:outline-vento-yellow disabled:opacity-50"
+              className="shrink-0 rounded-lg p-1 text-xs font-semibold tracking-[0.03em] text-[#d0c6ae] focus-visible:outline-2 focus-visible:outline-vento-yellow disabled:opacity-50"
             >
               Limpar
             </button>
