@@ -9,7 +9,7 @@ type RadiusFilterProps = {
 function RadiusFilter({ value, onValueChange }: RadiusFilterProps) {
   return (
     <div className="bg-[#1b1b1f] rounded-2xl p-4">
-      <fieldset className="flex flex-col gap-3 text-sm text-vento-text">
+      <fieldset className="flex flex-col gap-2 text-sm text-vento-text">
         <legend className="flex flex-wrap items-center justify-between gap-2 w-full">
           <span className="flex items-center gap-1">
             <RadarIcon />
@@ -33,7 +33,7 @@ function RadiusFilter({ value, onValueChange }: RadiusFilterProps) {
           ].map((option) => (
             <label
               key={option.label}
-              className="flex min-h-11 shrink-0 cursor-pointer items-center justify-center rounded-lg px-3 text-xs font-semibold leading-[16px] tracking-[0.03em] has-checked:bg-vento-yellow has-checked:text-vento-bg has-checked:text-sm has-checked:leading-[18px] has-checked:tracking-[0.02em] focus-within:outline-2 focus-within:outline-vento-yellow text-[#d0c6ae]"
+              className="flex h-10 shrink-0 cursor-pointer items-center justify-center rounded-lg px-3 text-xs font-semibold leading-[16px] tracking-[0.03em] has-checked:bg-vento-yellow has-checked:text-[#735b00] has-checked:text-sm has-checked:leading-[18px] has-checked:tracking-[0.02em] has-checked:shadow-md focus-within:outline-2 focus-within:outline-vento-yellow text-[#d0c6ae]"
             >
               <input
                 type="radio"
