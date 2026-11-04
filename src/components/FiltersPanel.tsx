@@ -16,7 +16,6 @@ export type FiltersPanelProps = {
   selectedRadiusKm: number | null;
   onLocationChange: (id: string) => void;
   onToggleCategory: (category: string) => void;
-  onClearCategories: () => void;
   onDateChange: (value: DateRange | null) => void;
   onRadiusChange: (value: number | null) => void;
   onClearFilters: () => void;
@@ -31,7 +30,6 @@ function FiltersPanel({
   selectedRadiusKm,
   onLocationChange,
   onToggleCategory,
-  onClearCategories,
   onDateChange,
   onRadiusChange,
   onClearFilters,
@@ -118,7 +116,6 @@ function FiltersPanel({
               <InterestFilter
                 selectedCategories={selectedCategories}
                 onToggleCategory={onToggleCategory}
-                onClear={onClearCategories}
               />
             </div>
 

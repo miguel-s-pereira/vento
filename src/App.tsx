@@ -157,7 +157,6 @@ function App() {
             selectedRadiusKm={selectedRadiusKm}
             onLocationChange={setSelectedLocationId}
             onToggleCategory={toggleCategory}
-            onClearCategories={() => setSelectedCategories([])}
             onDateChange={setSelectedDateRange}
             onRadiusChange={setSelectedRadiusKm}
             onClearFilters={clearFilters}
