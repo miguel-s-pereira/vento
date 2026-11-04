@@ -35,7 +35,7 @@ function InterestFilter({
         {categories.map((category) => (
           <label
             key={category.category}
-            className="flex h-12 items-center justify-between gap-2 rounded-xl bg-[#292a2d] px-4 text-xs font-semibold leading-[16px] tracking-[0.03em] text-vento-text has-checked:bg-vento-yellow has-checked:text-[#735b00] has-checked:shadow-xs focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-vento-yellow"
+            className="flex h-12 items-center justify-between gap-2 rounded-xl bg-[#292a2d] px-4 text-xs font-semibold leading-[16px] tracking-[0.03em] text-vento-text has-checked:bg-vento-yellow not-has-checked:hover:bg-[#343538] has-checked:text-[#735b00] has-checked:shadow-xs focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-vento-yellow active:scale-95 transition-all"
           >
             <input
               type="checkbox"

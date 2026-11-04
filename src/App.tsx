@@ -93,6 +93,12 @@ function App() {
     setSelectedRadiusKm(null);
   }
 
+  function resetFilters() {
+    setSelectedCategories([]);
+    setSelectedDateRange(null);
+    setSelectedRadiusKm(5);
+  }
+
   const activeFilterCount =
     selectedCategories.length +
     (selectedDateRange !== null ? 1 : 0) +
@@ -161,6 +167,8 @@ function App() {
             onRadiusChange={setSelectedRadiusKm}
             onClearFilters={clearFilters}
             onClose={() => setIsFiltersOpen(false)}
+            resultCount={filteredExperiences.length}
+            onResetFilters={resetFilters}
           />
         )}
 

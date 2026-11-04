@@ -7,6 +7,8 @@ import type { DateRange } from "../types/dateFilter";
 import type { ReferenceLocation } from "../types/location";
 import NavigationIcon from "./icons/NavigationIcon";
 import CloseIcon from "./icons/CloseIcon";
+import TuneIcon from "./icons/TuneIcon";
+import RestartAltIcon from "./icons/RestartAltIcon";
 
 export type FiltersPanelProps = {
   locations: ReferenceLocation[];
@@ -20,6 +22,8 @@ export type FiltersPanelProps = {
   onRadiusChange: (value: number | null) => void;
   onClearFilters: () => void;
   onClose: () => void;
+  resultCount: number;
+  onResetFilters: () => void;
 };
 
 function FiltersPanel({
@@ -34,6 +38,8 @@ function FiltersPanel({
   onRadiusChange,
   onClearFilters,
   onClose,
+  resultCount,
+  onResetFilters,
 }: FiltersPanelProps) {
   const inactiveFilters =
     selectedCategories.length === 0 &&
@@ -49,10 +55,10 @@ function FiltersPanel({
         </p>
       </div>
 
-      <div className="absolute inset-x-0 bottom-0 z-10 h-[85%] overflow-hidden rounded-t-[28px] bg-vento-surface shadow-[0_-8px_32px_rgba(0,0,0,0.7)]">
+      <div className="flex flex-col absolute inset-x-0 bottom-0 z-10 h-[85%] overflow-hidden rounded-t-[28px] bg-vento-surface shadow-[0_-8px_32px_rgba(0,0,0,0.7)]">
         <section
           aria-labelledby="filters-title"
-          className="h-full overflow-y-auto pt-2 px-4 pb-4 text-vento-text"
+          className="grow min-h-0 overflow-y-auto pt-2 px-4 pb-4 text-vento-text"
         >
           <div
             aria-hidden="true"
@@ -118,28 +124,29 @@ function FiltersPanel({
                 onToggleCategory={onToggleCategory}
               />
             </div>
-
-            <button
-              type="button"
-              onClick={onClearFilters}
-              disabled={inactiveFilters}
-              className="min-h-11 rounded-full bg-vento-yellow px-4 py-2 text-sm font-semibold text-vento-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vento-yellow disabled:opacity-50"
-            >
-              Limpar todos os filtros
-            </button>
-            <details className="mt-4">
-              <summary className="min-h-11 cursor-pointer rounded-lg py-3 text-sm text-vento-muted focus-visible:outline-2 focus-visible:outline-vento-yellow">
-                Legenda do mapa
-              </summary>
-
-              <p className="mt-2 text-sm text-vento-muted">
-                O ponto amarelo indica a referência de demonstração usada nas
-                distâncias. Quando escolhes um raio, o círculo delimita a área
-                de pesquisa em linha reta.
-              </p>
-            </details>
           </div>
         </section>
+
+        <div className="shrink-0 flex flex-col gap-2 px-4 pt-4 pb-1 bg-vento-surface/95 backdrop-blur-md shadow-[0_-4px_20px_rgba(0,0,0,0.5)]">
+          <button
+            type="button"
+            onClick={onClose}
+            className="w-full h-12 rounded-xl flex items-center justify-center gap-1 text-base font-semibold leading-[22px] tracking-[-0.01em] bg-vento-yellow px-4 py-2 text-[#735b00] shadow-[0_0_16px_rgba(255,212,71,0.25)] hover:bg-[#ecc236] active:scale-98 transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vento-yellow disabled:opacity-50"
+          >
+            <TuneIcon />
+            {resultCount === 1
+              ? `Aplicar filtros (${resultCount} experiência)`
+              : `Aplicar filtros (${resultCount} experiências)`}
+          </button>
+          <button
+            type="button"
+            onClick={onResetFilters}
+            className="w-full h-10 bg-transparent rounded-xl flex items-center justify-center gap-1 text-xs font-semibold leading-[16px] tracking-[0.03em] text-[#c4c6cf] hover:text-[#fff4dd] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vento-yellow disabled:opacity-50"
+          >
+            <RestartAltIcon />
+            Repor predefinições
+          </button>
+        </div>
       </div>
     </div>
   );
