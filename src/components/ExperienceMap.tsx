@@ -9,6 +9,7 @@ import {
 import MapCenterUpdater from "./MapCenterUpdater";
 import ExperienceMarker from "./ExperienceMarker";
 import MapSizeUpdater from "./MapSizeUpdater";
+import MapControls from "./MapControls";
 
 import type { Coordinates } from "../types/location";
 import type { Experience } from "../types/experience";
@@ -20,6 +21,9 @@ type ExperienceMapProps = {
   onSelectExperience: (id: string) => void;
   selectedExperienceId: string | null;
   mapFocusRequest: number;
+  activeFilterCount: number;
+  onOpenFilters: () => void;
+  isFiltersOpen: boolean;
 };
 
 function ExperienceMap({
@@ -29,22 +33,37 @@ function ExperienceMap({
   onSelectExperience,
   selectedExperienceId,
   mapFocusRequest,
+  activeFilterCount,
+  onOpenFilters,
+  isFiltersOpen,
 }: ExperienceMapProps) {
   return (
     <section
       id="experience-map"
       aria-labelledby="map-title"
       tabIndex={-1}
-      className="absolute inset-0 flex flex-col"
+      className="relative flex flex-col flex-1 min-h-0"
     >
       <h2 id="map-title" className="sr-only">
         Mapa de experiências
       </h2>
 
       <div className="relative min-h-0 flex-1">
-        <p className="pointer-events-none absolute left-3 right-3 top-44 z-10 w-fit max-w-[calc(100%-1.5rem)] rounded-full border border-vento-yellow/30 bg-vento-surface/90 px-3 py-2 text-xs text-vento-text">
-          Demonstração — São João da Madeira
+        <p className="items-center flex gap-1.5 pointer-events-none absolute left-4 right-4 top-28 z-10 w-fit max-w-[calc(100%-32px)] rounded-full border border-[#4d4634] bg-[#292a2d]/90 px-2.5 py-1 text-[11px] text-[#d0c6ae] backdrop-blur-md shadow-xs">
+          <span
+            className="inline-block w-1.5 h-1.5 bg-vento-yellow rounded-full shrink-0"
+            aria-hidden="true"
+          />
+          Demonstração de protótipo — São João da Madeira
         </p>
+        {!isFiltersOpen && (
+          <div className="absolute right-4 bottom-12 z-20">
+            <MapControls
+              activeFilterCount={activeFilterCount}
+              onOpenFilters={onOpenFilters}
+            />
+          </div>
+        )}
         <MapContainer
           center={[
             referenceCoordinates.latitude,
@@ -53,7 +72,7 @@ function ExperienceMap({
           zoom={14}
           scrollWheelZoom={false}
           attributionControl={false}
-          className="vento-map relative z-0 h-full min-h-72 rounded-t-2xl"
+          className="vento-map relative z-0 h-full min-h-0 rounded-t-2xl"
         >
           <AttributionControl position="topright" />
           <MapCenterUpdater coordinates={referenceCoordinates} />

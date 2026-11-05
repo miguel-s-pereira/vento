@@ -144,16 +144,6 @@ function App() {
       >
         <h1 className="sr-only">Descobre experiências à tua volta.</h1>
 
-        {!isFiltersOpen && (
-          <button
-            type="button"
-            onClick={() => setIsFiltersOpen(true)}
-            className="absolute right-4 top-28 z-20 min-h-11 rounded-full bg-vento-surface px-4 text-sm font-medium text-vento-text"
-          >
-            Filtros ({activeFilterCount})
-          </button>
-        )}
-
         {isFiltersOpen && (
           <FiltersPanel
             locations={referenceLocations}
@@ -173,7 +163,7 @@ function App() {
         )}
 
         <div
-          className={`relative min-h-0 flex-1 ${
+          className={`relative min-h-0 flex flex-1 flex-col ${
             isFiltersOpen ? "blur-sm" : ""
           }`}
         >
@@ -184,9 +174,12 @@ function App() {
             onSelectExperience={setSelectedExperienceId}
             selectedExperienceId={selectedExperienceId}
             mapFocusRequest={mapFocusRequest}
+            activeFilterCount={activeFilterCount}
+            onOpenFilters={() => setIsFiltersOpen(true)}
+            isFiltersOpen={isFiltersOpen}
           />
 
-          <div className="absolute bottom-0 left-3 right-3 z-10 max-h-[40dvh] overflow-y-auto rounded-t-3xl rounded-b-2xl">
+          <div className="relative shrink-0 -mt-6 z-10 max-h-[40dvh] overflow-y-auto rounded-t-3xl rounded-b-2xl mx-4">
             <ResultsPanel
               experiences={filteredExperiences}
               referenceCoordinates={selectedLocation.coordinates}
