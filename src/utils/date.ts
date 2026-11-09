@@ -17,6 +17,15 @@ export function formatExperienceDate(value: string): string {
   }).format(new Date(value));
 }
 
+export function formatExperienceTime(value: string): string {
+  return new Intl.DateTimeFormat("pt-PT", {
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+    timeZone: "Europe/Lisbon",
+  }).format(new Date(value));
+}
+
 export function formatFullDate(value: string): string {
   return new Intl.DateTimeFormat("pt-PT", {
     weekday: "long",

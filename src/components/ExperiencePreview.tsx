@@ -1,4 +1,7 @@
 import type { Experience } from "../types/experience";
+import ArrowForwardIcon from "./icons/ArrowForwardIcon";
+
+import { formatExperienceTime } from "../utils/date";
 
 type ExperiencePreviewProps = {
   experience: Experience;
@@ -11,49 +14,71 @@ function ExperiencePreview({
   distanceKm,
   onOpenDetails,
 }: ExperiencePreviewProps) {
+  const formattedDistance =
+    distanceKm < 1
+      ? `${Math.round(distanceKm * 1000)} m`
+      : `${distanceKm.toLocaleString("pt-PT", {
+          maximumFractionDigits: 1,
+        })} km`;
+
   return (
-    <article className="flex flex-wrap items-center gap-3 rounded-2xl bg-[#292a2d] p-3">
+    <article className="flex items-center gap-4 rounded-2xl bg-[#292a2d] p-2">
       {experience.image && (
-        <img
-          src={experience.image.src}
-          alt={experience.image.alt}
-          width={64}
-          height={64}
-          loading="lazy"
-          className="size-16 shrink-0 rounded-xl object-cover"
-        />
+        <div className="size-20 shrink-0 rounded-xl overflow-hidden relative">
+          <img
+            src={experience.image.src}
+            alt={experience.image.alt}
+            width={80}
+            height={80}
+            loading="lazy"
+            className="object-cover w-full h-full"
+          />
+
+          <p className="absolute top-1 left-1 bg-[#0d0e11]/80 rounded-sm backdrop-blur-xs px-1.5 py-0.5 text-[10px] font-semibold text-vento-yellow">
+            {formattedDistance}
+          </p>
+        </div>
       )}
 
       <div className="min-w-0 flex-1">
-        <p className="w-fit rounded-full bg-vento-yellow/15 px-2 py-0.5 text-xs font-medium text-vento-yellow">
-          {experience.category}
-        </p>
+        <div className="flex items-center gap-1.5">
+          <p className="w-fit rounded-full bg-vento-yellow/15 px-2 py-0.5 text-[11px] font-semibold text-vento-yellow">
+            {experience.category}
+          </p>
 
-        <h3 className="mt-1 text-base font-semibold leading-snug text-vento-text">
-          <button
-            type="button"
-            onClick={() => onOpenDetails(experience.id)}
-            className="flex min-h-11 w-full items-center justify-between gap-2 rounded-md text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vento-yellow"
-          >
-            <span>{experience.title}</span>
-            <span
-              aria-hidden="true"
-              className="shrink-0 text-xl text-vento-yellow"
-            >
-              →
-            </span>
-            <span className="sr-only"> - Ver detalhes</span>
-          </button>
+          {experience.startsAt && (
+            <p className="text-[11px] font-normal text-[#d0c6ae]">· {formatExperienceTime(experience.startsAt)}</p>
+          )}
+        </div>
+
+        <h3 className="mt-1 text-[15px] font-semibold leading-snug text-vento-text truncate">
+          {experience.title}
         </h3>
 
-        <p className="mt-1 text-xs text-vento-muted">
-          Cerca de{" "}
-          {distanceKm.toLocaleString("pt-PT", {
-            maximumFractionDigits: 1,
-          })}{" "}
-          km em linha reta
+        <p className="text-xs font-normal leading-[16px] tracking-[0.01em] text-[#d0c6ae] mt-0.5 truncate">
+          {experience.location}
         </p>
+
+        {!experience.image && (
+          <p className="mt-1 text-xs text-vento-muted">
+            Cerca de {formattedDistance} em linha reta
+          </p>
+        )}
       </div>
+
+      <button
+        type="button"
+        onClick={() => onOpenDetails(experience.id)}
+        className="flex w-11 h-11 shrink-0 items-center justify-center gap-2 rounded-md text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vento-yellow"
+      >
+        <span
+          aria-hidden="true"
+          className="w-9 h-9 rounded-full shrink-0 bg-vento-surface text-xl text-[#d0c6ae] flex items-center justify-center"
+        >
+          <ArrowForwardIcon />
+        </span>
+        <span className="sr-only">Ver detalhes</span>
+      </button>
     </article>
   );
 }

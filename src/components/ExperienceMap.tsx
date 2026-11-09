@@ -92,7 +92,7 @@ function ExperienceMap({
               pathOptions={{
                 color: "#FFD447",
                 fillColor: "#FFD447",
-                fillOpacity: 0.08,
+                fillOpacity: 0.02,
                 weight: 2,
               }}
               interactive={false}

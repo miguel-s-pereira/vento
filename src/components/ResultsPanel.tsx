@@ -7,8 +7,10 @@ import type { Experience } from "../types/experience";
 import type { Coordinates } from "../types/location";
 
 import { calculateDistanceKm } from "../utils/distance";
+import DoubleArrowUpIcon from "./icons/DoubleArrowUpIcon";
 
 type ResultsPanelProps = {
+  city: string;
   experiences: Experience[];
   referenceCoordinates: Coordinates;
   selectedExperienceId: string | null;
@@ -17,6 +19,7 @@ type ResultsPanelProps = {
 };
 
 function ResultsPanel({
+  city,
   experiences,
   referenceCoordinates,
   selectedExperienceId,
@@ -32,39 +35,44 @@ function ResultsPanel({
   return (
     <section
       aria-labelledby="results-title"
-      className="rounded-t-3xl rounded-b-2xl bg-vento-surface p-4"
+      className="rounded-t-3xl rounded-b-2xl bg-vento-surface pt-2 px-4 pb-6"
       id="experience-results"
       tabIndex={-1}
     >
       <div
         aria-hidden="true"
-        className="mx-auto mb-4 h-1 w-9 rounded-full bg-vento-muted/40"
+        className="mx-auto mb-2 h-1 w-10 rounded-full bg-[#464950]"
       />
-      <div className="flex items-center justify-between gap-3">
-        <h2
-          id="results-title"
-          className="text-base font-semibold text-vento-text"
-        >
-          Experiências
-        </h2>
-
-        <p
+      <div className="flex items-center justify-between gap-2">
+        <div
           role="status"
           aria-atomic="true"
-          className="shrink-0 rounded-full bg-vento-yellow/10 px-3 py-1 text-xs font-semibold text-vento-yellow"
+          className="flex items-center gap-1 min-w-0"
         >
-          {experiences.length}{" "}
-          {experiences.length === 1 ? "resultado" : "resultados"}
+          <span
+            className="inline-block w-2 h-2 bg-vento-yellow rounded-full shrink-0"
+            aria-hidden="true"
+          />
+          <h2
+            id="results-title"
+            className="text-base font-semibold leading-[22px] tracking-[-0.01em] text-[#fff4dd] truncate"
+          >
+            {experiences.length > 1
+              ? `${experiences.length} experiências perto de ti`
+              : experiences.length === 1
+                ? `${experiences.length} experiência perto de ti`
+                : "Não há experiências perto de ti"}
+          </h2>
+        </div>
+
+        <p className="shrink-0 rounded-full bg-[#292a2d] px-2 py-0.5 text-[11px] font-medium leading-[14px] tracking-[0.04em] text-[#d0c6ae]">
+          {city}
         </p>
       </div>
 
-      <p className="mt-2 text-sm text-vento-muted">
-        Dados fictícios para demonstração.
-      </p>
-
       {experiences.length === 0 && (
         <p className="mt-4 text-sm text-vento-muted">
-          Não há experiências para apresentar.
+          Não há experiências que correspondam aos filtros selecionados.
         </p>
       )}
 
@@ -117,9 +125,16 @@ function ResultsPanel({
           aria-expanded={isExpanded}
           aria-controls="expanded-results"
           onClick={() => setIsExpanded((current) => !current)}
-          className="mt-3 flex min-h-11 w-full items-center justify-center rounded-lg px-2 py-2 text-sm font-medium text-vento-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vento-yellow"
+          className="mt-3 flex min-h-11 w-full items-center justify-center gap-1.5 text-[11px] rounded-lg px-2 py-2 font-medium leading-[14px] tracking-[0.025em] text-[#d0c6ae]/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vento-yellow"
         >
-          {isExpanded ? "Recolher resultados" : "Ver todos os resultados"}
+          {isExpanded ? (
+            "Recolher resultados"
+          ) : (
+            <>
+              <DoubleArrowUpIcon />
+              <span>Ver todos os resultados ({experiences.length})</span>
+            </>
+          )}
         </button>
       )}
 

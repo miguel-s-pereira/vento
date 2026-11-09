@@ -136,7 +136,7 @@ function App() {
 
   return (
     <div className="flex h-dvh flex-col bg-vento-bg font-sans antialiased">
-      <AppHeader location={selectedLocation.cityLabel} />
+      <AppHeader location={`${selectedLocation.city}, ${selectedLocation.country}`} />
 
       <main
         hidden={detailsExperience !== undefined}
@@ -179,8 +179,9 @@ function App() {
             isFiltersOpen={isFiltersOpen}
           />
 
-          <div className="relative shrink-0 -mt-6 z-10 max-h-[40dvh] overflow-y-auto rounded-t-3xl rounded-b-2xl mx-4">
+          <div className="relative shrink-0 -mt-6 z-10 overflow-y-auto max-h-[40dvh] rounded-t-3xl rounded-b-2xl mx-4 shadow-[0_-8px_32px_rgba(0,0,0,0.70)]">
             <ResultsPanel
+              city={selectedLocation.city}
               experiences={filteredExperiences}
               referenceCoordinates={selectedLocation.coordinates}
               selectedExperienceId={selectedExperienceId}

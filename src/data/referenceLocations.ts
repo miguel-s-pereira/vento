@@ -8,7 +8,8 @@ export const defaultReferenceLocation: ReferenceLocation = {
     longitude: -8.49,
   },
   shortLabel: "Ponto A · Demo",
-  cityLabel: "São João da Madeira, Portugal"
+  city: "São João da Madeira",
+  country: "Portugal",
 };
 
 export const referenceLocations: ReferenceLocation[] = [
@@ -21,6 +22,7 @@ export const referenceLocations: ReferenceLocation[] = [
       longitude: -8.49,
     },
     shortLabel: "Ponto B · Demo",
-    cityLabel: "São João da Madeira, Portugal"
+    city: "São João da Madeira",
+    country: "Portugal",
   },
 ];

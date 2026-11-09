@@ -8,5 +8,6 @@ export type ReferenceLocation = {
   label: string;
   coordinates: Coordinates;
   shortLabel: string;
-  cityLabel: string;
+  city: string;
+  country: string;
 };
