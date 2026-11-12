@@ -13,6 +13,7 @@ import MapControls from "./MapControls";
 
 import type { Coordinates } from "../types/location";
 import type { Experience } from "../types/experience";
+import MapIcon from "./icons/MapIcon";
 
 type ExperienceMapProps = {
   referenceCoordinates: Coordinates;
@@ -24,6 +25,8 @@ type ExperienceMapProps = {
   activeFilterCount: number;
   onOpenFilters: () => void;
   isFiltersOpen: boolean;
+  isExpanded: boolean;
+  onExpandMap: () => void;
 };
 
 function ExperienceMap({
@@ -36,6 +39,8 @@ function ExperienceMap({
   activeFilterCount,
   onOpenFilters,
   isFiltersOpen,
+  isExpanded,
+  onExpandMap,
 }: ExperienceMapProps) {
   return (
     <section
@@ -56,7 +61,7 @@ function ExperienceMap({
           />
           Demonstração de protótipo — São João da Madeira
         </p>
-        {!isFiltersOpen && (
+        {!isFiltersOpen && !isExpanded && (
           <div className="absolute right-4 bottom-12 z-20">
             <MapControls
               activeFilterCount={activeFilterCount}
@@ -64,6 +69,18 @@ function ExperienceMap({
             />
           </div>
         )}
+
+        {!isFiltersOpen && isExpanded && (
+          <button
+            type="button"
+            onClick={onExpandMap}
+            className="absolute right-4 top-12 z-20 h-8 px-2 rounded-full flex items-center justify-center gap-1 bg-[#292a2d]/90 text-[#fff4dd] backdrop-blur-md text-[11px] font-semibold shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vento-yellow"
+          >
+            <MapIcon />
+            Expandir
+          </button>
+        )}
+
         <MapContainer
           center={[
             referenceCoordinates.latitude,

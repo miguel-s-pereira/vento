@@ -34,6 +34,7 @@ function App() {
   );
   const [mapFocusRequest, setMapFocusRequest] = useState(0);
   const [isFiltersOpen, setIsFiltersOpen] = useState(false);
+  const [isExpanded, setIsExpanded] = useState(false);
   const returnFocusRef = useRef<HTMLElement | null>(null);
 
   const selectedLocation =
@@ -93,6 +94,14 @@ function App() {
     setSelectedRadiusKm(null);
   }
 
+  function clearRadiusKm() {
+    setSelectedRadiusKm(null);
+  }
+
+  function clearDate() {
+    setSelectedDateRange(null);
+  }
+
   function resetFilters() {
     setSelectedCategories([]);
     setSelectedDateRange(null);
@@ -111,6 +120,10 @@ function App() {
       activeElement instanceof HTMLElement ? activeElement : null;
 
     setDetailsExperienceId(id);
+  }
+
+  function onToggleExpanded() {
+    setIsExpanded((current) => !current);
   }
 
   useEffect(() => {
@@ -136,7 +149,9 @@ function App() {
 
   return (
     <div className="flex h-dvh flex-col bg-vento-bg font-sans antialiased">
-      <AppHeader location={`${selectedLocation.city}, ${selectedLocation.country}`} />
+      <AppHeader
+        location={`${selectedLocation.city}, ${selectedLocation.country}`}
+      />
 
       <main
         hidden={detailsExperience !== undefined}
@@ -177,9 +192,17 @@ function App() {
             activeFilterCount={activeFilterCount}
             onOpenFilters={() => setIsFiltersOpen(true)}
             isFiltersOpen={isFiltersOpen}
+            isExpanded={isExpanded}
+            onExpandMap={() => setIsExpanded(false)}
           />
 
-          <div className="relative shrink-0 -mt-6 z-10 overflow-y-auto max-h-[40dvh] rounded-t-3xl rounded-b-2xl mx-4 shadow-[0_-8px_32px_rgba(0,0,0,0.70)]">
+          <div
+            className={`relative shrink-0 z-10 overflow-y-auto rounded-b-2xl shadow-[0_-8px_32px_rgba(0,0,0,0.70)] ${
+              isExpanded
+                ? "max-h-[80dvh] -mt-4 rounded-t-[28px]"
+                : "max-h-[40dvh] mx-4 -mt-6 rounded-t-3xl"
+            }`}
+          >
             <ResultsPanel
               city={selectedLocation.city}
               experiences={filteredExperiences}
@@ -187,6 +210,16 @@ function App() {
               selectedExperienceId={selectedExperienceId}
               onSelectExperience={setSelectedExperienceId}
               onOpenDetails={openDetails}
+              isExpanded={isExpanded}
+              onToggleExpanded={onToggleExpanded}
+              onClearFilters={clearFilters}
+              radiusKm={selectedRadiusKm}
+              onClearRadiusKm={clearRadiusKm}
+              selectedCategories={selectedCategories}
+              onToggleCategory={toggleCategory}
+              selectedDateRange={selectedDateRange}
+              onClearDate={clearDate}
+              onOpenFilters={() => setIsFiltersOpen(true)}
             />
           </div>
         </div>

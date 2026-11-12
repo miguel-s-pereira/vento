@@ -35,6 +35,14 @@ export function formatFullDate(value: string): string {
   }).format(new Date(value));
 }
 
+export function formatShortDate(value: string): string {
+  return new Intl.DateTimeFormat("pt-PT", {
+    day: "numeric",
+    month: "short",
+    timeZone: "Europe/Lisbon",
+  }).format(new Date(value));
+}
+
 export function getWeekendRange(referenceDate: Date): DateRange {
   const today = formatDateForInput(referenceDate);
   const saturday = new Date(`${today}T00:00:00Z`);

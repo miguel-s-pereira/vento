@@ -22,7 +22,7 @@ function ExperiencePreview({
         })} km`;
 
   return (
-    <article className="flex items-center gap-4 rounded-2xl bg-[#292a2d] p-2">
+    <article className="flex items-center gap-4 rounded-2xl bg-[#292a2d] hover:bg-[#343538] p-2 group transition-colors">
       {experience.image && (
         <div className="size-20 shrink-0 rounded-xl overflow-hidden relative">
           <img
@@ -31,7 +31,7 @@ function ExperiencePreview({
             width={80}
             height={80}
             loading="lazy"
-            className="object-cover w-full h-full"
+            className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500"
           />
 
           <p className="absolute top-1 left-1 bg-[#0d0e11]/80 rounded-sm backdrop-blur-xs px-1.5 py-0.5 text-[10px] font-semibold text-vento-yellow">
@@ -51,7 +51,7 @@ function ExperiencePreview({
           )}
         </div>
 
-        <h3 className="mt-1 text-[15px] font-semibold leading-snug text-vento-text truncate">
+        <h3 className="mt-1 text-[15px] font-semibold leading-snug text-vento-text truncate group-hover:text-[#fff4dd] transition-colors">
           {experience.title}
         </h3>
 
@@ -73,7 +73,7 @@ function ExperiencePreview({
       >
         <span
           aria-hidden="true"
-          className="w-9 h-9 rounded-full shrink-0 bg-vento-surface text-xl text-[#d0c6ae] flex items-center justify-center"
+          className="w-9 h-9 rounded-full shrink-0 bg-vento-surface text-xl text-[#d0c6ae] flex items-center justify-center group-hover:text-[#fff4dd] transition-colors"
         >
           <ArrowForwardIcon />
         </span>
