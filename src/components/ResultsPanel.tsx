@@ -11,6 +11,7 @@ import DoubleArrowUpIcon from "./icons/DoubleArrowUpIcon";
 import CloseIcon from "./icons/CloseIcon";
 import TuneIcon from "./icons/TuneIcon";
 import AddIcon from "./icons/AddIcon";
+import MapIcon from "./icons/MapIcon";
 
 type ResultsPanelProps = {
   city: string;
@@ -56,10 +57,10 @@ function ResultsPanel({
   return (
     <section
       aria-labelledby="results-title"
-      className={`rounded-b-2xl pt-2 px-4 pb-6 ${
+      className={`rounded-b-2xl pt-2 px-4 ${
         isExpanded
-          ? "bg-[#1b1b1f] rounded-t-[28px]"
-          : "bg-vento-surface rounded-t-3xl"
+          ? "bg-[#1b1b1f] rounded-t-[28px] pb-32"
+          : "bg-vento-surface rounded-t-3xl pb-6"
       }`}
       id="experience-results"
       tabIndex={-1}
@@ -267,10 +268,19 @@ function ResultsPanel({
 
       {isExpanded && (
         <a
+          onClick={onToggleExpanded}
           href="#experience-map"
-          className="mt-4 inline-flex min-h-11 items-center rounded-full bg-vento-yellow px-4 py-2 text-sm font-semibold text-vento-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vento-yellow"
+          className="fixed bottom-6 left-1/2 -translate-x-1/2 z-20 inline-flex gap-1 h-12 items-center rounded-full bg-vento-yellow px-6 py-2 text-sm font-bold tracking-tight text-[#735b00] whitespace-nowrap shadow-[0_8px_24px_rgba(255,212,71,0.35)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vento-yellow"
         >
-          Voltar ao mapa
+          <MapIcon size={20} />
+          Ver no mapa{" "}
+          <span aria-hidden="true" className="size-1.5 bg-[#735b00]/40 rounded-full shrink-0">
+          </span>
+          <span className="text-[11px] font-medium leading-[14px] tracking-[0.04em]">
+            {experiences.length === 1
+              ? `1 resultado`
+              : `${experiences.length} resultados`}
+          </span>
         </a>
       )}
     </section>

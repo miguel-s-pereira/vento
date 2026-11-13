@@ -5,6 +5,7 @@ import { formatExperienceDate } from "../utils/date";
 import { categories } from "../data/categories";
 import DirectionsWalkIcon from "./icons/DirectionsWalkIcon";
 import ScheduleIcon from "./icons/ScheduleIcon";
+import NearMeIcon from "./icons/NearMeIcon";
 
 type ExperienceCardProps = {
   experience: Experience;
@@ -74,9 +75,28 @@ function ExperienceCard({
           </p>
         </div>
       ) : (
-        <p className="inline-flex rounded-full bg-vento-yellow/10 px-3 py-1 text-sm font-medium text-vento-yellow">
-          {category}
-        </p>
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-1 rounded-full bg-[#292a2d] px-2 py-0.5 text-[11px] font-semibold text-[#fff4dd] shrink-0">
+            {findCategory?.symbol && (
+              <span
+                className="font-icons text-[13px] text-[#ffd447] font-normal tracking-normal leading-none"
+                aria-hidden="true"
+              >
+                {findCategory.symbol}
+              </span>
+            )}
+            {category}
+          </div>
+
+          <div className="flex items-center gap-1 min-w-0 text-[11px] font-medium leading-[14px] tracking-[0.04em]">
+            <NearMeIcon size={13} />
+            <span className="text-[#fff4dd] shrink-0">
+              {formattedDistance}
+            </span>{" "}
+            <span className="shrink-0 text-[#c4c6cf]">•</span>{" "}
+            <span className="min-w-0 truncate text-[#c4c6cf]">{location}</span>
+          </div>
+        </div>
       )}
 
       <h3 className="mt-2 text-base font-semibold text-[#fff4dd] tracking-[-0.025em] leading-snug truncate group-hover:text-vento-yellow transition-colors">
@@ -102,22 +122,6 @@ function ExperienceCard({
         {kind === "event" ? "Acontecimento" : "Local permanente"}
       </p>
 
-      {!experience.image && (
-        <>
-          <p className="mt-2 text-xs leading-[16px] tracking-[0.01em] text-[#c4c6cf]">
-            {location}
-          </p>
-
-          <p className="mt-1 text-xs leading-[16px] tracking-[0.01em] text-[#c4c6cf]">
-            Cerca de{" "}
-            {distanceKm.toLocaleString("pt-PT", {
-              maximumFractionDigits: 1,
-            })}{" "}
-            km em linha reta da referência
-          </p>
-        </>
-      )}
-
       <button
         type="button"
         onClick={() => onSelect(experience.id)}
@@ -129,7 +133,7 @@ function ExperienceCard({
       <button
         type="button"
         onClick={() => onOpenDetails(experience.id)}
-        className="relative z-10 mt-3 flex min-h-11 w-full items-center justify-center rounded-full bg-vento-yellow px-4 py-2 text-sm font-semibold text-vento-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vento-yellow"
+        className="relative z-10 mt-3 flex min-h-11 w-full items-center justify-center rounded-xl bg-[#343538]/50 px-4 py-2 text-xs font-semibold leading-[16px] text-[#fff4dd] hover:bg-[#343538] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vento-yellow"
       >
         Ver detalhes
       </button>

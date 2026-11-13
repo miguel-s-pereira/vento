@@ -76,7 +76,9 @@ function ExperienceMap({
             onClick={onExpandMap}
             className="absolute right-4 top-12 z-20 h-8 px-2 rounded-full flex items-center justify-center gap-1 bg-[#292a2d]/90 text-[#fff4dd] backdrop-blur-md text-[11px] font-semibold shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vento-yellow"
           >
-            <MapIcon />
+            <span className="text-vento-yellow">
+              <MapIcon />
+            </span>
             Expandir
           </button>
         )}
