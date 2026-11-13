@@ -2,6 +2,10 @@ import type { Experience } from "../types/experience";
 
 import { formatExperienceDate } from "../utils/date";
 
+import { categories } from "../data/categories";
+import DirectionsWalkIcon from "./icons/DirectionsWalkIcon";
+import ScheduleIcon from "./icons/ScheduleIcon";
+
 type ExperienceCardProps = {
   experience: Experience;
   distanceKm: number;
@@ -15,26 +19,58 @@ function ExperienceCard({
   onSelect,
   onOpenDetails,
 }: ExperienceCardProps) {
-  const { title, category, location, kind, description, sourceUrl, startsAt } =
-    experience;
+  const { title, category, location, kind, startsAt } = experience;
 
   const formattedStart = startsAt ? formatExperienceDate(startsAt) : null;
 
+  const findCategory = categories.find(
+    (category) => category.category === experience.category,
+  );
+
+  const formattedDistance =
+    distanceKm < 1
+      ? `${Math.round(distanceKm * 1000)} m`
+      : `${distanceKm.toLocaleString("pt-PT", {
+          maximumFractionDigits: 1,
+        })} km`;
+
   return (
-    <article className="rounded-xl bg-vento-elevated p-4">
+    <article className="relative rounded-2xl bg-vento-surface p-2 shadow-md group hover:bg-[#292a2d] transition-colors duration-300">
       {experience.image ? (
-        <div className="relative mb-3">
+        <div className="relative aspect-[16/10] rounded-xl overflow-hidden">
           <img
             src={experience.image.src}
             alt={experience.image.alt}
             width={640}
             height={400}
             loading="lazy"
-            className="aspect-[16/10] w-full rounded-xl object-cover"
+            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
           />
 
-          <p className="absolute left-2 top-2 rounded-full bg-vento-bg/90 px-3 py-1 text-xs font-medium text-vento-yellow">
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-linear-to-t from-[#0d0e11]/90 via-[#0d0e11]/20 to-[#0d0e11]/0"
+          ></div>
+
+          <p className="absolute left-2.5 top-2.5 rounded-full flex items-center gap-1 bg-[#0d0e11]/80 px-2 py-0.5 text-[11px] font-semibold text-[#fff4dd] backdrop-blur-md shadow-xs">
+            {findCategory?.symbol && (
+              <span
+                className="font-icons text-[13px] text-[#ffd447] font-normal tracking-normal leading-none"
+                aria-hidden="true"
+              >
+                {findCategory.symbol}
+              </span>
+            )}
             {category}
+          </p>
+
+          <p className="absolute bottom-2 left-2.5 right-2.5 rounded-full flex items-center gap-1 font-medium leading-[14px] tracking-[0.04em] bg-vento-bg/80 px-1 py-0.5 text-[11px] text-[#fff4dd] backdrop-blur-sm">
+            <span className="shrink-0">
+              <DirectionsWalkIcon />
+            </span>{" "}
+            <span className="text-[#fff4dd] shrink-0">{formattedDistance}</span>{" "}
+            <span className="shrink-0 text-[#c4c6cf]">•</span>{" "}
+            <span className="min-w-0 truncate text-[#c4c6cf]">{location}</span>
           </p>
         </div>
       ) : (
@@ -43,72 +79,60 @@ function ExperienceCard({
         </p>
       )}
 
-      <h3 className="mt-2 text-lg font-semibold leading-snug text-vento-text">
+      <h3 className="mt-2 text-base font-semibold text-[#fff4dd] tracking-[-0.025em] leading-snug truncate group-hover:text-vento-yellow transition-colors">
         {title}
       </h3>
 
-      <p className="mt-1 text-sm text-vento-muted">
+      {kind === "event" && (
+        <div className="flex items-center text-xs leading-[16px] tracking-[0.01em] gap-1 mt-1">
+          <ScheduleIcon />
+          <p className="text-vento-muted">
+            {formattedStart ? (
+              <time className="text-[#fff4dd] font-medium" dateTime={startsAt}>
+                {formattedStart}
+              </time>
+            ) : (
+              "Data e horário por definir"
+            )}
+          </p>
+        </div>
+      )}
+
+      <p className="mt-1 text-xs leading-[16px] tracking-[0.01em] text-[#c4c6cf]">
         {kind === "event" ? "Acontecimento" : "Local permanente"}
       </p>
 
-      <p className="mt-2 text-sm text-vento-muted">{location}</p>
+      {!experience.image && (
+        <>
+          <p className="mt-2 text-xs leading-[16px] tracking-[0.01em] text-[#c4c6cf]">
+            {location}
+          </p>
 
-      <p className="mt-1 text-sm text-vento-muted">
-        Cerca de{" "}
-        {distanceKm.toLocaleString("pt-PT", {
-          maximumFractionDigits: 1,
-        })}{" "}
-        km em linha reta da referência
-      </p>
-
-      {kind === "event" && (
-        <p className="mt-1 text-sm text-vento-muted">
-          {formattedStart ? (
-            <time dateTime={startsAt}>{formattedStart}</time>
-          ) : (
-            "Data e horário por definir"
-          )}
-        </p>
+          <p className="mt-1 text-xs leading-[16px] tracking-[0.01em] text-[#c4c6cf]">
+            Cerca de{" "}
+            {distanceKm.toLocaleString("pt-PT", {
+              maximumFractionDigits: 1,
+            })}{" "}
+            km em linha reta da referência
+          </p>
+        </>
       )}
 
       <button
         type="button"
         onClick={() => onSelect(experience.id)}
-        className="mt-4 min-h-11 rounded-full bg-vento-surface px-4 py-2 text-sm font-medium text-vento-yellow focus-visible:outline-2 focus-visible:outline-vento-yellow"
+        className="absolute inset-0 min-h-11 rounded-2xl bg-transparent text-sm font-medium text-vento-yellow focus-visible:outline-2 focus-visible:outline-vento-yellow"
       >
-        Selecionar experiência
+        <span className="sr-only">Selecionar {title} no mapa</span>
       </button>
 
       <button
         type="button"
         onClick={() => onOpenDetails(experience.id)}
-        className="mt-3 flex min-h-11 w-full items-center justify-center rounded-full bg-vento-yellow px-4 py-2 text-sm font-semibold text-vento-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vento-yellow"
+        className="relative z-10 mt-3 flex min-h-11 w-full items-center justify-center rounded-full bg-vento-yellow px-4 py-2 text-sm font-semibold text-vento-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vento-yellow"
       >
         Ver detalhes
       </button>
-
-      <details className="mt-4 border-t border-vento-muted/20 pt-2">
-        <summary className="min-h-11 cursor-pointer rounded-lg py-3 text-sm font-medium text-vento-yellow focus-visible:outline-2 focus-visible:outline-vento-yellow">
-          Sobre esta experiência
-        </summary>
-
-        <p className="mt-2 text-sm leading-relaxed text-vento-text">
-          {description}
-        </p>
-
-        {sourceUrl ? (
-          <a
-            href={sourceUrl}
-            className="mt-3 inline-flex min-h-11 items-center rounded-lg text-sm font-medium text-vento-yellow underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-vento-yellow"
-          >
-            Consultar fonte original
-          </a>
-        ) : (
-          <p className="mt-3 text-sm text-vento-muted">
-            Exemplo fictício, sem fonte original.
-          </p>
-        )}
-      </details>
     </article>
   );
 }
