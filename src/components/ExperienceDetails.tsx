@@ -9,7 +9,6 @@ type ExperienceDetailsProps = {
   distanceKm: number;
   referenceLabel: string;
   onShowOnMap: (id: string) => void;
-  onBack: () => void;
 };
 
 function ExperienceDetails({
@@ -17,7 +16,6 @@ function ExperienceDetails({
   distanceKm,
   referenceLabel,
   onShowOnMap,
-  onBack,
 }: ExperienceDetailsProps) {
   const titleRef = useRef<HTMLHeadingElement | null>(null);
 
@@ -31,13 +29,6 @@ function ExperienceDetails({
 
   return (
     <article className="p-4 text-vento-text">
-      <button
-        type="button"
-        onClick={onBack}
-        className="block mb-6 min-h-11 rounded-full bg-vento-surface px-4 py-2 text-sm focus-visible:outline-2 focus-visible:outline-vento-yellow"
-      >
-        Voltar à exploração
-      </button>
 
       {experience.image && (
         <img

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 
 import AppHeader from "./components/AppHeader";
+import DetailsHeader from "./components/DetailsHeader";
 import ExperienceMap from "./components/ExperienceMap";
 import ResultsPanel from "./components/ResultsPanel";
 import ExperienceDetails from "./components/ExperienceDetails";
@@ -149,9 +150,16 @@ function App() {
 
   return (
     <div className="flex h-dvh flex-col bg-vento-bg font-sans antialiased">
-      <AppHeader
-        location={`${selectedLocation.city}, ${selectedLocation.country}`}
-      />
+      {detailsExperience ? (
+        <DetailsHeader
+          city={selectedLocation.city}
+          onBack={() => setDetailsExperienceId(null)}
+        />
+      ) : (
+        <AppHeader
+          location={`${selectedLocation.city}, ${selectedLocation.country}`}
+        />
+      )}
 
       <main
         hidden={detailsExperience !== undefined}
@@ -234,7 +242,6 @@ function App() {
             )}
             referenceLabel={selectedLocation.label}
             onShowOnMap={showExperienceOnMap}
-            onBack={() => setDetailsExperienceId(null)}
           />
         </main>
       )}

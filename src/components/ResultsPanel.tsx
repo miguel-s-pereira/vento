@@ -245,9 +245,23 @@ function ResultsPanel({
             </li>
           ))}
         </ul>
+
+        <div className="flex flex-col items-center text-center mt-6 gap-1">
+          <div
+            aria-hidden="true"
+            className="mx-auto mb-1 h-0.5 w-8 rounded-full bg-[#343538]"
+          />
+          <p className="text-xs font-semibold uppercase leading-[16px] tracking-wider text-[#c4c6cf]">
+            Dados de demonstração
+          </p>
+          <p className="text-xs leading-[16px] font-normal tracking-[0.01em] text-[#99907a] max-w-xs">
+            Experiências fictícias em {city}. Distâncias aproximadas em linha
+            reta.
+          </p>
+        </div>
       </div>
 
-      {experiences.length > 0 && (
+      {!isExpanded && experiences.length > 0 && (
         <button
           type="button"
           aria-expanded={isExpanded}
@@ -255,14 +269,8 @@ function ResultsPanel({
           onClick={onToggleExpanded}
           className="mt-4 flex min-h-11 w-full items-center justify-center gap-1.5 text-[11px] rounded-lg px-2 py-2 font-medium leading-[14px] tracking-[0.025em] text-[#d0c6ae]/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vento-yellow hover:text-[#e3e2e6] transition-colors"
         >
-          {isExpanded ? (
-            "Recolher resultados"
-          ) : (
-            <>
-              <DoubleArrowUpIcon />
-              <span>Ver todos os resultados ({experiences.length})</span>
-            </>
-          )}
+          <DoubleArrowUpIcon />
+          <span>Ver todos os resultados ({experiences.length})</span>
         </button>
       )}
 
@@ -274,8 +282,10 @@ function ResultsPanel({
         >
           <MapIcon size={20} />
           Ver no mapa{" "}
-          <span aria-hidden="true" className="size-1.5 bg-[#735b00]/40 rounded-full shrink-0">
-          </span>
+          <span
+            aria-hidden="true"
+            className="size-1.5 bg-[#735b00]/40 rounded-full shrink-0"
+          ></span>
           <span className="text-[11px] font-medium leading-[14px] tracking-[0.04em]">
             {experiences.length === 1
               ? `1 resultado`
