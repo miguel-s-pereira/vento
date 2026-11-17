@@ -9,6 +9,10 @@ import { formatDistance } from "../utils/distance";
 
 import CalendarTodayIcon from "./icons/CalendarTodayIcon";
 import NearMeIcon from "./icons/NearMeIcon";
+import GraphicEqIcon from "./icons/GraphicEqIcon";
+import MapIcon from "./icons/MapIcon";
+import AccountBalanceIcon from "./icons/AccountBalanceIcon";
+import InfoIcon from "./icons/InfoIcon";
 
 type ExperienceDetailsProps = {
   experience: Experience;
@@ -116,31 +120,72 @@ function ExperienceDetails({
           <p className="text-xs leading-[16px] tracking-[0.03em]">
             {experience.kind === "event" ? "Acontecimento" : "Local permanente"}
           </p>
-
-          <p>{experience.location}</p>
-
-          <div className="space-y-1">
-            <p className="text-xs">Referência: {referenceLabel}</p>
-          </div>
         </div>
 
-        <button
-          type="button"
-          onClick={() => onShowOnMap(experience.id)}
-          className="mt-4 min-h-11 rounded-full bg-vento-yellow px-4 py-2 text-sm font-semibold text-vento-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vento-yellow"
-        >
-          Ver no mapa
-        </button>
-
         <section
-          className="mt-6 rounded-2xl bg-vento-surface p-4"
+          className="mt-6 rounded-xl bg-vento-surface p-4"
           aria-labelledby="description-title"
         >
-          <h2 id="description-title" className="text-lg font-semibold">
-            Sobre esta experiência
-          </h2>
+          <div className="flex justify-between items-center">
+            <h2
+              id="description-title"
+              className="text-base font-semibold leading-[22px] tracking-[-0.01em]"
+            >
+              Sobre a experiência
+            </h2>
+            <GraphicEqIcon />
+          </div>
 
-          <p className="mt-2 leading-relaxed">{experience.description}</p>
+          <p className="mt-2 text-sm font-normal text-[#d0c6ae] leading-relaxed">
+            {experience.description}
+          </p>
+        </section>
+
+        <section
+          className="mt-6 rounded-xl bg-vento-surface p-4"
+          aria-labelledby="location-title"
+        >
+          <div className="flex justify-between items-center">
+            <h2
+              id="location-title"
+              className="text-base font-semibold leading-[22px] tracking-[-0.01em]"
+            >
+              Localização
+            </h2>
+            <button
+              type="button"
+              onClick={() => onShowOnMap(experience.id)}
+              className="min-h-11 rounded-full bg-vento-elevated px-4 py-2 inline-flex items-center gap-1 text-xs font-semibold text-vento-yellow leading-[16px] tracking-[0.03em] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vento-yellow"
+            >
+              <MapIcon />
+              Ver no mapa
+            </button>
+          </div>
+
+          <p className="mt-2 text-xs leading-[16px] tracking-[0.01em] text-[#d0c6ae]">
+            {experience.location}
+          </p>
+
+          <div className="space-y-1 mt-2">
+            <p className="text-xs leading-[16px] text-vento-muted">
+              Referência: {referenceLabel}
+            </p>
+          </div>
+        </section>
+
+        <section
+          className="mt-6 rounded-xl bg-[#1b1b1f] p-4"
+          aria-labelledby="source-title"
+        >
+          <div className="flex items-center gap-2">
+            <AccountBalanceIcon />
+            <h2
+              id="source-title"
+              className="text-xs font-semibold leading-[16px] tracking-[0.03em]"
+            >
+              Fonte e demonstração
+            </h2>
+          </div>
 
           {experience.sourceUrl ? (
             <a
@@ -150,9 +195,13 @@ function ExperienceDetails({
               Consultar fonte original
             </a>
           ) : (
-            <p className="mt-4 border-t border-vento-muted/20 pt-4 text-sm text-vento-muted">
-              Exemplo fictício, sem fonte original.
-            </p>
+            <div className="flex items-start gap-2 mt-2 border-t border-[#4d4634]/30 pt-1">
+              <InfoIcon size={16} />
+              <p className="text-xs leading-[16px] tracking-[0.01em] italic text-[#d0c6ae]/80">
+                Exemplo fictício, sem fonte original. Coordenadas de
+                demonstração e distância aproximada em linha reta.
+              </p>
+            </div>
           )}
         </section>
       </div>
