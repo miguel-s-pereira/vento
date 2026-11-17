@@ -22,8 +22,15 @@ export function calculateDistanceKm(
       Math.cos(destinationLatitude) *
       Math.sin(longitudeDifference / 2) ** 2;
 
-  const angularDistance =
-    2 * Math.asin(Math.min(1, Math.sqrt(a)));
+  const angularDistance = 2 * Math.asin(Math.min(1, Math.sqrt(a)));
 
   return earthRadiusKm * angularDistance;
+}
+
+export function formatDistance(distanceKm: number): string {
+  return distanceKm < 1
+    ? `${Math.round(distanceKm * 1000)} m`
+    : `${distanceKm.toLocaleString("pt-PT", {
+        maximumFractionDigits: 1,
+      })} km`;
 }

@@ -2,6 +2,7 @@ import type { Experience } from "../types/experience";
 import ArrowForwardIcon from "./icons/ArrowForwardIcon";
 
 import { formatExperienceTime } from "../utils/date";
+import { formatDistance } from "../utils/distance";
 
 type ExperiencePreviewProps = {
   experience: Experience;
@@ -14,12 +15,7 @@ function ExperiencePreview({
   distanceKm,
   onOpenDetails,
 }: ExperiencePreviewProps) {
-  const formattedDistance =
-    distanceKm < 1
-      ? `${Math.round(distanceKm * 1000)} m`
-      : `${distanceKm.toLocaleString("pt-PT", {
-          maximumFractionDigits: 1,
-        })} km`;
+  const formattedDistance = formatDistance(distanceKm);
 
   return (
     <article className="flex items-center gap-4 rounded-2xl bg-[#292a2d] hover:bg-[#343538] p-2 group transition-colors">
@@ -47,7 +43,9 @@ function ExperiencePreview({
           </p>
 
           {experience.startsAt && (
-            <p className="text-[11px] font-normal text-[#d0c6ae]">· {formatExperienceTime(experience.startsAt)}</p>
+            <p className="text-[11px] font-normal text-[#d0c6ae]">
+              · {formatExperienceTime(experience.startsAt)}
+            </p>
           )}
         </div>
 

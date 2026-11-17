@@ -1,6 +1,7 @@
 import type { Experience } from "../types/experience";
 
 import { formatExperienceDate } from "../utils/date";
+import { formatDistance } from "../utils/distance";
 
 import { categories } from "../data/categories";
 import DirectionsWalkIcon from "./icons/DirectionsWalkIcon";
@@ -28,12 +29,7 @@ function ExperienceCard({
     (category) => category.category === experience.category,
   );
 
-  const formattedDistance =
-    distanceKm < 1
-      ? `${Math.round(distanceKm * 1000)} m`
-      : `${distanceKm.toLocaleString("pt-PT", {
-          maximumFractionDigits: 1,
-        })} km`;
+  const formattedDistance = formatDistance(distanceKm);
 
   return (
     <article className="relative rounded-2xl bg-vento-surface p-2 shadow-md group hover:bg-[#292a2d] transition-colors duration-300">
@@ -51,7 +47,7 @@ function ExperienceCard({
           <div
             aria-hidden="true"
             className="absolute inset-0 bg-linear-to-t from-[#0d0e11]/90 via-[#0d0e11]/20 to-[#0d0e11]/0"
-          ></div>
+          />
 
           <p className="absolute left-2.5 top-2.5 rounded-full flex items-center gap-1 bg-[#0d0e11]/80 px-2 py-0.5 text-[11px] font-semibold text-[#fff4dd] backdrop-blur-md shadow-xs">
             {findCategory?.symbol && (
