@@ -14,6 +14,7 @@ import MapIcon from "./icons/MapIcon";
 import AccountBalanceIcon from "./icons/AccountBalanceIcon";
 import InfoIcon from "./icons/InfoIcon";
 import LocationMapPreview from "./LocationMapPreview";
+import DetailsActionBar from "./DetailsActionBar";
 
 type ExperienceDetailsProps = {
   experience: Experience;
@@ -78,7 +79,7 @@ function ExperienceDetails({
       )}
 
       <div
-        className={`px-4 pb-4 relative z-10 ${experience.image ? "-mt-3" : "pt-4"}`}
+        className={`px-4 pb-24 relative z-10 ${experience.image ? "-mt-3" : "pt-4"}`}
       >
         {!experience.image && (
           <p className="inline-flex rounded-full bg-vento-yellow/10 px-3 py-1 text-sm font-medium text-vento-yellow">
@@ -212,6 +213,7 @@ function ExperienceDetails({
           )}
         </section>
       </div>
+      <DetailsActionBar sourceUrl={experience.sourceUrl} />
     </article>
   );
 }
