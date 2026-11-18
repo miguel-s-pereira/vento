@@ -13,6 +13,7 @@ import GraphicEqIcon from "./icons/GraphicEqIcon";
 import MapIcon from "./icons/MapIcon";
 import AccountBalanceIcon from "./icons/AccountBalanceIcon";
 import InfoIcon from "./icons/InfoIcon";
+import LocationMapPreview from "./LocationMapPreview";
 
 type ExperienceDetailsProps = {
   experience: Experience;
@@ -165,6 +166,12 @@ function ExperienceDetails({
           <p className="mt-2 text-xs leading-[16px] tracking-[0.01em] text-[#d0c6ae]">
             {experience.location}
           </p>
+
+          <LocationMapPreview
+            coordinates={experience.coordinates}
+            category={experience.category}
+            onOpenMap={() => onShowOnMap(experience.id)}
+          />
 
           <div className="space-y-1 mt-2">
             <p className="text-xs leading-[16px] text-vento-muted">

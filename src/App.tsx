@@ -146,6 +146,7 @@ function App() {
     setSelectedExperienceId(id);
     setMapFocusRequest((current) => current + 1);
     setDetailsExperienceId(null);
+    setIsExpanded(false);
   }
 
   return (
