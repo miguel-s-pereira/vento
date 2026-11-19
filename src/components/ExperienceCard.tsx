@@ -7,6 +7,7 @@ import { categories } from "../data/categories";
 import DirectionsWalkIcon from "./icons/DirectionsWalkIcon";
 import ScheduleIcon from "./icons/ScheduleIcon";
 import NearMeIcon from "./icons/NearMeIcon";
+import BookmarkIcon from "./icons/BookmarkIcon";
 
 type ExperienceCardProps = {
   experience: Experience;
@@ -61,6 +62,13 @@ function ExperienceCard({
             {category}
           </p>
 
+          <div
+            aria-hidden="true"
+            className="top-2.5 right-2.5 absolute z-20 size-8 bg-vento-bg/70 rounded-full backdrop-blur-md flex justify-center items-center text-vento-yellow pointer-events-none"
+          >
+            <BookmarkIcon size={17} />
+          </div>
+
           <p className="absolute bottom-2 left-2.5 right-2.5 rounded-full flex items-center gap-1 font-medium leading-[14px] tracking-[0.04em] bg-vento-bg/80 px-1 py-0.5 text-[11px] text-[#fff4dd] backdrop-blur-sm">
             <span className="shrink-0">
               <DirectionsWalkIcon />
@@ -95,9 +103,19 @@ function ExperienceCard({
         </div>
       )}
 
-      <h3 className="mt-2 text-base font-semibold text-[#fff4dd] tracking-[-0.025em] leading-snug truncate group-hover:text-vento-yellow transition-colors">
-        {title}
-      </h3>
+      <div className="flex items-start justify-between gap-2 mt-2">
+        <h3 className="min-w-0 flex-1 text-base font-semibold text-[#fff4dd] tracking-[-0.025em] leading-snug truncate group-hover:text-vento-yellow transition-colors">
+          {title}
+        </h3>
+        {!experience.image && (
+          <div
+            aria-hidden="true"
+            className="size-8 shrink-0 bg-[#292a2d] text-[#d0c6ae] rounded-full backdrop-blur-md flex justify-center items-center pointer-events-none"
+          >
+            <BookmarkIcon size={17} />
+          </div>
+        )}
+      </div>
 
       {kind === "event" && (
         <div className="flex items-center text-xs leading-[16px] tracking-[0.01em] gap-1 mt-1">

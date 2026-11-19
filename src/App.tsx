@@ -206,10 +206,10 @@ function App() {
           />
 
           <div
-            className={`relative shrink-0 z-10 overflow-y-auto rounded-b-2xl shadow-[0_-8px_32px_rgba(0,0,0,0.70)] ${
+            className={`relative shrink-0 z-10 overflow-y-auto shadow-[0_-8px_32px_rgba(0,0,0,0.70)] ${
               isExpanded
-                ? "max-h-[80dvh] -mt-4 rounded-t-[28px]"
-                : "max-h-[40dvh] mx-4 -mt-6 rounded-t-3xl"
+                ? "max-h-[calc(100dvh-192px)] -mt-4 rounded-t-[28px]"
+                : "max-h-[40dvh] mx-4 -mt-6 rounded-t-3xl mb-4"
             }`}
           >
             <ResultsPanel

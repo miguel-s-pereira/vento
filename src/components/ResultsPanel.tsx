@@ -57,7 +57,7 @@ function ResultsPanel({
   return (
     <section
       aria-labelledby="results-title"
-      className={`rounded-b-2xl pt-2 px-4 ${
+      className={`pt-2 px-4 ${
         isExpanded
           ? "bg-[#1b1b1f] rounded-t-[28px] pb-32"
           : "bg-vento-surface rounded-t-3xl pb-6"
@@ -95,10 +95,10 @@ function ResultsPanel({
             {isExpanded
               ? "Experiências encontradas"
               : experiences.length > 1
-                ? `${experiences.length} experiências perto de ti`
+                ? `${experiences.length} experiências`
                 : experiences.length === 1
-                  ? `${experiences.length} experiência perto de ti`
-                  : "Não há experiências perto de ti"}
+                  ? `${experiences.length} experiência`
+                  : "Sem resultados"}
           </h2>
         </div>
 

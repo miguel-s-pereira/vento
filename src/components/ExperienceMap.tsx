@@ -59,7 +59,7 @@ function ExperienceMap({
             className="inline-block w-1.5 h-1.5 bg-vento-yellow rounded-full shrink-0"
             aria-hidden="true"
           />
-          Demonstração de protótipo — São João da Madeira
+          Demonstração de protótipo - São João da Madeira
         </p>
         {!isFiltersOpen && !isExpanded && (
           <div className="absolute right-4 bottom-12 z-20">
