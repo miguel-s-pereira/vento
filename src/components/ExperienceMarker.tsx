@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef } from "react";
 
-import { Marker, Popup } from "react-leaflet";
+import { Marker, Popup, useMap } from "react-leaflet";
 import type { Marker as LeafletMarker } from "leaflet";
 
 import type { Experience } from "../types/experience";
@@ -20,6 +20,8 @@ function ExperienceMarker({
   isSelected,
   mapFocusRequest,
 }: ExperienceMarkerProps) {
+  const map = useMap();
+
   const markerRef = useRef<LeafletMarker | null>(null);
 
   const markerIcon = useMemo(
@@ -32,12 +34,29 @@ function ExperienceMarker({
 
     if (!marker) return;
 
+    const openWindow = () => marker.openPopup();
+
     if (isSelected) {
-      marker.openPopup();
+      map.invalidateSize();
+      map.once("moveend", openWindow);
+      map.setView(
+        [experience.coordinates.latitude, experience.coordinates.longitude],
+        map.getZoom(),
+        { animate: true },
+      );
     } else {
       marker.closePopup();
     }
-  }, [isSelected, mapFocusRequest]);
+    return () => {
+      map.off("moveend", openWindow);
+    };
+  }, [
+    isSelected,
+    mapFocusRequest,
+    map,
+    experience.coordinates.latitude,
+    experience.coordinates.longitude,
+  ]);
 
   return (
     <Marker
@@ -53,10 +72,7 @@ function ExperienceMarker({
       alt={experience.title}
       title={experience.title}
     >
-      <Popup
-        autoPanPaddingTopLeft={[12, 160]}
-        autoPanPaddingBottomRight={[12, 32]}
-      >
+      <Popup autoPan={false}>
         <p>{experience.title}</p>
         <p>Posição fictícia para demonstração.</p>
       </Popup>
