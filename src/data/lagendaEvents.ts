@@ -11,6 +11,12 @@ export const lagendaEvents: LagendaEvent[] = [
     sala_id: "casa-da-criatividade-sao-joao-da-madeira",
     lat: 40.8988258,
     lon: -8.4897897,
+    tipo: "Música",
+    sala: "Casa da Criatividade - São João da Madeira",
+    concelho: "São João da Madeira",
+    pagina:
+      "https://lagenda.pt/e/novembro-jazz-26-ricardo-toscano-a-love-supreme-d8355.html",
+    ligacao_oficial: "https://www.casadacriatividade.com",
   },
   {
     id: "a-alquimia-da-forma-b641f",
@@ -18,5 +24,11 @@ export const lagendaEvents: LagendaEvent[] = [
     sala_id: "museu-da-chapelaria",
     lat: null,
     lon: null,
+    tipo: "Exposições",
+    sala: "Museu da Chapelaria",
+    concelho: "São João da Madeira",
+    pagina: "https://lagenda.pt/e/a-alquimia-da-forma-b641f.html",
+    ligacao_oficial:
+      "https://www.museudachapelaria.pt/pt/agenda/exposicoes-temporarias/a-alquimia-da-forma",
   },
 ];

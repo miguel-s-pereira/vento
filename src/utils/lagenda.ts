@@ -19,3 +19,26 @@ export function resolveEventCoordinates(
     return undefined;
   }
 }
+
+export function resolveEventCategory(tipo: string): string {
+  switch (tipo) {
+    case "Música":
+      return "Música";
+    case "Exposições":
+      return "Arte";
+    default:
+      return "Outros";
+  }
+}
+
+export function formatEventLocation(sala: string, concelho: string): string {
+  const suffix = ` - ${concelho}`;
+  const hasSuffix = sala.endsWith(suffix);
+  let venueName = sala;
+
+  if (hasSuffix) {
+    venueName = venueName.slice(0, sala.length - suffix.length);
+  }
+
+  return `${venueName} · ${concelho}`;
+}
