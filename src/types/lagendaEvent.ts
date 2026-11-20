@@ -9,4 +9,6 @@ export type LagendaEvent = {
   concelho: string;
   pagina: string;
   ligacao_oficial: string;
+  datas: string[];
+  hora: string;
 };

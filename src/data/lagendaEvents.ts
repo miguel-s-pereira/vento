@@ -17,6 +17,8 @@ export const lagendaEvents: LagendaEvent[] = [
     pagina:
       "https://lagenda.pt/e/novembro-jazz-26-ricardo-toscano-a-love-supreme-d8355.html",
     ligacao_oficial: "https://www.casadacriatividade.com",
+    datas: ["2026-11-20"],
+    hora: "21h30",
   },
   {
     id: "a-alquimia-da-forma-b641f",
@@ -30,5 +32,22 @@ export const lagendaEvents: LagendaEvent[] = [
     pagina: "https://lagenda.pt/e/a-alquimia-da-forma-b641f.html",
     ligacao_oficial:
       "https://www.museudachapelaria.pt/pt/agenda/exposicoes-temporarias/a-alquimia-da-forma",
+    datas: [
+      "2026-11-20",
+      "2026-11-21",
+      "2026-11-22",
+      "2026-11-23",
+      "2026-11-24",
+      "2026-11-25",
+      "2026-11-26",
+      "2026-11-27",
+      "2026-11-28",
+      "2026-11-29",
+      "2026-11-30",
+      "2026-12-01",
+      "2026-12-02",
+      "2026-12-03",
+    ],
+    hora: "",
   },
 ];

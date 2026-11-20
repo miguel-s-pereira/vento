@@ -14,4 +14,5 @@ export type Experience = {
     src: string;
     alt: string;
   };
+  dates?: string[];
 };

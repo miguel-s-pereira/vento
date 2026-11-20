@@ -15,7 +15,7 @@ import {
 
 import type { DateRange } from "./types/dateFilter";
 
-import { formatDateForInput } from "./utils/date";
+import { formatDateForInput, matchesDateRange } from "./utils/date";
 import { calculateDistanceKm } from "./utils/distance";
 
 function App() {
@@ -55,12 +55,14 @@ function App() {
       ? formatDateForInput(new Date(experience.startsAt))
       : null;
 
+    const fallbackDates = eventDate !== null ? [eventDate] : [];
+
+    const eventDates = experience.dates ?? fallbackDates;
+
     const matchesDate =
       selectedDateRange === null ||
       experience.kind === "place" ||
-      (eventDate !== null &&
-        eventDate >= selectedDateRange.start &&
-        eventDate <= selectedDateRange.end);
+      matchesDateRange(eventDates, selectedDateRange);
 
     const matchesRadius =
       selectedRadiusKm === null ||

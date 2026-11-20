@@ -60,3 +60,17 @@ export function getWeekendRange(referenceDate: Date): DateRange {
     end: sunday.toISOString().slice(0, 10),
   };
 }
+
+export function matchesDateRange(
+  dateList: string[],
+  dateRange: DateRange | null,
+): boolean {
+  if (
+    dateRange === null ||
+    dateList.some((date) => date >= dateRange.start && date <= dateRange.end)
+  ) {
+    return true;
+  } else {
+    return false;
+  }
+}
