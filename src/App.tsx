@@ -7,7 +7,6 @@ import ResultsPanel from "./components/ResultsPanel";
 import ExperienceDetails from "./components/ExperienceDetails";
 import FiltersPanel from "./components/FiltersPanel";
 
-import { experiences } from "./data/experiences";
 import {
   defaultReferenceLocation,
   referenceLocations,
@@ -17,6 +16,7 @@ import type { DateRange } from "./types/dateFilter";
 
 import { formatDateForInput, matchesDateRange } from "./utils/date";
 import { calculateDistanceKm } from "./utils/distance";
+import type { Experience } from "./types/experience";
 
 function App() {
   const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
@@ -36,6 +36,10 @@ function App() {
   const [mapFocusRequest, setMapFocusRequest] = useState(0);
   const [isFiltersOpen, setIsFiltersOpen] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
+  const [experiences, setExperiences] = useState<Experience[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [loadError, setLoadError] = useState("");
+  const [retryCount, setRetryCount] = useState(0);
   const returnFocusRef = useRef<HTMLElement | null>(null);
 
   const selectedLocation =
@@ -151,6 +155,30 @@ function App() {
     setIsExpanded(false);
   }
 
+  useEffect(() => {
+    async function loadExperiences() {
+      setLoadError("");
+      setIsLoading(true);
+      try {
+        const response = await fetch("/api/events");
+
+        if (!response.ok) {
+          throw new Error(`Erro HTTP! Estado: ${response.status}`);
+        }
+
+        const result = await response.json();
+
+        setExperiences(result.convertedSjmFilter);
+      } catch (error) {
+        console.log(error);
+        setLoadError("Não foi possível carregar as experiências.");
+      } finally {
+        setIsLoading(false);
+      }
+    }
+    loadExperiences();
+  }, [retryCount]);
+
   return (
     <div className="flex h-dvh flex-col bg-vento-bg font-sans antialiased">
       {detailsExperience ? (
@@ -231,6 +259,9 @@ function App() {
               selectedDateRange={selectedDateRange}
               onClearDate={clearDate}
               onOpenFilters={() => setIsFiltersOpen(true)}
+              isLoading={isLoading}
+              loadError={loadError}
+              onRetry={() => setRetryCount((prev) => prev + 1)}
             />
           </div>
         </div>

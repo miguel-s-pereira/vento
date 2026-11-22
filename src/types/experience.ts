@@ -6,7 +6,7 @@ export type Experience = {
   category: string;
   location: string;
   kind: "event" | "place";
-  description: string;
+  description?: string;
   sourceUrl?: string;
   startsAt?: string;
   coordinates: Coordinates;
@@ -15,4 +15,5 @@ export type Experience = {
     alt: string;
   };
   dates?: string[];
+  timeLabel?: string;
 };

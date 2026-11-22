@@ -1,3 +1,4 @@
+import type { Experience } from "../types/experience";
 import type { LagendaEvent } from "../types/lagendaEvent";
 import type { Coordinates } from "../types/location";
 import type { Venue } from "../types/venue";
@@ -41,4 +42,35 @@ export function formatEventLocation(sala: string, concelho: string): string {
   }
 
   return `${venueName} · ${concelho}`;
+}
+
+export function toExperience(
+  event: LagendaEvent,
+  collection: Venue[],
+): Experience | undefined {
+  const coordinates = resolveEventCoordinates(event, collection);
+  if (coordinates === undefined) {
+    return undefined;
+  }
+  return {
+    id: event.id,
+    title: event.nome,
+    category: resolveEventCategory(event.tipo),
+    location: formatEventLocation(event.sala, event.concelho),
+    kind: "event",
+    coordinates: coordinates,
+    dates: event.datas,
+    timeLabel: event.hora,
+    sourceUrl: event.pagina,
+  };
+}
+
+export function toExperiences(
+  events: LagendaEvent[],
+  collection: Venue[],
+): Experience[] {
+  const convertedEvents = events
+    .map((event) => toExperience(event, collection))
+    .filter((event) => event !== undefined);
+  return convertedEvents;
 }

@@ -30,6 +30,9 @@ type ResultsPanelProps = {
   selectedDateRange: DateRange | null;
   onClearDate: () => void;
   onOpenFilters: () => void;
+  isLoading: boolean;
+  loadError: string;
+  onRetry: () => void;
 };
 
 function ResultsPanel({
@@ -49,6 +52,9 @@ function ResultsPanel({
   selectedDateRange,
   onClearDate,
   onOpenFilters,
+  isLoading,
+  loadError,
+  onRetry,
 }: ResultsPanelProps) {
   const previewExperience =
     experiences.find((experience) => experience.id === selectedExperienceId) ??
@@ -92,13 +98,17 @@ function ResultsPanel({
                 : "text-base leading-[22px] tracking-[-0.01em]"
             }`}
           >
-            {isExpanded
-              ? "Experiências encontradas"
-              : experiences.length > 1
-                ? `${experiences.length} experiências`
-                : experiences.length === 1
-                  ? `${experiences.length} experiência`
-                  : "Sem resultados"}
+            {isLoading
+              ? "A carregar experiências..."
+              : loadError !== ""
+                ? "Não foi possível carregar"
+                : isExpanded
+                  ? "Experiências encontradas"
+                  : experiences.length > 1
+                    ? `${experiences.length} experiências`
+                    : experiences.length === 1
+                      ? `${experiences.length} experiência`
+                      : "Sem resultados"}
           </h2>
         </div>
 
@@ -198,10 +208,17 @@ function ResultsPanel({
         </>
       )}
 
-      {experiences.length === 0 && (
+      {!isLoading && loadError === "" && experiences.length === 0 && (
         <p className="mt-4 text-sm text-vento-muted">
           Não há experiências que correspondam aos filtros selecionados.
         </p>
+      )}
+
+      {!isLoading && loadError !== "" && (
+        <>
+          <p role="alert">{loadError}</p>
+          <button type="button" onClick={onRetry}>Tentar novamente</button>
+        </>
       )}
 
       {!isExpanded && previewExperience && (
