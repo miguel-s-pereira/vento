@@ -43,6 +43,10 @@ export function formatShortDate(value: string): string {
   }).format(new Date(value));
 }
 
+export function formatExperienceDates(dates: string[]): string {
+  return dates.map((date) => formatShortDate(date)).join(" · ");
+}
+
 export function getWeekendRange(referenceDate: Date): DateRange {
   const today = formatDateForInput(referenceDate);
   const saturday = new Date(`${today}T00:00:00Z`);

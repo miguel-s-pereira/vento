@@ -1,7 +1,6 @@
 import type { Experience } from "../types/experience";
 import ArrowForwardIcon from "./icons/ArrowForwardIcon";
 
-import { formatExperienceTime } from "../utils/date";
 import { formatDistance } from "../utils/distance";
 
 type ExperiencePreviewProps = {
@@ -42,9 +41,9 @@ function ExperiencePreview({
             {experience.category}
           </p>
 
-          {experience.startsAt && (
+          {experience.timeLabel && (
             <p className="text-[11px] font-normal text-[#d0c6ae]">
-              · {formatExperienceTime(experience.startsAt)}
+              · {experience.timeLabel}
             </p>
           )}
         </div>

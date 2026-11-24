@@ -1,6 +1,6 @@
 import type { Experience } from "../types/experience";
 
-import { formatExperienceDate } from "../utils/date";
+import { formatExperienceDate, formatExperienceDates } from "../utils/date";
 import { formatDistance } from "../utils/distance";
 
 import { categories } from "../data/categories";
@@ -31,6 +31,8 @@ function ExperienceCard({
   );
 
   const formattedDistance = formatDistance(distanceKm);
+
+  const formattedDates = formatExperienceDates(experience.dates ?? []);
 
   return (
     <article className="relative rounded-2xl bg-vento-surface p-2 shadow-md group hover:bg-[#292a2d] transition-colors duration-300">
@@ -121,12 +123,26 @@ function ExperienceCard({
         <div className="flex items-center text-xs leading-[16px] tracking-[0.01em] gap-1 mt-1">
           <ScheduleIcon />
           <p className="text-vento-muted">
-            {formattedStart ? (
-              <time className="text-[#fff4dd] font-medium" dateTime={startsAt}>
-                {formattedStart}
-              </time>
+            {formattedDates === "" ? (
+              formattedStart ? (
+                <time
+                  className="text-[#fff4dd] font-medium"
+                  dateTime={startsAt}
+                >
+                  {formattedStart}
+                </time>
+              ) : (
+                "Data e horário por definir"
+              )
             ) : (
-              "Data e horário por definir"
+              <>
+                {formattedDates}{" "}
+                {experience.timeLabel && (
+                  <span className="text-[11px] font-normal text-[#d0c6ae]">
+                    · {experience.timeLabel}
+                  </span>
+                )}
+              </>
             )}
           </p>
         </div>

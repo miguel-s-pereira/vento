@@ -4,7 +4,7 @@ import type { Experience } from "../types/experience";
 
 import { categories } from "../data/categories";
 
-import { formatExperienceDate } from "../utils/date";
+import { formatExperienceDate, formatExperienceDates } from "../utils/date";
 import { formatDistance } from "../utils/distance";
 
 import CalendarTodayIcon from "./icons/CalendarTodayIcon";
@@ -39,13 +39,15 @@ function ExperienceDetails({
     ? formatExperienceDate(experience.startsAt)
     : null;
 
-  const { category } = experience;
+  const { category, startsAt } = experience;
 
   const findCategory = categories.find(
     (category) => category.category === experience.category,
   );
 
   const formattedDistance = formatDistance(distanceKm);
+
+  const formattedDates = formatExperienceDates(experience.dates ?? []);
 
   return (
     <article className="text-vento-text">
@@ -101,10 +103,26 @@ function ExperienceDetails({
           {experience.kind === "event" && (
             <p className="bg-vento-surface rounded-full px-3 py-1.5 text-xs font-semibold leading-[16px] tracking-[0.03em] inline-flex items-center gap-1.5">
               <CalendarTodayIcon />
-              {formattedStart ? (
-                <time dateTime={experience.startsAt}>{formattedStart}</time>
+              {formattedDates === "" ? (
+                formattedStart ? (
+                  <time
+                    className="text-[#fff4dd] font-medium"
+                    dateTime={startsAt}
+                  >
+                    {formattedStart}
+                  </time>
+                ) : (
+                  "Data e horário por definir"
+                )
               ) : (
-                "Data e horário por definir"
+                <>
+                  {formattedDates}{" "}
+                  {experience.timeLabel && (
+                    <span className="text-[11px] font-normal text-[#d0c6ae]">
+                      · {experience.timeLabel}
+                    </span>
+                  )}
+                </>
               )}
             </p>
           )}
@@ -114,34 +132,32 @@ function ExperienceDetails({
           </p>
         </div>
 
-        <p className="mt-3 text-sm text-vento-muted">
-          Experiência fictícia de demonstração.
-        </p>
-
         <div className="mt-4 space-y-2 text-sm text-vento-muted">
           <p className="text-xs leading-[16px] tracking-[0.03em]">
             {experience.kind === "event" ? "Acontecimento" : "Local permanente"}
           </p>
         </div>
 
-        <section
-          className="mt-6 rounded-xl bg-vento-surface p-4"
-          aria-labelledby="description-title"
-        >
-          <div className="flex justify-between items-center">
-            <h2
-              id="description-title"
-              className="text-base font-semibold leading-[22px] tracking-[-0.01em]"
-            >
-              Sobre a experiência
-            </h2>
-            <GraphicEqIcon />
-          </div>
+        {experience.description && (
+          <section
+            className="mt-6 rounded-xl bg-vento-surface p-4"
+            aria-labelledby="description-title"
+          >
+            <div className="flex justify-between items-center">
+              <h2
+                id="description-title"
+                className="text-base font-semibold leading-[22px] tracking-[-0.01em]"
+              >
+                Sobre a experiência
+              </h2>
+              <GraphicEqIcon />
+            </div>
 
-          <p className="mt-2 text-sm font-normal text-[#d0c6ae] leading-relaxed">
-            {experience.description}
-          </p>
-        </section>
+            <p className="mt-2 text-sm font-normal text-[#d0c6ae] leading-relaxed">
+              {experience.description}
+            </p>
+          </section>
+        )}
 
         <section
           className="mt-6 rounded-xl bg-vento-surface p-4"
@@ -191,7 +207,7 @@ function ExperienceDetails({
               id="source-title"
               className="text-xs font-semibold leading-[16px] tracking-[0.03em]"
             >
-              Fonte e demonstração
+              Fonte dos dados
             </h2>
           </div>
 
@@ -200,14 +216,13 @@ function ExperienceDetails({
               href={experience.sourceUrl}
               className="mt-4 inline-flex min-h-11 items-center rounded-lg text-sm font-medium text-vento-yellow underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-vento-yellow"
             >
-              Consultar fonte original
+              Consultar evento na Lagenda
             </a>
           ) : (
             <div className="flex items-start gap-2 mt-2 border-t border-[#4d4634]/30 pt-1">
               <InfoIcon size={16} />
               <p className="text-xs leading-[16px] tracking-[0.01em] italic text-[#d0c6ae]/80">
-                Exemplo fictício, sem fonte original. Coordenadas de
-                demonstração e distância aproximada em linha reta.
+                Ligação ao evento não disponível.
               </p>
             </div>
           )}

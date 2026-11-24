@@ -59,7 +59,7 @@ function LocationMapPreview({
         </div>
 
       <div className="absolute z-10 bottom-2.5 left-2.5 right-2.5 flex items-center justify-between bg-[#0d0e11]/90 backdrop-blur-md rounded-lg px-3 py-1.5 gap-2.5 text-[11px] font-medium leading-[14px] tracking-[0.04em]">
-        <p className="min-w-0 truncate">Posição fictícia</p>
+        <p className="min-w-0 truncate">Localização aproximada</p>
         <button
           type="button"
           onClick={onOpenMap}

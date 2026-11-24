@@ -33,6 +33,8 @@ type ResultsPanelProps = {
   isLoading: boolean;
   loadError: string;
   onRetry: () => void;
+  totalEvents: number;
+  eventsWithoutCoordinates: number;
 };
 
 function ResultsPanel({
@@ -55,6 +57,8 @@ function ResultsPanel({
   isLoading,
   loadError,
   onRetry,
+  totalEvents,
+  eventsWithoutCoordinates,
 }: ResultsPanelProps) {
   const previewExperience =
     experiences.find((experience) => experience.id === selectedExperienceId) ??
@@ -208,6 +212,13 @@ function ResultsPanel({
         </>
       )}
 
+      {!isLoading && loadError === "" && (
+        <p>
+          Eventos recebidos para {city}: {totalEvents}. Não apresentados por
+          falta de coordenadas: {eventsWithoutCoordinates}.
+        </p>
+      )}
+
       {!isLoading && loadError === "" && experiences.length === 0 && (
         <p className="mt-4 text-sm text-vento-muted">
           Não há experiências que correspondam aos filtros selecionados.
@@ -217,7 +228,9 @@ function ResultsPanel({
       {!isLoading && loadError !== "" && (
         <>
           <p role="alert">{loadError}</p>
-          <button type="button" onClick={onRetry}>Tentar novamente</button>
+          <button type="button" onClick={onRetry}>
+            Tentar novamente
+          </button>
         </>
       )}
 
@@ -269,11 +282,25 @@ function ResultsPanel({
             className="mx-auto mb-1 h-0.5 w-8 rounded-full bg-[#343538]"
           />
           <p className="text-xs font-semibold uppercase leading-[16px] tracking-wider text-[#c4c6cf]">
-            Dados de demonstração
+            Dados:{" "}
+            <a
+              href="https://lagenda.pt/"
+              className="underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vento-yellow"
+            >
+              Lagenda (lagenda.pt)
+            </a>{" "}
+            ·{" "}
+            <a
+              href="https://creativecommons.org/licenses/by/4.0/"
+              className="underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vento-yellow"
+            >
+              CC BY 4.0
+            </a>{" "}
           </p>
           <p className="text-xs leading-[16px] font-normal tracking-[0.01em] text-[#99907a] max-w-xs">
-            Experiências fictícias em {city}. Distâncias aproximadas em linha
-            reta.
+            Eventos em {city}. Dados selecionados e adaptados para o Vento.
+            Distâncias aproximadas em linha reta a partir do ponto de
+            referência.
           </p>
         </div>
       </div>

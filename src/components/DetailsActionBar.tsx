@@ -23,7 +23,7 @@ function DetailsActionBar({ sourceUrl }: DetailsActionBarProps) {
             href={sourceUrl}
             className="h-12 flex items-center justify-center gap-2 flex-1 rounded-full bg-vento-yellow text-[#735b00] text-base font-semibold leading-[22px] tracking-[-0.01em] px-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vento-yellow hover:brightness-105 transition-all shadow-lg shadow-vento-yellow/20"
           >
-            Ver na fonte original
+            Consultar evento
             <OpenInNewIcon />
           </a>
         ) : (
@@ -32,7 +32,7 @@ function DetailsActionBar({ sourceUrl }: DetailsActionBarProps) {
             disabled
             className="h-12 flex items-center justify-center gap-2 flex-1 rounded-full bg-vento-yellow text-[#735b00] text-base font-semibold leading-[22px] tracking-[-0.01em] px-4 disabled:opacity-50 shadow-lg shadow-vento-yellow/20"
           >
-            Sem fonte original
+            Ligação indisponível
           </button>
         )}
       </div>

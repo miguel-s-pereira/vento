@@ -40,6 +40,8 @@ function App() {
   const [isLoading, setIsLoading] = useState(true);
   const [loadError, setLoadError] = useState("");
   const [retryCount, setRetryCount] = useState(0);
+  const [totalEvents, setTotalEvents] = useState(0);
+  const [eventsWithoutCoordinates, setEventsWithoutCoordinates] = useState(0);
   const returnFocusRef = useRef<HTMLElement | null>(null);
 
   const selectedLocation =
@@ -168,6 +170,10 @@ function App() {
 
         const result = await response.json();
 
+        setTotalEvents(result.totalEvents);
+
+        setEventsWithoutCoordinates(result.eventsWithoutCoordinates);
+
         setExperiences(result.convertedSjmFilter);
       } catch (error) {
         console.log(error);
@@ -262,6 +268,8 @@ function App() {
               isLoading={isLoading}
               loadError={loadError}
               onRetry={() => setRetryCount((prev) => prev + 1)}
+              totalEvents={totalEvents}
+              eventsWithoutCoordinates={eventsWithoutCoordinates}
             />
           </div>
         </div>

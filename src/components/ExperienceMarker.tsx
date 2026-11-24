@@ -74,7 +74,7 @@ function ExperienceMarker({
     >
       <Popup autoPan={false}>
         <p>{experience.title}</p>
-        <p>Posição fictícia para demonstração.</p>
+        <p>Localização aproximada do evento.</p>
       </Popup>
     </Marker>
   );
