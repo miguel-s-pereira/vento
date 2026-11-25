@@ -31,3 +31,5 @@ code-reference/
 # Orientações e contexto locais
 /AGENTS.md
 /PROJECT_CONTEXT.md
+.vercel
+.env*

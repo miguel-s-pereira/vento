@@ -1,6 +1,6 @@
-import { toExperiences } from "../src/utils/lagenda";
+import { toExperiences } from "../src/utils/lagenda.js";
 
-import { venues } from "../src/data/venues";
+import { venues } from "../src/data/venues.js";
 
 export async function GET() {
   const url = "https://lagenda.pt/dados-abertos/eventos.json";
