@@ -13,6 +13,7 @@ import {
 } from "./data/referenceLocations";
 
 import type { DateRange } from "./types/dateFilter";
+import type { EventsResponse } from "./types/eventsResponse";
 
 import { formatDateForInput, matchesDateRange } from "./utils/date";
 import { calculateDistanceKm } from "./utils/distance";
@@ -158,17 +159,44 @@ function App() {
   }
 
   useEffect(() => {
+    const controller = new AbortController();
+
     async function loadExperiences() {
       setLoadError("");
       setIsLoading(true);
       try {
-        const response = await fetch("/api/events");
+        const response = await fetch("/api/events", {
+          signal: controller.signal,
+        });
 
         if (!response.ok) {
           throw new Error(`Erro HTTP! Estado: ${response.status}`);
         }
 
-        const result = await response.json();
+        const result: EventsResponse = await response.json();
+
+        if (result === null || !Array.isArray(result.convertedSjmFilter)) {
+          throw new Error("Formato inesperado da resposta dos eventos");
+        }
+
+        if (!Number.isInteger(result.totalEvents) || result.totalEvents < 0) {
+          throw new Error("Formato inesperado da resposta dos eventos");
+        }
+
+        if (
+          !Number.isInteger(result.eventsWithoutCoordinates) ||
+          result.eventsWithoutCoordinates < 0
+        ) {
+          throw new Error("Formato inesperado da resposta dos eventos");
+        }
+
+        if (result.eventsWithoutCoordinates > result.totalEvents) {
+          throw new Error("Formato inesperado da resposta dos eventos");
+        }
+
+        if (controller.signal.aborted) {
+          return;
+        }
 
         setTotalEvents(result.totalEvents);
 
@@ -176,13 +204,21 @@ function App() {
 
         setExperiences(result.convertedSjmFilter);
       } catch (error) {
+        if (controller.signal.aborted) {
+          return;
+        }
         console.log(error);
         setLoadError("Não foi possível carregar as experiências.");
       } finally {
-        setIsLoading(false);
+        if (!controller.signal.aborted) {
+          setIsLoading(false);
+        }
       }
     }
     loadExperiences();
+    return () => {
+      controller.abort();
+    };
   }, [retryCount]);
 
   return (
