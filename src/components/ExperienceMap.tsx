@@ -55,13 +55,6 @@ function ExperienceMap({
       </h2>
 
       <div className="relative min-h-0 flex-1">
-        <p className="items-center flex gap-1.5 pointer-events-none absolute left-4 right-4 top-28 z-10 w-fit max-w-[calc(100%-32px)] rounded-full border border-[#4d4634] bg-[#292a2d]/90 px-2.5 py-1 text-[11px] text-[#d0c6ae] backdrop-blur-md shadow-xs">
-          <span
-            className="inline-block w-1.5 h-1.5 bg-vento-yellow rounded-full shrink-0"
-            aria-hidden="true"
-          />
-          Demonstração de protótipo - São João da Madeira
-        </p>
         {!isFiltersOpen && !isExpanded && (
           <div className="absolute right-4 top-[114px] z-20">
             <MapControls

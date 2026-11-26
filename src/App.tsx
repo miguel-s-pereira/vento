@@ -41,8 +41,6 @@ function App() {
   const [isLoading, setIsLoading] = useState(true);
   const [loadError, setLoadError] = useState("");
   const [retryCount, setRetryCount] = useState(0);
-  const [totalEvents, setTotalEvents] = useState(0);
-  const [eventsWithoutCoordinates, setEventsWithoutCoordinates] = useState(0);
   const returnFocusRef = useRef<HTMLElement | null>(null);
 
   const selectedLocation =
@@ -203,10 +201,6 @@ function App() {
           return;
         }
 
-        setTotalEvents(result.totalEvents);
-
-        setEventsWithoutCoordinates(result.eventsWithoutCoordinates);
-
         setExperiences(result.convertedSjmFilter);
       } catch (error) {
         if (controller.signal.aborted) {
@@ -283,10 +277,10 @@ function App() {
           />
 
           <div
-            className={`absolute bottom-0 inset-x-0 mx-4 z-10 overflow-y-auto ${
+            className={`absolute bottom-0 inset-x-0 z-10 overflow-y-auto ${
               isExpanded
                 ? "max-h-[calc(100dvh-192px)] rounded-t-[28px]"
-                : "max-h-[40dvh] rounded-3xl mb-4"
+                : "max-h-[40dvh] rounded-t-3xl"
             }`}
           >
             <ResultsPanel
@@ -309,8 +303,6 @@ function App() {
               isLoading={isLoading}
               loadError={loadError}
               onRetry={() => setRetryCount((prev) => prev + 1)}
-              totalEvents={totalEvents}
-              eventsWithoutCoordinates={eventsWithoutCoordinates}
             />
           </div>
         </div>

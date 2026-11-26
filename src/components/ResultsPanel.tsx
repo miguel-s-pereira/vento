@@ -8,7 +8,6 @@ import { calculateDistanceKm } from "../utils/distance";
 import { formatShortDate } from "../utils/date";
 import DoubleArrowUpIcon from "./icons/DoubleArrowUpIcon";
 import CloseIcon from "./icons/CloseIcon";
-import TuneIcon from "./icons/TuneIcon";
 import AddIcon from "./icons/AddIcon";
 import MapIcon from "./icons/MapIcon";
 
@@ -32,8 +31,6 @@ type ResultsPanelProps = {
   isLoading: boolean;
   loadError: string;
   onRetry: () => void;
-  totalEvents: number;
-  eventsWithoutCoordinates: number;
 };
 
 function ResultsPanel({
@@ -56,8 +53,6 @@ function ResultsPanel({
   isLoading,
   loadError,
   onRetry,
-  totalEvents,
-  eventsWithoutCoordinates,
 }: ResultsPanelProps) {
   const locatedExperiences = experiences.filter(
     (experience) => experience.coordinates,
@@ -70,7 +65,7 @@ function ResultsPanel({
   return (
     <section
       aria-labelledby="results-title"
-      className={`pt-2 px-4 ${
+      className={`pt-2 px-4 text-vento-text ${
         isExpanded
           ? "bg-[#1b1b1f] rounded-t-[28px] pb-32"
           : "bg-vento-surface rounded-t-3xl pb-6"
@@ -99,10 +94,10 @@ function ResultsPanel({
 
           <h2
             id="results-title"
-            className={`font-semibold text-[#fff4dd] truncate ${
+            className={`font-semibold text-[#fff4dd] ${
               isExpanded
                 ? "text-2xl leading-[30px] tracking-[-0.025em]"
-                : "text-base leading-[22px] tracking-[-0.01em]"
+                : "text-base leading-[22px] tracking-[-0.01em] truncate"
             }`}
           >
             {isLoading
@@ -137,33 +132,8 @@ function ResultsPanel({
       </div>
 
       {isExpanded && (
-        <>
-          <div className="flex items-center justify-between gap-2 mt-2">
-            <div className="flex items-center gap-1 text-xs font-semibold leading-[16px] tracking-[0.03em] text-[#c4c6cf]">
-              <span className="text-vento-yellow">
-                <TuneIcon size={16} />
-              </span>{" "}
-              Ordenar por:{" "}
-              <button type="button" disabled>
-                Mais próximas
-              </button>{" "}
-              ·{" "}
-              <button type="button" disabled>
-                Por hora
-              </button>
-            </div>
-            <button
-              type="button"
-              aria-label="Limpar todos os filtros"
-              onClick={onClearFilters}
-              className="flex items-center justify-center gap-0.5 text-xs font-semibold leading-[16px] tracking-[0.03em] text-[#c4c6cf] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vento-yellow"
-            >
-              Limpar
-              <CloseIcon size={14} />
-            </button>
-          </div>
-
-          <div className="flex gap-1 mt-2 py-1 overflow-x-auto">
+        <div className="flex items-center gap-2 mt-2">
+          <div className="flex flex-1 min-w-0 gap-1 py-1 overflow-x-auto">
             {selectedDateRange && (
               <button
                 type="button"
@@ -212,13 +182,25 @@ function ResultsPanel({
               Mais filtros
             </button>
           </div>
-        </>
+
+          <div className="flex items-center justify-end gap-2 shrink-0">
+            <button
+              type="button"
+              aria-label="Limpar todos os filtros"
+              onClick={onClearFilters}
+              className="flex items-center justify-center min-h-11 px-2 gap-0.5 text-xs font-semibold leading-[16px] tracking-[0.03em] text-[#c4c6cf] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vento-yellow"
+            >
+              Limpar
+              <CloseIcon size={14} />
+            </button>
+          </div>
+        </div>
       )}
 
       {!isLoading && loadError === "" && isExpanded && (
         <p className="text-vento-muted text-xs">
-          Eventos recebidos para {city}: {totalEvents}. Com localização por
-          confirmar: {eventsWithoutCoordinates}.
+          {locatedExperiences.length} com localização no mapa ·{" "}
+          {unlocatedExperiences.length} com localização por confirmar
         </p>
       )}
 
@@ -239,8 +221,14 @@ function ResultsPanel({
 
       {!isLoading && loadError !== "" && (
         <>
-          <p role="alert">{loadError}</p>
-          <button type="button" onClick={onRetry}>
+          <p role="alert" className="mt-4 text-sm text-vento-muted">
+            {loadError}
+          </p>
+          <button
+            type="button"
+            onClick={onRetry}
+            className="mt-3 flex min-h-11 w-full items-center justify-center rounded-xl bg-vento-yellow px-4 py-2 text-xs font-semibold leading-4 tracking-[0.03em] text-[#735b00] hover:bg-[#ecc236] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vento-yellow"
+          >
             Tentar novamente
           </button>
         </>
@@ -281,8 +269,12 @@ function ResultsPanel({
 
         {unlocatedExperiences.length > 0 && (
           <>
-            <h3>Localização por confirmar</h3>
-            <p>Não foi possível verificar a distância destas experiências.</p>
+            <h3 className="mt-6 text-sm font-semibold">
+              Localização por confirmar
+            </h3>
+            <p className="text-xs text-vento-muted mt-1">
+              Não foi possível verificar a distância destas experiências.
+            </p>
             <ul className="mt-4 flex flex-col gap-4">
               {unlocatedExperiences.map((experience) => (
                 <li key={experience.id}>
@@ -346,16 +338,7 @@ function ResultsPanel({
           className="fixed bottom-6 left-1/2 -translate-x-1/2 z-20 inline-flex gap-1 h-12 items-center rounded-full bg-vento-yellow px-6 py-2 text-sm font-bold tracking-tight text-[#735b00] whitespace-nowrap shadow-[0_8px_24px_rgba(255,212,71,0.35)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vento-yellow"
         >
           <MapIcon size={20} />
-          Ver no mapa{" "}
-          <span
-            aria-hidden="true"
-            className="size-1.5 bg-[#735b00]/40 rounded-full shrink-0"
-          ></span>
-          <span className="text-[11px] font-medium leading-[14px] tracking-[0.04em]">
-            {experiences.length === 1
-              ? `1 resultado`
-              : `${experiences.length} resultados`}
-          </span>
+          Voltar ao mapa
         </a>
       )}
     </section>
