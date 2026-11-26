@@ -47,11 +47,9 @@ export function formatEventLocation(sala: string, concelho: string): string {
 export function toExperience(
   event: LagendaEvent,
   collection: Venue[],
-): Experience | undefined {
+): Experience {
   const coordinates = resolveEventCoordinates(event, collection);
-  if (coordinates === undefined) {
-    return undefined;
-  }
+
   return {
     id: event.id,
     title: event.nome,
@@ -69,8 +67,8 @@ export function toExperiences(
   events: LagendaEvent[],
   collection: Venue[],
 ): Experience[] {
-  const convertedEvents = events
-    .map((event) => toExperience(event, collection))
-    .filter((event) => event !== undefined);
+  const convertedEvents = events.map((event) =>
+    toExperience(event, collection),
+  );
   return convertedEvents;
 }

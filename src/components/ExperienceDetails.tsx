@@ -18,7 +18,7 @@ import DetailsActionBar from "./DetailsActionBar";
 
 type ExperienceDetailsProps = {
   experience: Experience;
-  distanceKm: number;
+  distanceKm?: number;
   referenceLabel: string;
   onShowOnMap: (id: string) => void;
 };
@@ -45,7 +45,8 @@ function ExperienceDetails({
     (category) => category.category === experience.category,
   );
 
-  const formattedDistance = formatDistance(distanceKm);
+  const formattedDistance =
+    distanceKm !== undefined ? formatDistance(distanceKm) : null;
 
   const formattedDates = formatExperienceDates(experience.dates ?? []);
 
@@ -127,9 +128,11 @@ function ExperienceDetails({
             </p>
           )}
 
-          <p className="bg-vento-surface rounded-full px-3 py-1.5 text-xs font-semibold leading-[16px] tracking-[0.03em] inline-flex items-center gap-1.5">
-            <NearMeIcon size={16} />A {formattedDistance} da referência
-          </p>
+          {formattedDistance && (
+            <p className="bg-vento-surface rounded-full px-3 py-1.5 text-xs font-semibold leading-[16px] tracking-[0.03em] inline-flex items-center gap-1.5">
+              <NearMeIcon size={16} />A {formattedDistance} da referência
+            </p>
+          )}
         </div>
 
         <div className="mt-4 space-y-2 text-sm text-vento-muted">
@@ -170,25 +173,32 @@ function ExperienceDetails({
             >
               Localização
             </h2>
-            <button
-              type="button"
-              onClick={() => onShowOnMap(experience.id)}
-              className="min-h-11 rounded-full bg-vento-elevated px-4 py-2 inline-flex items-center gap-1 text-xs font-semibold text-vento-yellow leading-[16px] tracking-[0.03em] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vento-yellow"
-            >
-              <MapIcon />
-              Ver no mapa
-            </button>
+
+            {experience.coordinates && (
+              <button
+                type="button"
+                onClick={() => onShowOnMap(experience.id)}
+                className="min-h-11 rounded-full bg-vento-elevated px-4 py-2 inline-flex items-center gap-1 text-xs font-semibold text-vento-yellow leading-[16px] tracking-[0.03em] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vento-yellow"
+              >
+                <MapIcon />
+                Ver no mapa
+              </button>
+            )}
           </div>
 
           <p className="mt-2 text-xs leading-[16px] tracking-[0.01em] text-[#d0c6ae]">
             {experience.location}
           </p>
 
-          <LocationMapPreview
-            coordinates={experience.coordinates}
-            category={experience.category}
-            onOpenMap={() => onShowOnMap(experience.id)}
-          />
+          {!experience.coordinates ? (
+            "Localização por confirmar"
+          ) : (
+            <LocationMapPreview
+              coordinates={experience.coordinates}
+              category={experience.category}
+              onOpenMap={() => onShowOnMap(experience.id)}
+            />
+          )}
 
           <div className="space-y-1 mt-2">
             <p className="text-xs leading-[16px] text-vento-muted">

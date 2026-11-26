@@ -11,7 +11,7 @@ import BookmarkIcon from "./icons/BookmarkIcon";
 
 type ExperienceCardProps = {
   experience: Experience;
-  distanceKm: number;
+  distanceKm?: number;
   onSelect: (id: string) => void;
   onOpenDetails: (id: string) => void;
 };
@@ -30,7 +30,8 @@ function ExperienceCard({
     (category) => category.category === experience.category,
   );
 
-  const formattedDistance = formatDistance(distanceKm);
+  const formattedDistance =
+    distanceKm !== undefined ? formatDistance(distanceKm) : null;
 
   const formattedDates = formatExperienceDates(experience.dates ?? []);
 
@@ -72,11 +73,19 @@ function ExperienceCard({
           </div>
 
           <p className="absolute bottom-2 left-2.5 right-2.5 rounded-full flex items-center gap-1 font-medium leading-[14px] tracking-[0.04em] bg-vento-bg/80 px-1 py-0.5 text-[11px] text-[#fff4dd] backdrop-blur-sm">
-            <span className="shrink-0">
-              <DirectionsWalkIcon />
-            </span>{" "}
-            <span className="text-[#fff4dd] shrink-0">{formattedDistance}</span>{" "}
-            <span className="shrink-0 text-[#c4c6cf]">•</span>{" "}
+            {formattedDistance === null ? (
+              "Localização por confirmar"
+            ) : (
+              <>
+                <span className="shrink-0">
+                  <DirectionsWalkIcon />
+                </span>{" "}
+                <span className="text-[#fff4dd] shrink-0">
+                  {formattedDistance}
+                </span>{" "}
+                <span className="shrink-0 text-[#c4c6cf]">•</span>{" "}
+              </>
+            )}
             <span className="min-w-0 truncate text-[#c4c6cf]">{location}</span>
           </p>
         </div>
@@ -95,11 +104,17 @@ function ExperienceCard({
           </div>
 
           <div className="flex items-center gap-1 min-w-0 text-[11px] font-medium leading-[14px] tracking-[0.04em]">
-            <NearMeIcon size={13} />
-            <span className="text-[#fff4dd] shrink-0">
-              {formattedDistance}
-            </span>{" "}
-            <span className="shrink-0 text-[#c4c6cf]">•</span>{" "}
+            {formattedDistance === null ? (
+              "Localização por confirmar"
+            ) : (
+              <>
+                <NearMeIcon size={13} />
+                <span className="text-[#fff4dd] shrink-0">
+                  {formattedDistance}
+                </span>{" "}
+                <span className="shrink-0 text-[#c4c6cf]">•</span>{" "}
+              </>
+            )}
             <span className="min-w-0 truncate text-[#c4c6cf]">{location}</span>
           </div>
         </div>
@@ -152,13 +167,15 @@ function ExperienceCard({
         {kind === "event" ? "Acontecimento" : "Local permanente"}
       </p>
 
-      <button
-        type="button"
-        onClick={() => onSelect(experience.id)}
-        className="absolute inset-0 min-h-11 rounded-2xl bg-transparent text-sm font-medium text-vento-yellow focus-visible:outline-2 focus-visible:outline-vento-yellow"
-      >
-        <span className="sr-only">Selecionar {title} no mapa</span>
-      </button>
+      {experience.coordinates && (
+        <button
+          type="button"
+          onClick={() => onSelect(experience.id)}
+          className="absolute inset-0 min-h-11 rounded-2xl bg-transparent text-sm font-medium text-vento-yellow focus-visible:outline-2 focus-visible:outline-vento-yellow"
+        >
+          <span className="sr-only">Selecionar {title} no mapa</span>
+        </button>
+      )}
 
       <button
         type="button"

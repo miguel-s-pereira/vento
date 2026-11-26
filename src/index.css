@@ -14,8 +14,8 @@
   --font-icons: "Material Symbols Outlined", sans-serif;
 }
 
-.vento-map .leaflet-top.leaflet-right {
-  max-width: calc(100% - 4.5rem);
+.vento-map .leaflet-top.leaflet-left {
+  max-width: calc(100% - 5rem);
 }
 
 .vento-map .leaflet-control-attribution {
@@ -29,6 +29,13 @@
   color: var(--color-vento-yellow);
 }
 
+.vento-map .leaflet-control-zoom {
+  border-radius: 12px;
+  border: 1px solid rgb(77 70 52 / 60%);
+  margin-left: 1rem;
+  margin-right: 1rem;
+}
+
 .vento-map .leaflet-control-zoom a {
   width: 44px;
   height: 44px;
@@ -36,6 +43,15 @@
   background: var(--color-vento-surface);
   color: var(--color-vento-text);
   border-color: var(--color-vento-elevated);
+}
+
+.vento-map .leaflet-control-zoom a:first-child {
+  border-radius: 12px 12px 0 0;
+  border-bottom: 1px solid var(--color-vento-elevated);
+}
+
+.vento-map .leaflet-control-zoom a:last-child {
+  border-radius: 0 0 12px 12px;
 }
 
 .vento-map .leaflet-control-zoom a:hover {

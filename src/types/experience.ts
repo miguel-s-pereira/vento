@@ -9,7 +9,7 @@ export type Experience = {
   description?: string;
   sourceUrl?: string;
   startsAt?: string;
-  coordinates: Coordinates;
+  coordinates?: Coordinates;
   image?: {
     src: string;
     alt: string;

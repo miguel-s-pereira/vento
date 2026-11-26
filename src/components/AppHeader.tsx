@@ -1,8 +1,5 @@
 import BrandMark from "./BrandMark";
 import NearMeIcon from "./icons/NearMeIcon";
-import ExpandMoreIcon from "./icons/ExpandMoreIcon";
-import NotificationsIcon from "./icons/NotificationsIcon";
-import PersonIcon from "./icons/PersonIcon";
 
 type AppHeaderProps = {
   location: string;
@@ -29,21 +26,7 @@ function AppHeader({ location }: AppHeaderProps) {
             <NearMeIcon />
 
             <span className="truncate">{location}</span>
-
-            <ExpandMoreIcon />
           </p>
-        </div>
-
-        <div aria-hidden="true" className="flex shrink-0 items-center gap-1">
-          <div className="relative flex size-11 items-center justify-center gap-1 rounded-full bg-vento-surface text-[#d0c6ae]">
-            <NotificationsIcon />
-
-            <span className="size-1.5 rounded-full bg-vento-yellow" />
-          </div>
-
-          <div className="flex size-8 items-center justify-center rounded-full bg-[#fff4dd] text-[#3c2f00]">
-            <PersonIcon />
-          </div>
         </div>
       </div>
     </header>

@@ -73,6 +73,7 @@ function App() {
 
     const matchesRadius =
       selectedRadiusKm === null ||
+      !experience.coordinates ||
       calculateDistanceKm(
         selectedLocation.coordinates,
         experience.coordinates,
@@ -80,6 +81,10 @@ function App() {
 
     return matchesCategory && matchesDate && matchesRadius;
   });
+
+  const locatedExperiences = filteredExperiences.filter(
+    (experience) => experience.coordinates,
+  );
 
   if (
     selectedExperienceId !== null &&
@@ -265,7 +270,7 @@ function App() {
         >
           <ExperienceMap
             referenceCoordinates={selectedLocation.coordinates}
-            experiences={filteredExperiences}
+            experiences={locatedExperiences}
             radiusKm={selectedRadiusKm}
             onSelectExperience={setSelectedExperienceId}
             selectedExperienceId={selectedExperienceId}
@@ -278,10 +283,10 @@ function App() {
           />
 
           <div
-            className={`relative shrink-0 z-10 overflow-y-auto shadow-[0_-8px_32px_rgba(0,0,0,0.70)] ${
+            className={`absolute bottom-0 inset-x-0 mx-4 z-10 overflow-y-auto ${
               isExpanded
-                ? "max-h-[calc(100dvh-192px)] -mt-4 rounded-t-[28px]"
-                : "max-h-[40dvh] mx-4 -mt-6 rounded-t-3xl mb-4"
+                ? "max-h-[calc(100dvh-192px)] rounded-t-[28px]"
+                : "max-h-[40dvh] rounded-3xl mb-4"
             }`}
           >
             <ResultsPanel
@@ -314,10 +319,14 @@ function App() {
         <main className="min-h-0 flex-1 overflow-y-auto">
           <ExperienceDetails
             experience={detailsExperience}
-            distanceKm={calculateDistanceKm(
-              selectedLocation.coordinates,
-              detailsExperience.coordinates,
-            )}
+            distanceKm={
+              detailsExperience.coordinates
+                ? calculateDistanceKm(
+                    selectedLocation.coordinates,
+                    detailsExperience.coordinates,
+                  )
+                : undefined
+            }
             referenceLabel={selectedLocation.label}
             onShowOnMap={showExperienceOnMap}
           />

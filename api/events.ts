@@ -30,8 +30,9 @@ export async function GET() {
 
     const convertedSjmFilter = toExperiences(sjmFilter, venues);
 
-    const eventsWithoutCoordinates =
-      sjmFilter.length - convertedSjmFilter.length;
+    const eventsWithoutCoordinates = convertedSjmFilter.filter(
+      (event) => !event.coordinates,
+    ).length;
 
     return Response.json({
       totalEvents: sjmFilter.length,

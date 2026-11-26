@@ -1,5 +1,4 @@
 import ExperienceCard from "./ExperienceCard";
-import ExperiencePreview from "./ExperiencePreview";
 
 import type { Experience } from "../types/experience";
 import type { Coordinates } from "../types/location";
@@ -60,9 +59,13 @@ function ResultsPanel({
   totalEvents,
   eventsWithoutCoordinates,
 }: ResultsPanelProps) {
-  const previewExperience =
-    experiences.find((experience) => experience.id === selectedExperienceId) ??
-    experiences[0];
+  const locatedExperiences = experiences.filter(
+    (experience) => experience.coordinates,
+  );
+
+  const unlocatedExperiences = experiences.filter(
+    (experience) => !experience.coordinates,
+  );
 
   return (
     <section
@@ -212,17 +215,26 @@ function ResultsPanel({
         </>
       )}
 
-      {!isLoading && loadError === "" && (
-        <p>
-          Eventos recebidos para {city}: {totalEvents}. Não apresentados por
-          falta de coordenadas: {eventsWithoutCoordinates}.
+      {!isLoading && loadError === "" && isExpanded && (
+        <p className="text-vento-muted text-xs">
+          Eventos recebidos para {city}: {totalEvents}. Com localização por
+          confirmar: {eventsWithoutCoordinates}.
         </p>
       )}
 
       {!isLoading && loadError === "" && experiences.length === 0 && (
-        <p className="mt-4 text-sm text-vento-muted">
-          Não há experiências que correspondam aos filtros selecionados.
-        </p>
+        <>
+          <p className="mt-4 text-sm text-vento-muted">
+            Não há experiências que correspondam aos filtros selecionados.
+          </p>
+          <button
+            type="button"
+            onClick={onOpenFilters}
+            className="mt-3 flex min-h-11 w-full items-center justify-center rounded-xl bg-vento-yellow px-4 py-2 text-xs font-semibold leading-4 tracking-[0.03em] text-[#735b00] hover:bg-[#ecc236] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vento-yellow"
+          >
+            Ajustar filtros
+          </button>
+        </>
       )}
 
       {!isLoading && loadError !== "" && (
@@ -234,22 +246,9 @@ function ResultsPanel({
         </>
       )}
 
-      {!isExpanded && previewExperience && (
-        <div className="mt-4">
-          <ExperiencePreview
-            experience={previewExperience}
-            distanceKm={calculateDistanceKm(
-              referenceCoordinates,
-              previewExperience.coordinates,
-            )}
-            onOpenDetails={onOpenDetails}
-          />
-        </div>
-      )}
-
       <div id="expanded-results" hidden={!isExpanded}>
         <ul className="mt-4 flex flex-col gap-4">
-          {experiences.map((experience) => (
+          {locatedExperiences.map((experience) => (
             <li
               key={experience.id}
               className={
@@ -265,16 +264,38 @@ function ResultsPanel({
               )}
               <ExperienceCard
                 experience={experience}
-                distanceKm={calculateDistanceKm(
-                  referenceCoordinates,
-                  experience.coordinates,
-                )}
+                distanceKm={
+                  experience.coordinates
+                    ? calculateDistanceKm(
+                        referenceCoordinates,
+                        experience.coordinates,
+                      )
+                    : undefined
+                }
                 onSelect={onSelectExperience}
                 onOpenDetails={onOpenDetails}
               />
             </li>
           ))}
         </ul>
+
+        {unlocatedExperiences.length > 0 && (
+          <>
+            <h3>Localização por confirmar</h3>
+            <p>Não foi possível verificar a distância destas experiências.</p>
+            <ul className="mt-4 flex flex-col gap-4">
+              {unlocatedExperiences.map((experience) => (
+                <li key={experience.id}>
+                  <ExperienceCard
+                    experience={experience}
+                    onSelect={onSelectExperience}
+                    onOpenDetails={onOpenDetails}
+                  />
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
 
         <div className="flex flex-col items-center text-center mt-6 gap-1">
           <div

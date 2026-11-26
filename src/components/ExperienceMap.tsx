@@ -4,6 +4,7 @@ import {
   CircleMarker,
   MapContainer,
   TileLayer,
+  ZoomControl,
 } from "react-leaflet";
 
 import MapCenterUpdater from "./MapCenterUpdater";
@@ -62,7 +63,7 @@ function ExperienceMap({
           Demonstração de protótipo - São João da Madeira
         </p>
         {!isFiltersOpen && !isExpanded && (
-          <div className="absolute right-4 bottom-12 z-20">
+          <div className="absolute right-4 top-[114px] z-20">
             <MapControls
               activeFilterCount={activeFilterCount}
               onOpenFilters={onOpenFilters}
@@ -89,11 +90,13 @@ function ExperienceMap({
             referenceCoordinates.longitude,
           ]}
           zoom={14}
-          scrollWheelZoom={false}
+          scrollWheelZoom={true}
           attributionControl={false}
+          zoomControl={false}
           className="vento-map relative z-0 h-full min-h-0 rounded-t-2xl"
         >
-          <AttributionControl position="topright" />
+          <AttributionControl position="topleft" />
+          <ZoomControl position="topright" />
           <MapCenterUpdater coordinates={referenceCoordinates} />
           <MapSizeUpdater />
           <TileLayer
