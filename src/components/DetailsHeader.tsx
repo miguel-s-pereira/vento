@@ -1,7 +1,5 @@
 import BrandMark from "./BrandMark";
 import ArrowBackIcon from "./icons/ArrowBackIcon";
-import PersonIcon from "./icons/PersonIcon";
-import ShareIcon from "./icons/ShareIcon";
 
 export type DetailsHeaderProps = {
   city: string;
@@ -26,17 +24,8 @@ function DetailsHeader({ city, onBack }: DetailsHeaderProps) {
             Detalhe da experiência
           </p>
           <p className="text-[#d0c6ae] text-[11px] font-medium leading-[14px] tracking-[0.04em] truncate">
-            Vento • {city}
+            {city}
           </p>
-        </div>
-
-        <div aria-hidden="true" className="shrink-0 flex justify-center items-center gap-1">
-          <div className="w-11 h-11 text-[#d0c6ae] flex items-center justify-center">
-            <ShareIcon />
-          </div>
-          <div className="flex size-8 items-center justify-center rounded-full bg-[#fff4dd] text-[#3c2f00]">
-            <PersonIcon />
-          </div>
         </div>
       </div>
     </header>

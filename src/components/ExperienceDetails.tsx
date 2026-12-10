@@ -11,10 +11,9 @@ import CalendarTodayIcon from "./icons/CalendarTodayIcon";
 import NearMeIcon from "./icons/NearMeIcon";
 import GraphicEqIcon from "./icons/GraphicEqIcon";
 import MapIcon from "./icons/MapIcon";
-import AccountBalanceIcon from "./icons/AccountBalanceIcon";
-import InfoIcon from "./icons/InfoIcon";
 import LocationMapPreview from "./LocationMapPreview";
 import DetailsActionBar from "./DetailsActionBar";
+import ScheduleIcon from "./icons/ScheduleIcon";
 
 type ExperienceDetailsProps = {
   experience: Experience;
@@ -49,6 +48,8 @@ function ExperienceDetails({
     distanceKm !== undefined ? formatDistance(distanceKm) : null;
 
   const formattedDates = formatExperienceDates(experience.dates ?? []);
+
+  const dateCount = (experience.dates ?? []).length;
 
   return (
     <article className="text-vento-text">
@@ -100,32 +101,43 @@ function ExperienceDetails({
           {experience.title}
         </h1>
 
-        <div className="flex flex-wrap items-center gap-1 mt-2">
+        <div className="flex flex-col items-start gap-2 mt-2">
           {experience.kind === "event" && (
-            <p className="bg-vento-surface rounded-full px-3 py-1.5 text-xs font-semibold leading-[16px] tracking-[0.03em] inline-flex items-center gap-1.5">
-              <CalendarTodayIcon />
-              {formattedDates === "" ? (
-                formattedStart ? (
-                  <time
-                    className="text-[#fff4dd] font-medium"
-                    dateTime={startsAt}
-                  >
-                    {formattedStart}
-                  </time>
+            <>
+              <div className="bg-vento-surface rounded-xl px-3 py-1.5 text-xs font-semibold leading-[16px] tracking-[0.03em] inline-flex items-start gap-1.5">
+                <CalendarTodayIcon />
+                {dateCount > 1 ? (
+                  <details>
+                    <summary className="cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vento-yellow">
+                      Ver datas ({dateCount})
+                    </summary>
+                    <p className="mt-2 font-normal leading-5 border-t border-vento-elevated pt-2">
+                      {formattedDates}
+                    </p>
+                  </details>
+                ) : formattedDates === "" ? (
+                  formattedStart ? (
+                    <time
+                      className="text-[#fff4dd] font-medium"
+                      dateTime={startsAt}
+                    >
+                      {formattedStart}
+                    </time>
+                  ) : (
+                    "Data e horário por definir"
+                  )
                 ) : (
-                  "Data e horário por definir"
-                )
-              ) : (
-                <>
-                  {formattedDates}{" "}
-                  {experience.timeLabel && (
-                    <span className="text-[11px] font-normal text-[#d0c6ae]">
-                      · {experience.timeLabel}
-                    </span>
-                  )}
-                </>
+                  formattedDates
+                )}
+              </div>
+
+              {experience.timeLabel && (
+                <p className="bg-vento-surface rounded-xl px-3 py-1.5 text-xs font-semibold leading-[16px] tracking-[0.03em] inline-flex items-start gap-1.5">
+                  <ScheduleIcon />
+                  {experience.timeLabel}
+                </p>
               )}
-            </p>
+            </>
           )}
 
           {formattedDistance && (
@@ -136,7 +148,7 @@ function ExperienceDetails({
         </div>
 
         <div className="mt-4 space-y-2 text-sm text-vento-muted">
-          <p className="text-xs leading-[16px] tracking-[0.03em]">
+          <p className="bg-vento-surface rounded-full px-3 py-1.5 text-xs font-semibold text-vento-muted w-fit leading-[16px] tracking-[0.03em]">
             {experience.kind === "event" ? "Acontecimento" : "Local permanente"}
           </p>
         </div>
@@ -205,37 +217,6 @@ function ExperienceDetails({
               Referência: {referenceLabel}
             </p>
           </div>
-        </section>
-
-        <section
-          className="mt-6 rounded-xl bg-[#1b1b1f] p-4"
-          aria-labelledby="source-title"
-        >
-          <div className="flex items-center gap-2">
-            <AccountBalanceIcon />
-            <h2
-              id="source-title"
-              className="text-xs font-semibold leading-[16px] tracking-[0.03em]"
-            >
-              Fonte dos dados
-            </h2>
-          </div>
-
-          {experience.sourceUrl ? (
-            <a
-              href={experience.sourceUrl}
-              className="mt-4 inline-flex min-h-11 items-center rounded-lg text-sm font-medium text-vento-yellow underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-vento-yellow"
-            >
-              Consultar evento na Lagenda
-            </a>
-          ) : (
-            <div className="flex items-start gap-2 mt-2 border-t border-[#4d4634]/30 pt-1">
-              <InfoIcon size={16} />
-              <p className="text-xs leading-[16px] tracking-[0.01em] italic text-[#d0c6ae]/80">
-                Ligação ao evento não disponível.
-              </p>
-            </div>
-          )}
         </section>
       </div>
       <DetailsActionBar sourceUrl={experience.sourceUrl} />
