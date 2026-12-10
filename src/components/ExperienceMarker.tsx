@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useRef } from "react";
 
-import { Marker, Popup, useMap } from "react-leaflet";
+import { Marker, useMap } from "react-leaflet";
 import type { Marker as LeafletMarker } from "leaflet";
 
 import type { Experience } from "../types/experience";
+import type { Coordinates } from "../types/location";
 
 import { createExperienceIcon } from "../utils/mapIcons";
 
@@ -12,6 +13,7 @@ type ExperienceMarkerProps = {
   onSelect: (id: string) => void;
   isSelected: boolean;
   mapFocusRequest: number;
+  coordinates: Coordinates;
 };
 
 function ExperienceMarker({
@@ -19,6 +21,7 @@ function ExperienceMarker({
   onSelect,
   isSelected,
   mapFocusRequest,
+  coordinates,
 }: ExperienceMarkerProps) {
   const map = useMap();
 
@@ -34,36 +37,25 @@ function ExperienceMarker({
 
     if (!marker) return;
 
-    const openWindow = () => marker.openPopup();
-
     if (isSelected) {
       map.invalidateSize();
-      map.once("moveend", openWindow);
       map.setView(
-        [experience.coordinates.latitude, experience.coordinates.longitude],
+        [coordinates.latitude, coordinates.longitude],
         map.getZoom(),
         { animate: true },
       );
-    } else {
-      marker.closePopup();
     }
-    return () => {
-      map.off("moveend", openWindow);
-    };
   }, [
     isSelected,
     mapFocusRequest,
     map,
-    experience.coordinates.latitude,
-    experience.coordinates.longitude,
+    coordinates.latitude,
+    coordinates.longitude,
   ]);
 
   return (
     <Marker
-      position={[
-        experience.coordinates.latitude,
-        experience.coordinates.longitude,
-      ]}
+      position={[coordinates.latitude, coordinates.longitude]}
       eventHandlers={{
         click: () => onSelect(experience.id),
       }}
@@ -71,12 +63,7 @@ function ExperienceMarker({
       icon={markerIcon}
       alt={experience.title}
       title={experience.title}
-    >
-      <Popup autoPan={false}>
-        <p>{experience.title}</p>
-        <p>Localização aproximada do evento.</p>
-      </Popup>
-    </Marker>
+    ></Marker>
   );
 }
 

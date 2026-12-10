@@ -303,6 +303,7 @@ function App() {
               isLoading={isLoading}
               loadError={loadError}
               onRetry={() => setRetryCount((prev) => prev + 1)}
+              onClearSelection={() => setSelectedExperienceId(null)}
             />
           </div>
         </div>

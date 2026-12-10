@@ -1,4 +1,5 @@
 import ExperienceCard from "./ExperienceCard";
+import ExperiencePreview from "./ExperiencePreview";
 
 import type { Experience } from "../types/experience";
 import type { Coordinates } from "../types/location";
@@ -31,6 +32,7 @@ type ResultsPanelProps = {
   isLoading: boolean;
   loadError: string;
   onRetry: () => void;
+  onClearSelection: () => void;
 };
 
 function ResultsPanel({
@@ -53,6 +55,7 @@ function ResultsPanel({
   isLoading,
   loadError,
   onRetry,
+  onClearSelection,
 }: ResultsPanelProps) {
   const locatedExperiences = experiences.filter(
     (experience) => experience.coordinates,
@@ -60,6 +63,10 @@ function ResultsPanel({
 
   const unlocatedExperiences = experiences.filter(
     (experience) => !experience.coordinates,
+  );
+
+  const selectedExperience = experiences.find(
+    (experience) => experience.id === selectedExperienceId,
   );
 
   return (
@@ -130,6 +137,30 @@ function ResultsPanel({
           </p>
         )}
       </div>
+
+      {!isExpanded && selectedExperience && selectedExperience.coordinates && (
+        <div className="mt-3">
+          <div className="flex items-center justify-between">
+            <p className="text-xs font-medium text-vento-muted">Experiência selecionada</p>
+            <button
+              type="button"
+              aria-label="Fechar preview"
+              onClick={onClearSelection}
+              className="size-11 flex items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vento-yellow"
+            >
+              <CloseIcon />
+            </button>
+          </div>
+          <ExperiencePreview
+            experience={selectedExperience}
+            distanceKm={calculateDistanceKm(
+              referenceCoordinates,
+              selectedExperience.coordinates,
+            )}
+            onOpenDetails={onOpenDetails}
+          />
+        </div>
+      )}
 
       {isExpanded && (
         <div className="flex items-center gap-2 mt-2">

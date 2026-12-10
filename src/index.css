@@ -29,45 +29,6 @@
   color: var(--color-vento-yellow);
 }
 
-.vento-map .leaflet-control-zoom {
-  border-radius: 12px;
-  border: 1px solid rgb(77 70 52 / 60%);
-  margin-left: 1rem;
-  margin-right: 1rem;
-}
-
-.vento-map .leaflet-control-zoom a {
-  width: 44px;
-  height: 44px;
-  line-height: 44px;
-  background: var(--color-vento-surface);
-  color: var(--color-vento-text);
-  border-color: var(--color-vento-elevated);
-}
-
-.vento-map .leaflet-control-zoom a:first-child {
-  border-radius: 12px 12px 0 0;
-  border-bottom: 1px solid var(--color-vento-elevated);
-}
-
-.vento-map .leaflet-control-zoom a:last-child {
-  border-radius: 0 0 12px 12px;
-}
-
-.vento-map .leaflet-control-zoom a:hover {
-  background: var(--color-vento-elevated);
-}
-
-.vento-map .leaflet-control-zoom a:focus-visible {
-  outline: 2px solid var(--color-vento-yellow);
-  outline-offset: 2px;
-}
-
-.vento-map .leaflet-control-zoom a.leaflet-disabled {
-  color: var(--color-vento-muted);
-  opacity: 0.5;
-}
-
 .vento-map .vento-experience-marker {
   display: flex;
   align-items: center;

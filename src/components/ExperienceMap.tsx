@@ -4,7 +4,6 @@ import {
   CircleMarker,
   MapContainer,
   TileLayer,
-  ZoomControl,
 } from "react-leaflet";
 
 import MapCenterUpdater from "./MapCenterUpdater";
@@ -55,15 +54,6 @@ function ExperienceMap({
       </h2>
 
       <div className="relative min-h-0 flex-1">
-        {!isFiltersOpen && !isExpanded && (
-          <div className="absolute right-4 top-[114px] z-20">
-            <MapControls
-              activeFilterCount={activeFilterCount}
-              onOpenFilters={onOpenFilters}
-            />
-          </div>
-        )}
-
         {!isFiltersOpen && isExpanded && (
           <button
             type="button"
@@ -88,8 +78,16 @@ function ExperienceMap({
           zoomControl={false}
           className="vento-map relative z-0 h-full min-h-0 rounded-t-2xl"
         >
+          {!isFiltersOpen && !isExpanded && (
+            <div className="absolute right-4 top-1/2 -translate-y-1/2 z-[1000]">
+              <MapControls
+                activeFilterCount={activeFilterCount}
+                onOpenFilters={onOpenFilters}
+                referenceCoordinates={referenceCoordinates}
+              />
+            </div>
+          )}
           <AttributionControl position="topleft" />
-          <ZoomControl position="topright" />
           <MapCenterUpdater coordinates={referenceCoordinates} />
           <MapSizeUpdater />
           <TileLayer
@@ -126,15 +124,19 @@ function ExperienceMap({
             }}
             interactive={false}
           />
-          {experiences.map((experience) => (
-            <ExperienceMarker
-              key={experience.id}
-              experience={experience}
-              onSelect={onSelectExperience}
-              isSelected={experience.id === selectedExperienceId}
-              mapFocusRequest={mapFocusRequest}
-            />
-          ))}
+          {experiences.map(
+            (experience) =>
+              experience.coordinates && (
+                <ExperienceMarker
+                  key={experience.id}
+                  experience={experience}
+                  onSelect={onSelectExperience}
+                  isSelected={experience.id === selectedExperienceId}
+                  mapFocusRequest={mapFocusRequest}
+                  coordinates={experience.coordinates}
+                />
+              ),
+          )}
         </MapContainer>
       </div>
     </section>
