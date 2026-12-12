@@ -61,7 +61,8 @@ function InterestFilter({
       <div className="flex items-start gap-1 mt-2 pt-1 px-1">
         <HubIcon />
         <p className="text-xs font-normal leading-tight tracking-[0.01em] text-[#d0c6ae]">
-          Combina múltiplos interesses para ver mais resultados (lógica aberta).
+          Seleciona interesses para filtrar experiências. Sem seleção, incluímos
+          todos os interesses.
         </p>
       </div>
     </fieldset>

@@ -52,6 +52,9 @@ function RadiusFilter({ value, onValueChange }: RadiusFilterProps) {
             ? "A mostrar experiências sem limite de distância"
             : `A mostrar experiências até ${value.toLocaleString("pt-PT")} km da referência`}
         </p>
+        <p className="text-xs font-normal leading-4 tracking-[0.01em] text-[#d0c6ae] flex items-center gap-1">
+          Os eventos com localização por confirmar continuam disponíveis numa secção separada.
+        </p>
       </fieldset>
     </div>
   );

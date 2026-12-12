@@ -23,7 +23,7 @@ function LocationSelector({
             Localização
           </span>
           <span className="text-[11px] font-medium leading-[14px] tracking-[0.04em] text-vento-yellow">
-            Ponto de partida
+            Ponto de referência
           </span>
         </span>
         <div className="flex items-center gap-3 min-h-12 w-full rounded-xl bg-[#292a2d] px-4 py-2 shadow-xs">

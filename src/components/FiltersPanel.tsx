@@ -70,7 +70,7 @@ function FiltersPanel({
               type="button"
               onClick={onClose}
               aria-label="Fechar filtros"
-              className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[#292a2d] text-xl"
+              className="flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full bg-[#292a2d] text-xl focus-visible:outline-2 focus-visible:outline-vento-yellow"
             >
               <CloseIcon />
             </button>
@@ -91,7 +91,7 @@ function FiltersPanel({
               type="button"
               disabled={inactiveFilters}
               onClick={onClearFilters}
-              className="shrink-0 rounded-lg p-1 text-xs font-semibold tracking-[0.03em] text-[#d0c6ae] focus-visible:outline-2 focus-visible:outline-vento-yellow disabled:opacity-50"
+              className="min-h-11 shrink-0 rounded-lg p-1 text-xs font-semibold tracking-[0.03em] text-[#d0c6ae] focus-visible:outline-2 focus-visible:outline-vento-yellow disabled:opacity-50"
             >
               Limpar
             </button>
