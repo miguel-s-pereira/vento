@@ -1,75 +1,83 @@
-# React + TypeScript + Vite
+# Vento
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Vento is a mobile-first web application for discovering cultural events in São João da Madeira, Portugal.
 
-Currently, two official plugins are available:
+It uses real event data from Lagenda and lets users explore a map, filter experiences and view event details.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Built as a learning and portfolio project using React, TypeScript and Tailwind CSS.
 
-## React Compiler
+## Live demo
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+[Explore Vento](https://vento-ochre-three.vercel.app/)
 
-## Expanding the ESLint configuration
+## Screenshots
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+<p>
+  <img src="docs/screenshots/map.png" alt="Map exploration" height="520" />
+  <img src="docs/screenshots/filters.png" alt="Discovery filters" height="520" />
+  <img src="docs/screenshots/details.png" alt="Event details" height="520" />
+</p>
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Features
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- Interactive map with event markers.
+- Filters by interests, date and distance.
+- Preview of the selected experience.
+- Event details with dates, location and a link to the source.
+- Separate listing for events without confirmed coordinates.
+- Loading, error and empty states, including a retry action.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Technologies
 
+React · TypeScript · Tailwind CSS v4 · Vite · Leaflet · React Leaflet · Vercel
+
+A Vercel function fetches the Lagenda data and converts it into the format used by the application.
+
+## Running locally
+
+Requirements: Node.js, npm and the Vercel CLI.
+
+Install dependencies:
+
+```bash
+npm ci
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Start the frontend and API together:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+vercel dev --local
 ```
+
+Open the local address shown in the terminal.
+
+Check the code and create a production build:
+
+```bash
+npm run lint
+npm run build
+```
+
+## Data and credits
+
+Event data comes from [Lagenda (lagenda.pt)](https://lagenda.pt/), under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+The data is selected and adapted for Vento.
+See [Lagenda's open data documentation](https://lagenda.pt/dados-abertos.html).
+
+Maps use Stadia Maps, OpenMapTiles and OpenStreetMap.
+Stadia Maps domain authentication must be configured for production deployments.
+
+Credits for the sample image are available in
+[src/assets/images/CREDITS.md](src/assets/images/CREDITS.md).
+
+## Current limitations
+
+- Event coverage is currently limited to São João da Madeira.
+- Distance calculations use manually selected demonstration points.
+- Distances are approximate and calculated in a straight line.
+- Events without confirmed coordinates remain available in a separate list;
+  their distance cannot be verified.
+- Dates and schedules depend on the source data. Check the linked event page
+  for further information.
