@@ -44,6 +44,8 @@ function ExperienceMap({
   mapTheme,
   onToggleMapTheme,
 }: ExperienceMapProps) {
+  const referencePointColor = mapTheme === "light" ? "#DC2626" : "#FFD447";
+
   return (
     <section
       id="experience-map"
@@ -58,8 +60,6 @@ function ExperienceMap({
       <div
         className={`relative min-h-0 flex-1 ${mapTheme === "light" ? "vento-map-light" : ""}`}
       >
-
-
         <MapContainer
           center={[
             referenceCoordinates.latitude,
@@ -118,8 +118,8 @@ function ExperienceMap({
             ]}
             radius={8}
             pathOptions={{
-              color: "#FFD447",
-              fillColor: "#FFD447",
+              color: referencePointColor,
+              fillColor: referencePointColor,
               fillOpacity: 1,
             }}
             interactive={false}

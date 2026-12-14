@@ -26,6 +26,8 @@ Built as a learning and portfolio project using React, TypeScript and Tailwind C
 - Event details with dates, location and a link to the source.
 - Separate listing for events without confirmed coordinates.
 - Loading, error and empty states, including a retry action.
+- Manual switching between light and dark map styles.
+- Past event dates are excluded, including from multi-day events.
 
 ## Technologies
 
@@ -81,3 +83,4 @@ Credits for the sample image are available in
   their distance cannot be verified.
 - Dates and schedules depend on the source data. Check the linked event page
   for further information.
+- Events scheduled for today remain visible throughout the day, regardless of their end time.
