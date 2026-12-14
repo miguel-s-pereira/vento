@@ -227,7 +227,7 @@ function App() {
   }, [retryCount]);
 
   return (
-    <div className="flex h-dvh flex-col bg-vento-bg font-sans antialiased">
+    <div className="flex h-dvh w-full max-w-md mx-auto flex-col bg-vento-bg font-sans antialiased">
       {detailsExperience ? (
         <DetailsHeader
           city={selectedLocation.city}

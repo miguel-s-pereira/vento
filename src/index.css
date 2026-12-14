@@ -14,6 +14,10 @@
   --font-icons: "Material Symbols Outlined", sans-serif;
 }
 
+body{
+  background-color: #0b0c0f;
+}
+
 .vento-map-main .leaflet-top.leaflet-left {
   max-width: calc(100% - 2rem);
   left: 50%;

@@ -6,7 +6,7 @@ export type DetailsActionBarProps = {
 
 function DetailsActionBar({ sourceUrl }: DetailsActionBarProps) {
   return (
-    <footer className="fixed bottom-0 inset-x-0 z-40 bg-vento-bg/90 backdrop-blur-xl p-4 shadow-[0_-4px_20px_rgba(0,0,0,0.5)]">
+    <footer className="w-full max-w-md mx-auto fixed bottom-0 inset-x-0 z-40 bg-vento-bg/90 backdrop-blur-xl p-4 shadow-[0_-4px_20px_rgba(0,0,0,0.5)]">
       <div className="flex justify-center items-center max-w-md mx-auto gap-2">
         {sourceUrl ? (
           <a
