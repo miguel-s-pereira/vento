@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 
 import type { Experience } from "../types/experience";
+import type { MapTheme } from "../types/mapTheme";
 
 import { categories } from "../data/categories";
 
@@ -20,6 +21,7 @@ type ExperienceDetailsProps = {
   distanceKm?: number;
   referenceLabel: string;
   onShowOnMap: (id: string) => void;
+  mapTheme: MapTheme;
 };
 
 function ExperienceDetails({
@@ -27,6 +29,7 @@ function ExperienceDetails({
   distanceKm,
   referenceLabel,
   onShowOnMap,
+  mapTheme,
 }: ExperienceDetailsProps) {
   const titleRef = useRef<HTMLHeadingElement | null>(null);
 
@@ -208,15 +211,10 @@ function ExperienceDetails({
             <LocationMapPreview
               coordinates={experience.coordinates}
               category={experience.category}
-              onOpenMap={() => onShowOnMap(experience.id)}
+              referenceLabel={referenceLabel}
+              mapTheme={mapTheme}
             />
           )}
-
-          <div className="space-y-1 mt-2">
-            <p className="text-xs leading-[16px] text-vento-muted">
-              Referência: {referenceLabel}
-            </p>
-          </div>
         </section>
       </div>
       <DetailsActionBar sourceUrl={experience.sourceUrl} />

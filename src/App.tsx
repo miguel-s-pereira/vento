@@ -14,6 +14,7 @@ import {
 
 import type { DateRange } from "./types/dateFilter";
 import type { EventsResponse } from "./types/eventsResponse";
+import type { MapTheme } from "./types/mapTheme";
 
 import { formatDateForInput, matchesDateRange } from "./utils/date";
 import { calculateDistanceKm } from "./utils/distance";
@@ -41,6 +42,7 @@ function App() {
   const [isLoading, setIsLoading] = useState(true);
   const [loadError, setLoadError] = useState("");
   const [retryCount, setRetryCount] = useState(0);
+  const [mapTheme, setMapTheme] = useState<MapTheme>("light");
   const returnFocusRef = useRef<HTMLElement | null>(null);
 
   const selectedLocation =
@@ -137,6 +139,10 @@ function App() {
 
   function onToggleExpanded() {
     setIsExpanded((current) => !current);
+  }
+
+  function toggleMapTheme() {
+    setMapTheme((current) => (current === "light" ? "dark" : "light"));
   }
 
   useEffect(() => {
@@ -273,11 +279,12 @@ function App() {
             onOpenFilters={() => setIsFiltersOpen(true)}
             isFiltersOpen={isFiltersOpen}
             isExpanded={isExpanded}
-            onExpandMap={() => setIsExpanded(false)}
+            mapTheme={mapTheme}
+            onToggleMapTheme={toggleMapTheme}
           />
 
           <div
-            className={`absolute bottom-0 inset-x-0 z-10 overflow-y-auto ${
+            className={`absolute bottom-0 inset-x-0 z-10 flex flex-col overflow-hidden border border-vento-elevated ${
               isExpanded
                 ? "max-h-[calc(100dvh-192px)] rounded-t-[28px]"
                 : "max-h-[40dvh] rounded-t-3xl"
@@ -322,6 +329,7 @@ function App() {
             }
             referenceLabel={selectedLocation.label}
             onShowOnMap={showExperienceOnMap}
+            mapTheme={mapTheme}
           />
         </main>
       )}

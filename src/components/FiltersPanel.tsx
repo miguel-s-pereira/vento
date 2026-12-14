@@ -55,49 +55,49 @@ function FiltersPanel({
         </p>
       </div>
 
-      <div className="flex flex-col absolute inset-x-0 bottom-0 z-10 h-[85%] overflow-hidden rounded-t-[28px] bg-vento-surface shadow-[0_-8px_32px_rgba(0,0,0,0.7)]">
-        <section
-          aria-labelledby="filters-title"
-          className="grow min-h-0 overflow-y-auto pt-2 px-4 pb-4 text-vento-text"
-        >
-          <div
-            aria-hidden="true"
-            className="mx-auto mb-2 h-1 w-10 rounded-full bg-[#343538]/80"
-          />
+      <div className="flex flex-col absolute inset-x-0 text-vento-text pt-2 border border-vento-elevated bottom-0 z-10 h-[85%] overflow-hidden rounded-t-[28px] bg-vento-surface shadow-[0_-8px_32px_rgba(0,0,0,0.7)]">
+        <div
+          aria-hidden="true"
+          className="mx-auto mb-2 h-1 w-10 rounded-full bg-[#343538]/80"
+        />
 
-          <div className="mb-4 flex items-center gap-2">
-            <button
-              type="button"
-              onClick={onClose}
-              aria-label="Fechar filtros"
-              className="flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full bg-[#292a2d] text-xl focus-visible:outline-2 focus-visible:outline-vento-yellow"
+        <div className="mb-4 flex items-center gap-2 px-4 shrink-0">
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Fechar filtros"
+            className="flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full bg-[#292a2d] text-xl focus-visible:outline-2 focus-visible:outline-vento-yellow"
+          >
+            <CloseIcon />
+          </button>
+
+          <div className="min-w-0 flex-1">
+            <h2
+              id="filters-title"
+              className="text-base font-semibold leading-[22px] tracking-[-0.01em] text-[#fff4dd]"
             >
-              <CloseIcon />
-            </button>
-
-            <div className="min-w-0 flex-1">
-              <h2
-                id="filters-title"
-                className="text-base font-semibold leading-[22px] tracking-[-0.01em] text-[#fff4dd]"
-              >
-                Filtros de descoberta
-              </h2>
-              <p className="text-xs font-normal tracking-[0.01em] text-[#d0c6ae]">
-                Ajusta a tua descoberta local
-              </p>
-            </div>
-
-            <button
-              type="button"
-              disabled={inactiveFilters}
-              onClick={onClearFilters}
-              className="min-h-11 shrink-0 rounded-lg p-1 text-xs font-semibold tracking-[0.03em] text-[#d0c6ae] focus-visible:outline-2 focus-visible:outline-vento-yellow disabled:opacity-50"
-            >
-              Limpar
-            </button>
+              Filtros de descoberta
+            </h2>
+            <p className="text-xs font-normal tracking-[0.01em] text-[#d0c6ae]">
+              Ajusta a tua descoberta local
+            </p>
           </div>
 
-          <div className="space-y-6">
+          <button
+            type="button"
+            disabled={inactiveFilters}
+            onClick={onClearFilters}
+            className="min-h-11 shrink-0 rounded-lg p-1 text-xs font-semibold tracking-[0.03em] text-[#d0c6ae] focus-visible:outline-2 focus-visible:outline-vento-yellow disabled:opacity-50"
+          >
+            Limpar
+          </button>
+        </div>
+
+        <section
+          aria-labelledby="filters-title"
+          className="flex flex-col flex-1 overflow-hidden min-h-0 pt-2 px-4 pb-4 text-vento-text"
+        >
+          <div className="space-y-6 overflow-y-auto flex-1 min-h-0 px-0.5 py-2">
             <div>
               <LocationSelector
                 locations={locations}

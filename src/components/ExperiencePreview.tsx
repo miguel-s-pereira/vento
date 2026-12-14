@@ -1,6 +1,8 @@
 import type { Experience } from "../types/experience";
 import ArrowForwardIcon from "./icons/ArrowForwardIcon";
 
+import { formatShortDate } from "../utils/date";
+
 import { formatDistance } from "../utils/distance";
 
 type ExperiencePreviewProps = {
@@ -15,6 +17,8 @@ function ExperiencePreview({
   onOpenDetails,
 }: ExperiencePreviewProps) {
   const formattedDistance = formatDistance(distanceKm);
+
+  const nextDate = experience.dates?.[0];
 
   return (
     <article className="flex items-center gap-4 rounded-2xl bg-[#292a2d] hover:bg-[#343538] p-2 group transition-colors">
@@ -40,19 +44,23 @@ function ExperiencePreview({
           <p className="w-fit rounded-full bg-vento-yellow/15 px-2 py-0.5 text-[11px] font-semibold text-vento-yellow">
             {experience.category}
           </p>
-
-          {experience.timeLabel && (
-            <p className="text-[11px] font-normal text-[#d0c6ae]">
-              · {experience.timeLabel}
-            </p>
-          )}
         </div>
 
-        <h3 className="mt-1 text-[15px] font-semibold leading-snug text-vento-text truncate group-hover:text-[#fff4dd] transition-colors">
+        <h3 className="mt-1 text-[15px] font-semibold leading-snug text-vento-text group-hover:text-[#fff4dd] transition-colors">
           {experience.title}
         </h3>
 
-        <p className="text-xs font-normal leading-[16px] tracking-[0.01em] text-[#d0c6ae] mt-0.5 truncate">
+        {(nextDate || experience.timeLabel) && (
+          <p className="text-xs leading-4 font-normal text-[#d0c6ae]">
+            {nextDate && (
+              <time dateTime={nextDate}>{formatShortDate(nextDate)}</time>
+            )}
+            {nextDate && experience.timeLabel && " · "}
+            {experience.timeLabel}
+          </p>
+        )}
+
+        <p className="text-xs font-normal leading-[16px] tracking-[0.01em] text-[#d0c6ae] mt-0.5">
           {experience.location}
         </p>
 

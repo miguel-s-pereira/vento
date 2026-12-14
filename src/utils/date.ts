@@ -43,6 +43,11 @@ export function formatShortDate(value: string): string {
   }).format(new Date(value));
 }
 
+export function getUpcomingDates(dates: string[], today: string): string[] {
+  const validDates = dates.filter((date) => date >= today).sort();
+  return validDates;
+}
+
 export function formatExperienceDates(dates: string[]): string {
   return dates.map((date) => formatShortDate(date)).join(" · ");
 }

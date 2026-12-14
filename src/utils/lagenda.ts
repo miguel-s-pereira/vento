@@ -2,6 +2,7 @@ import type { Experience } from "../types/experience";
 import type { LagendaEvent } from "../types/lagendaEvent";
 import type { Coordinates } from "../types/location";
 import type { Venue } from "../types/venue";
+import { formatDateForInput, getUpcomingDates } from "./date.js";
 
 export function resolveEventCoordinates(
   event: LagendaEvent,
@@ -47,6 +48,7 @@ export function formatEventLocation(sala: string, concelho: string): string {
 export function toExperience(
   event: LagendaEvent,
   collection: Venue[],
+  today: string,
 ): Experience {
   const coordinates = resolveEventCoordinates(event, collection);
 
@@ -57,7 +59,7 @@ export function toExperience(
     location: formatEventLocation(event.sala, event.concelho),
     kind: "event",
     coordinates: coordinates,
-    dates: event.datas,
+    dates: getUpcomingDates(event.datas, today),
     timeLabel: event.hora,
     sourceUrl: event.pagina,
   };
@@ -67,8 +69,16 @@ export function toExperiences(
   events: LagendaEvent[],
   collection: Venue[],
 ): Experience[] {
-  const convertedEvents = events.map((event) =>
-    toExperience(event, collection),
+  const today = formatDateForInput(new Date());
+
+  const currentEvents = events.filter(
+    (event) =>
+      event.datas.length === 0 ||
+      getUpcomingDates(event.datas, today).length > 0,
+  );
+
+  const convertedEvents = currentEvents.map((event) =>
+    toExperience(event, collection, today),
   );
   return convertedEvents;
 }

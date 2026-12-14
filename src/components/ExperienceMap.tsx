@@ -13,7 +13,7 @@ import MapControls from "./MapControls";
 
 import type { Coordinates } from "../types/location";
 import type { Experience } from "../types/experience";
-import MapIcon from "./icons/MapIcon";
+import type { MapTheme } from "../types/mapTheme";
 
 type ExperienceMapProps = {
   referenceCoordinates: Coordinates;
@@ -26,7 +26,8 @@ type ExperienceMapProps = {
   onOpenFilters: () => void;
   isFiltersOpen: boolean;
   isExpanded: boolean;
-  onExpandMap: () => void;
+  mapTheme: MapTheme;
+  onToggleMapTheme: () => void;
 };
 
 function ExperienceMap({
@@ -40,7 +41,8 @@ function ExperienceMap({
   onOpenFilters,
   isFiltersOpen,
   isExpanded,
-  onExpandMap,
+  mapTheme,
+  onToggleMapTheme,
 }: ExperienceMapProps) {
   return (
     <section
@@ -53,19 +55,10 @@ function ExperienceMap({
         Mapa de experiências
       </h2>
 
-      <div className="relative min-h-0 flex-1">
-        {!isFiltersOpen && isExpanded && (
-          <button
-            type="button"
-            onClick={onExpandMap}
-            className="absolute right-4 top-12 z-20 h-8 px-2 rounded-full flex items-center justify-center gap-1 bg-[#292a2d]/90 text-[#fff4dd] backdrop-blur-md text-[11px] font-semibold shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vento-yellow"
-          >
-            <span className="text-vento-yellow">
-              <MapIcon />
-            </span>
-            Expandir
-          </button>
-        )}
+      <div
+        className={`relative min-h-0 flex-1 ${mapTheme === "light" ? "vento-map-light" : ""}`}
+      >
+
 
         <MapContainer
           center={[
@@ -76,7 +69,8 @@ function ExperienceMap({
           scrollWheelZoom={true}
           attributionControl={false}
           zoomControl={false}
-          className="vento-map relative z-0 h-full min-h-0 rounded-t-2xl"
+          doubleClickZoom={false}
+          className="vento-map relative z-0 h-full min-h-0 rounded-t-2xl vento-map-main"
         >
           {!isFiltersOpen && !isExpanded && (
             <div className="absolute right-4 top-1/2 -translate-y-1/2 z-[1000]">
@@ -84,6 +78,8 @@ function ExperienceMap({
                 activeFilterCount={activeFilterCount}
                 onOpenFilters={onOpenFilters}
                 referenceCoordinates={referenceCoordinates}
+                mapTheme={mapTheme}
+                onToggleMapTheme={onToggleMapTheme}
               />
             </div>
           )}
@@ -91,7 +87,11 @@ function ExperienceMap({
           <MapCenterUpdater coordinates={referenceCoordinates} />
           <MapSizeUpdater />
           <TileLayer
-            url="https://tiles.stadiamaps.com/tiles/alidade_smooth_dark/{z}/{x}/{y}{r}.png"
+            url={
+              mapTheme === "light"
+                ? `https://tiles.stadiamaps.com/tiles/osm_bright/{z}/{x}/{y}{r}.png`
+                : `https://tiles.stadiamaps.com/tiles/alidade_smooth_dark/{z}/{x}/{y}{r}.png`
+            }
             maxZoom={20}
             attribution='&copy; <a href="https://stadiamaps.com/attribution/">Stadia Maps</a> &copy; <a href="https://openmaptiles.org/">OpenMapTiles</a> &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
           />

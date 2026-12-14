@@ -14,8 +14,15 @@
   --font-icons: "Material Symbols Outlined", sans-serif;
 }
 
-.vento-map .leaflet-top.leaflet-left {
-  max-width: calc(100% - 5rem);
+.vento-map-main .leaflet-top.leaflet-left {
+  max-width: calc(100% - 2rem);
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+}
+
+.vento-map-light .leaflet-tile-pane {
+  filter: brightness(85%);
 }
 
 .vento-map .leaflet-control-attribution {
