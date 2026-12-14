@@ -74,6 +74,9 @@ Stadia Maps domain authentication must be configured for production deployments.
 Credits for the sample image are available in
 [src/assets/images/CREDITS.md](src/assets/images/CREDITS.md).
 
+Third-party software licenses are included in
+[third-party-licenses.txt](public/third-party-licenses.txt).
+
 ## Current limitations
 
 - Event coverage is currently limited to São João da Madeira.
